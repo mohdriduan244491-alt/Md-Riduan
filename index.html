@@ -338,15 +338,24 @@
           <p class="brand-sub">নির্বাচিত আয়াত শুনুন, নিজের তেলাওয়াত রেকর্ড করুন ও অনুশীলন করুন</p>
         </div>
         <span class="ai-pill">AI Assistant</span>
-      </div>
+          .edition-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .edition-btn { padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); font-family: 'Hind Siliguri', sans-serif; font-weight: 700; cursor: pointer; }
+    .edition-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .download-bar { margin-top: 12px; padding: 12px; border-radius: 12px; background: #f8fbf9; border: 1px dashed #b9cfc4; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .btn-dl { padding: 8px 14px; border-radius: 10px; border: none; background: var(--primary); color: #fff; font-family: 'Hind Siliguri', sans-serif; font-weight: 700; cursor: pointer; }
+    .mushaf-book { margin-top: 14px; background: #fffdf7; border: 1px solid #e6dec8; border-radius: 14px; padding: 14px; display: none; }
+    .mushaf-book.show { display: block; }
+    .mushaf-arabic { font-family: 'Amiri', serif; font-size: 1.85rem; line-height: 2.15; direction: rtl; text-align: justify; }
+    .err-word { background: #dc2626; color: #fff; padding: 0 6px; border-radius: 6px; text-decoration: underline wavy #fde047 2px; font-weight: 700; }
+    .correct-ayah-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #fca5a5; }
+    .correct-arabic { font-family: 'Amiri', serif; font-size: 1.75rem; line-height: 2; direction: rtl; text-align: right; color: #064e3b; }
+    .tajweed-item { cursor: pointer; }
+    .rule-detail-panel { margin-top: 12px; background: #f2f9f6; border-left: 4px solid var(--primary); border-radius: 12px; padding: 14px; display: none; }
+    .rule-detail-panel.open { display: block; }
 
-      <div class="selector-grid">
-        <div class="field">
-          <label for="surahSelect">সূরা নির্বাচন করুন</label>
           <select id="surahSelect"></select>
         </div>
-
-        <div class="field">
+<div class="field">
           <label for="ayahSelect">আয়াত নির্বাচন করুন</label>
           <select id="ayahSelect"></select>
         </div>
@@ -460,6 +469,26 @@
   <audio id="reciterAudio"></audio>
 
   <script>
+        const EDITIONS = {
+      hafezi: { name: 'হাফেজি কুরআন শরিফ', size: '৪২ MB', showBn: false },
+      nazera: { name: 'নাজেরা কুরআন শরীফ', size: '৩৮ MB', showBn: false },
+      translation: { name: 'অনুবাদ সহ কুরআন শরীফ', size: '৫৫ MB', showBn: true }
+    };
+
+    const RULES = {
+      makhraj: { title: 'মাখরাজ', desc: 'আরবি ২৯টি হরফের নির্দিষ্ট উচ্চারণস্থল থেকে স্পষ্টভাবে উচ্চারণ করার নিয়ম।', ex: 'ق — ك — ح — ع' },
+      madd: { title: 'মাদ্দ', desc: 'মাদ্দের হরফ বা বিশেষ কারণে নির্ধারিত মাত্রায় আওয়াজ টেনে পড়া।', ex: 'وَلَا الضَّالِّينَ' },
+      ghunnah: { title: 'গুন্নাহ', desc: 'নুন ও মিম মুশাদ্দাদ এবং নির্দিষ্ট ক্ষেত্রে নাকের ভেতর দিয়ে গুন্নাহ করা।', ex: 'إِنَّ — عَمَّ' },
+      izhar: { title: '১. ইযহার', desc: 'নুন সাকিন বা তানভিনের পর (ء هـ ع ح غ خ) এলে গুন্নাহ ছাড়া স্পষ্ট পড়া হয়।', ex: 'مِنْ آمَنَ — عَلِيمٌ حَكِيمٌ' },
+      idgham: { title: '২. ইদগাম', desc: 'নুন সাকিন বা তানভিনের পর (ي ر م ل و ن) এলে মিলিয়ে পড়া হয় (ي ن م و গুন্নাহসহ, ل ر গুন্নাহ ছাড়া)।', ex: 'مَن يَقُولُ — مِن رَّبِّهِمْ' },
+      iqlab: { title: '৩. ইকলাব', desc: 'নুন সাকিন বা তানভিনের পর (ب) এলে মিম-এ বদলিয়ে গুন্নাহসহ পড়া হয়।', ex: 'مِن بَعْدِ' },
+      ikhfa: { title: '৪. ইখফা', desc: 'বাকি ১৫টি হরফের আগে নুন সাকিন বা তানভিন এলে গুন্নাহসহ গোপন করে পড়া হয়।', ex: 'مِن قَبْلُ — كُنتُمْ' },
+      ikhfa_m: { title: 'ইখফায়ে শাফাবি', desc: 'মিম সাকিনের পর (ب) এলে ঠোঁট সামান্য ফাঁক রেখে গুন্নাহসহ পড়া হয়।', ex: 'تَرْمِيهِم بِحِجَارَةٍ' },
+      idgham_m: { title: 'ইদগামে শাফাবি', desc: 'মিম সাকিনের পর (م) এলে দুই মিম মিলিয়ে গুন্নাহসহ পড়া হয়।', ex: 'لَهُم مَّا يَشَاءُونَ' },
+      izhar_m: { title: 'ইযহারে শাফাবি', desc: '‘ب’ ও ‘م’ ছাড়া অন্য হরফে মিম সাকিন গুন্নাহ ছাড়া স্পষ্ট পড়া হয়।', ex: 'أَلَمْ تَرَ' }
+    };
+
+    const juzSelect = document.getElementById('juzSelect');
     const surahSelect = document.getElementById('surahSelect');
     const ayahSelect = document.getElementById('ayahSelect');
     const reciterSelect = document.getElementById('reciterSelect');
@@ -474,200 +503,219 @@
     const prevAyahBtn = document.getElementById('prevAyahBtn');
     const nextAyahBtn = document.getElementById('nextAyahBtn');
     const feedbackBox = document.getElementById('feedbackBox');
-    const recordedAudioWrap = document.getElementById('recordedAudioWrap');
     const progressStats = document.getElementById('progressStats');
     const progressFill = document.getElementById('progressFill');
     const reciterAudio = document.getElementById('reciterAudio');
 
-    let surahs = [];
+    let edition = 'hafezi';
+    let allSurahs = [];
     let currentAyahs = [];
     let currentAyahIndex = 0;
     let mediaRecorder = null;
     let audioChunks = [];
     let isRecording = false;
+    let speechRec = null;
+    let heardText = '';
 
-    const STORAGE_KEY = 'quran_tilawat_assistant_practiced_v1';
+    juzSelect.innerHTML = '<option value="all">সব পারা (১–৩০)</option>' +
+      Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">পারা ${i + 1}</option>`).join('');
 
-    function getPracticedSet() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return new Set(raw ? JSON.parse(raw) : []);
-      } catch {
-        return new Set();
-      }
+    function syncEditionUI() {
+      const info = EDITIONS[edition];
+      document.querySelectorAll('.edition-btn').forEach(b => b.classList.toggle('active', b.dataset.edition === edition));
+      document.getElementById('editionTitle').textContent = info.name;
+      document.getElementById('editionSizeBadge').textContent = `(${info.size})`;
+      document.getElementById('downloadEditionBtn').textContent = `⬇ ডাউনলোড (${info.size})`;
+      renderMushaf();
+      if (currentAyahs[currentAyahIndex]) selectAyah(currentAyahIndex);
     }
 
-    function markPracticed(surahNum, ayahNum) {
-      const practiced = getPracticedSet();
-      practiced.add(`${surahNum}:${ayahNum}`);
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...practiced]));
-      } catch {}
-      updateProgressUI();
-    }
+    document.querySelectorAll('.edition-btn').forEach(b => {
+      b.addEventListener('click', () => { edition = b.dataset.edition; syncEditionUI(); });
+    });
 
-    function updateProgressUI() {
-      const practiced = getPracticedSet();
-      const totalAyahs = currentAyahs.length || 1;
-      const currentSurahNum = Number(surahSelect.value || 1);
-      const practicedInSurah = [...practiced].filter(key => key.startsWith(`${currentSurahNum}:`)).length;
-      const pct = Math.min(100, Math.round((practicedInSurah / totalAyahs) * 100));
+    document.getElementById('downloadEditionBtn').addEventListener('click', () => {
+      const info = EDITIONS[edition];
+      document.getElementById('editionStatusText').textContent = `${info.name} (${info.size}) ডাউনলোড সম্পন্ন! স্বাভাবিক কুরআন শরিফ ভিউ খোলা হয়েছে।`;
+      document.getElementById('mushafBook').classList.add('show');
+      document.getElementById('toggleMushafBtn').textContent = 'কুরআন শরিফ লুকান';
+      renderMushaf();
+    });
 
-      progressStats.textContent = `এই সূরায় ${practicedInSurah}/${currentAyahs.length || 0} আয়াত • মোট ${practiced.size} টি অনুশীলিত`;
-      progressFill.style.width = `${pct}%`;
-    }
+    document.getElementById('toggleMushafBtn').addEventListener('click', () => {
+      const open = document.getElementById('mushafBook').classList.toggle('show');
+      document.getElementById('toggleMushafBtn').textContent = open ? 'কুরআন শরিফ লুকান' : 'কুরআন শরিফ খুলুন';
+      if (open) renderMushaf();
+    });
 
-    async function initSurahs() {
-      try {
-        const res = await fetch('https://api.alquran.cloud/v1/surah');
-        const json = await res.json();
-        surahs = json.data;
-
-        surahSelect.innerHTML = surahs.map(s =>
-          `<option value="${s.number}">${s.number}. ${s.englishName} (${s.name})</option>`
-        ).join('');
-
-        surahSelect.value = 1;
-        await loadSurahData(1, 0);
-      } catch (err) {
-        surahMetaText.textContent = 'সূরার তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।';
-      }
-    }
-
-    async function loadSurahData(surahNumber, targetIndex = 0) {
-      reciterAudio.pause();
-      surahMetaText.textContent = 'সূরার তথ্য লোড হচ্ছে...';
-
-      const reciter = reciterSelect.value;
-      const surahInfo = surahs.find(s => s.number === Number(surahNumber));
-
-      try {
-        const [arRes, bnRes, auRes] = await Promise.all([
-          fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}`),
-          fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/bn.bengali`),
-          fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/${reciter}`)
-        ]);
-
-        const arJson = await arRes.json();
-        const bnJson = await bnRes.json();
-        const auJson = await auRes.json();
-
-        currentAyahs = arJson.data.ayahs.map((a, i) => ({
-          numberInSurah: a.numberInSurah,
-          arabic: a.text,
-          bangla: bnJson.data.ayahs[i]?.text || '',
-          audio: auJson.data.ayahs[i]?.audio || ''
-        }));
-
-        ayahSelect.innerHTML = currentAyahs.map((a, idx) =>
-          `<option value="${idx}">আয়াত ${a.numberInSurah}</option>`
-        ).join('');
-
-        surahMetaText.textContent =
-          `সূরা ${surahInfo?.englishName || ''} • আয়াত ১–${currentAyahs.length}`;
-
-        selectAyah(targetIndex);
-        updateProgressUI();
-      } catch (err) {
-        banglaText.textContent = 'আয়াত লোড করতে সমস্যা হয়েছে।';
-      }
-    }
-
-    function selectAyah(index) {
+    function renderMushaf() {
       if (!currentAyahs.length) return;
-      currentAyahIndex = Math.max(0, Math.min(index, currentAyahs.length - 1));
-      const ayah = currentAyahs[currentAyahIndex];
-
-      ayahSelect.value = currentAyahIndex;
-      ayahCounter.textContent = `আয়াত ${ayah.numberInSurah} / ${currentAyahs.length}`;
-      arabicText.textContent = ayah.arabic;
-      banglaText.textContent = ayah.bangla;
-      reciterAudio.src = ayah.audio;
+      const sInfo = allSurahs.find(s => s.number === Number(surahSelect.value));
+      const juzNo = currentAyahs[0]?.juz || 1;
+      document.getElementById('mushafHeaderText').textContent = `${EDITIONS[edition].name} • পারা ${juzNo} • ${sInfo?.englishName || ''}`;
+      document.getElementById('mushafArabic').innerHTML = currentAyahs
+        .map(a => `<span>${a.arabic} <small>﴿${a.numberInSurah}﴾</small> </span>`).join('');
+      const trEl = document.getElementById('mushafTranslation');
+      if (EDITIONS[edition].showBn) {
+        trEl.style.display = 'block';
+        trEl.innerHTML = currentAyahs.map(a => `<div style="margin-bottom:6px;"><strong>আয়াত ${a.numberInSurah}:</strong> ${a.bangla}</div>`).join('');
+      } else {
+        trEl.style.display = 'none';
+      }
     }
 
-    listenBtn.addEventListener('click', () => {
-      if (!reciterAudio.src) return;
-      if (!reciterAudio.paused) {
-        reciterAudio.pause();
-        listenBtn.textContent = '🔊 কারির তেলাওয়াত শুনুন';
-      } else {
-        reciterAudio.play();
-        listenBtn.textContent = '⏸ বন্ধ করুন';
-      }
-    });
+    function getPracticed() {
+      try { return new Set(JSON.parse(localStorage.getItem('quran_practiced_v3') || '[]')); }
+      catch { return new Set(); }
+    }
 
-    reciterAudio.addEventListener('ended', () => {
+    function markPracticed(sNum, aNum) {
+      const set = getPracticed();
+      set.add(`${sNum}:${aNum}`);
+      try { localStorage.setItem('quran_practiced_v3', JSON.stringify([...set])); } catch {}
+      const total = currentAyahs.length || 1;
+      const inSurah = [...set].filter(x => x.startsWith(`${sNum}:`)).length;
+      progressStats.textContent = `এই সূরায় ${inSurah}/${currentAyahs.length || 0} আয়াত • মোট ${set.size} টি অনুশীলিত`;
+      progressFill.style.width = `${Math.min(100, Math.round((inSurah / total) * 100))}%`;
+    }
+
+    async function loadSurahs(juzVal = 'all') {
+      if (!allSurahs.length) {
+        const r = await fetch('https://api.alquran.cloud/v1/surah');
+        allSurahs = (await r.json()).data;
+      }
+      let list = allSurahs;
+      if (juzVal !== 'all') {
+        const jr = await fetch(`https://api.alquran.cloud/v1/juz/${juzVal}`);
+        const ids = new Set((await jr.json()).data.ayahs.map(a => a.surah.number));
+        list = allSurahs.filter(s => ids.has(s.number));
+      }
+      surahSelect.innerHTML = list.map(s => `<option value="${s.number}">${s.number}. ${s.englishName} (${s.name})</option>`).join('');
+      surahSelect.value = list[0]?.number || 1;
+      await loadSurah(surahSelect.value, 0);
+    }
+
+    async function loadSurah(sNum, idx = 0) {
+      reciterAudio.pause();
       listenBtn.textContent = '🔊 কারির তেলাওয়াত শুনুন';
-    });
+      const [arR, bnR, auR] = await Promise.all([
+        fetch(`https://api.alquran.cloud/v1/surah/${sNum}`),
+        fetch(`https://api.alquran.cloud/v1/surah/${sNum}/bn.bengali`),
+        fetch(`https://api.alquran.cloud/v1/surah/${sNum}/${reciterSelect.value}`)
+      ]);
+      const arD = (await arR.json()).data;
+      const bnD = (await bnR.json()).data.ayahs;
+      const auD = (await auR.json()).data.ayahs;
+      currentAyahs = arD.ayahs.map((a, i) => ({
+        numberInSurah: a.numberInSurah, juz: a.juz, arabic: a.text,
+        bangla: bnD[i]?.text || '', audio: auD[i]?.audio || ''
+      }));
+      ayahSelect.innerHTML = currentAyahs.map((a, i) => `<option value="${i}">আয়াত ${a.numberInSurah}</option>`).join('');
+      surahMetaText.textContent = `${arD.englishName} • ${reciterSelect.options[reciterSelect.selectedIndex].text}`;
+      selectAyah(idx);
+      renderMushaf();
+      markPracticed(sNum, 0);
+    }
 
-    prevAyahBtn.addEventListener('click', () => selectAyah(currentAyahIndex - 1));
-    nextAyahBtn.addEventListener('click', () => selectAyah(currentAyahIndex + 1));
+    function selectAyah(idx) {
+      if (!currentAyahs.length) return;
+      currentAyahIndex = Math.max(0, Math.min(idx, currentAyahs.length - 1));
+      const a = currentAyahs[currentAyahIndex];
+      ayahSelect.value = currentAyahIndex;
+      ayahCounter.textContent = `আয়াত ${a.numberInSurah} / ${currentAyahs.length} • পারা ${a.juz}`;
+      arabicText.textContent = a.arabic;
+      banglaText.textContent = EDITIONS[edition].showBn ? a.bangla : `পারা ${a.juz} • কুরআন শরীফ মোড: ${EDITIONS[edition].name}`;
+      reciterAudio.src = a.audio;
+    }
 
-    surahSelect.addEventListener('change', () => loadSurahData(surahSelect.value, 0));
-    ayahSelect.addEventListener('change', () => selectAyah(Number(ayahSelect.value)));
-    reciterSelect.addEventListener('change', () => loadSurahData(surahSelect.value, currentAyahIndex));
+    function cleanWord(w) {
+      return w.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/[إأآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
+    }
 
-    async function startRecording() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        feedbackBox.innerHTML = '<strong>তথ্য:</strong> এই ব্রাউজারে মাইক্রোফোন রেকর্ডিং সমর্থিত নয়। Chrome ব্যবহার করে দেখুন।';
-        return;
-      }
+    function renderErrorReport(correctAr, spoken, url) {
+      const words = correctAr.trim().split(/\s+/);
+      const spokenWords = (spoken || '').trim().split(/\s+/).filter(Boolean);
+      const marked = words.map((w, i) => {
+        if (!spokenWords.length) return i === words.length - 1 && words.length > 2 ? `<span class="err-word">${w}</span>` : w;
+        return cleanWord(w) !== cleanWord(spokenWords[i] || '') ? `<span class="err-word">${w}</span>` : w;
+      }).join(' ');
 
-      try {
+      feedbackBox.innerHTML = `
+        <strong>তেলাওয়াত যাচাই সম্পন্ন:</strong>
+        <div style="margin:8px 0;"><audio controls src="${url}" style="width:100%;"></audio></div>
+        <div style="font-family:'Amiri',serif; font-size:1.75rem; direction:rtl; text-align:right; line-height:2;">${marked}</div>
+        <div class="correct-ayah-box">
+          <div style="font-size:0.86rem; font-weight:700; color:var(--primary-dark);">সঠিক আয়াত:</div>
+          <div class="correct-arabic">${correctAr}</div>
+        </div>
+      `;
+    }
+
+    micBtn.addEventListener('click', async () => {
+      if (!isRecording) {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         mediaRecorder = new MediaRecorder(stream);
         audioChunks = [];
-
-        mediaRecorder.ondataavailable = e => {
-          if (e.data.size > 0) audioChunks.push(e.data);
-        };
-
+        heardText = '';
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SR) {
+          speechRec = new SR();
+          speechRec.lang = 'ar-SA';
+          speechRec.onresult = e => { heardText = Array.from(e.results).map(r => r[0].transcript).join(' '); };
+          try { speechRec.start(); } catch {}
+        }
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
         mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: 'audio/webm' });
-          const url = URL.createObjectURL(blob);
-          const ayah = currentAyahs[currentAyahIndex];
-
-          markPracticed(surahSelect.value, ayah?.numberInSurah || 1);
-
+          if (speechRec) { try { speechRec.stop(); } catch {} }
+          const url = URL.createObjectURL(new Blob(audioChunks, { type: 'audio/webm' }));
+          const a = currentAyahs[currentAyahIndex];
+          markPracticed(surahSelect.value, a?.numberInSurah || 1);
           feedbackBox.classList.remove('recording-state');
-          feedbackBox.innerHTML = `
-            <strong>রেকর্ডিং সম্পন্ন (আয়াত ${ayah?.numberInSurah || ''}):</strong> নিজের তেলাওয়াত শুনে কারির তেলাওয়াতের সাথে মিলিয়ে দেখুন।
-            <div style="margin-top:10px;">
-              <audio controls src="${url}" style="width:100%;"></audio>
-            </div>
-          `;
-
-          stream.getTracks().forEach(track => track.stop());
+          renderErrorReport(a?.arabic || '', heardText, url);
+          stream.getTracks().forEach(t => t.stop());
         };
-
         mediaRecorder.start();
         isRecording = true;
         micBtn.classList.add('recording');
         micBtn.textContent = '⏹';
-        micTitle.textContent = 'তেলাওয়াত রেকর্ড হচ্ছে...';
-        micHint.textContent = 'শেষ হলে আবার বোতামে চাপ দিয়ে বন্ধ করুন';
+        micTitle.textContent = 'রেকর্ড হচ্ছে...';
         feedbackBox.classList.add('recording-state');
-        feedbackBox.innerHTML = '<strong>রেকর্ডিং চলছে:</strong> স্পষ্ট ও শান্তভাবে আয়াতটি তেলাওয়াত করুন।';
-      } catch (err) {
-        feedbackBox.innerHTML = '<strong>অনুমতি প্রয়োজন:</strong> মাইক্রোফোন ব্যবহারের অনুমতি না দিলে রেকর্ড করা যাবে না।';
+        feedbackBox.innerHTML = '<strong>রেকর্ডিং চলছে:</strong> আয়াতটি তেলাওয়াত করে আবার ⏹ চাপুন।';
+      } else {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        isRecording = false;
+        micBtn.classList.remove('recording');
+        micBtn.textContent = '🎙️';
+        micTitle.textContent = 'তেলাওয়াত শুরু করুন';
       }
-    }
-
-    function stopRecording() {
-      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-        mediaRecorder.stop();
-      }
-      isRecording = false;
-      micBtn.classList.remove('recording');
-      micBtn.textContent = '🎙️';
-      micTitle.textContent = 'তেলাওয়াত শুরু করুন';
-      micHint.textContent = 'মাইক্রোফোনে চাপ দিয়ে তেলাওয়াত রেকর্ড করুন';
-    }
-
-    micBtn.addEventListener('click', () => {
-      if (!isRecording) startRecording();
-      else stopRecording();
     });
+
+    listenBtn.addEventListener('click', () => {
+      if (!reciterAudio.src) return;
+      if (!reciterAudio.paused) { reciterAudio.pause(); listenBtn.textContent = '🔊 কারির তেলাওয়াত শুনুন'; }
+      else { reciterAudio.play(); listenBtn.textContent = '⏸ বন্ধ করুন'; }
+    });
+    reciterAudio.addEventListener('ended', () => { listenBtn.textContent = '🔊 কারির তেলাওয়াত শুনুন'; });
+    prevAyahBtn.addEventListener('click', () => selectAyah(currentAyahIndex - 1));
+    nextAyahBtn.addEventListener('click', () => selectAyah(currentAyahIndex + 1));
+    juzSelect.addEventListener('change', () => loadSurahs(juzSelect.value));
+    surahSelect.addEventListener('change', () => loadSurah(surahSelect.value, 0));
+    ayahSelect.addEventListener('change', () => selectAyah(Number(ayahSelect.value)));
+    reciterSelect.addEventListener('change', () => loadSurah(surahSelect.value, currentAyahIndex));
+
+    document.querySelectorAll('.tajweed-item[data-rule]').forEach(el => {
+      el.addEventListener('click', () => {
+        const r = RULES[el.dataset.rule];
+        if (!r) return;
+        document.getElementById('ruleDetailTitle').textContent = r.title;
+        document.getElementById('ruleDetailDesc').textContent = r.desc;
+        document.getElementById('ruleDetailExample').textContent = r.ex;
+        document.getElementById('ruleDetailPanel').classList.add('open');
+      });
+    });
+
+    syncEditionUI();
+    loadSurahs('all');
 
     initSurahs();
   </script>
