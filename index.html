@@ -1,1 +1,638 @@
 index.html
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Quran Tilawat Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #eef4f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #16a34a;
+      --accent-soft: #dcfce7;
+      --text: #13221d;
+      --muted: #5c7068;
+      --border: #dce6e0;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .arabic-badge {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .ai-pill {
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bbf7d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .selector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .surah-meta-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .recitation-stage {
+      text-align: center;
+    }
+
+    .ayah-counter {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .arabic-ayah {
+      font-family: 'Amiri', serif;
+      font-size: 2.35rem;
+      line-height: 2.15;
+      direction: rtl;
+      color: var(--text);
+      padding: 12px 8px;
+      margin-bottom: 10px;
+    }
+
+    .bangla-ayah {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mic-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1.65rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .mic-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.03);
+    }
+
+    .mic-btn.recording {
+      background: var(--danger);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+      animation: pulse 1.3s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .mic-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .mic-hint {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .secondary-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-outline, .btn-soft {
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border-color: #cde0d8;
+    }
+
+    .btn-outline:hover, .btn-soft:hover {
+      filter: brightness(0.97);
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      text-align: left;
+      background: var(--surface-soft);
+      border: 1px solid #d5e5de;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.94rem;
+    }
+
+    .feedback-box.recording-state {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .tajweed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tajweed-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .tajweed-item strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .tajweed-item span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .disclaimer {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Top Header & Surah/Ayah Selector -->
+    <section class="card">
+      <div class="top-header">
+        <div>
+          <div class="arabic-badge">القرآن الكريم</div>
+          <h1 class="brand-title">Al Quran Tilawat Assistant</h1>
+          <p class="brand-sub">নির্বাচিত আয়াত শুনুন, নিজের তেলাওয়াত রেকর্ড করুন ও অনুশীলন করুন</p>
+        </div>
+        <span class="ai-pill">AI Assistant</span>
+      </div>
+
+      <div class="selector-grid">
+        <div class="field">
+          <label for="surahSelect">সূরা নির্বাচন করুন</label>
+          <select id="surahSelect"></select>
+        </div>
+
+        <div class="field">
+          <label for="ayahSelect">আয়াত নির্বাচন করুন</label>
+          <select id="ayahSelect"></select>
+        </div>
+      </div>
+
+      <div class="surah-meta-row">
+        <span id="surahMetaText">সূরা লোড হচ্ছে...</span>
+        <div class="field" style="display:flex; align-items:center; gap:8px;">
+          <label for="reciterSelect" style="margin:0; font-size:0.82rem;">কারি:</label>
+          <select id="reciterSelect" style="width:auto; padding:6px 10px; font-size:0.88rem;">
+            <option value="ar.alafasy">মিশারি আল-আফাসি</option>
+            <option value="ar.husary">মাহমুদ খলিল আল-হুসারি</option>
+            <option value="ar.abdulbasitmurattal">আব্দুল বাসিত</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tilawat & Microphone Stage -->
+    <section class="card recitation-stage">
+      <span class="ayah-counter" id="ayahCounter">আয়াত ১</span>
+      <div class="arabic-ayah" id="arabicText">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <p class="bangla-ayah" id="banglaText">আয়াত লোড হচ্ছে...</p>
+
+      <div class="action-stack">
+        <button id="micBtn" class="mic-btn" type="button" title="তেলাওয়াত শুরু করুন">🎙️</button>
+        <div class="mic-title" id="micTitle">তেলাওয়াত শুরু করুন</div>
+        <div class="mic-hint" id="micHint">মাইক্রোফোনে চাপ দিয়ে তেলাওয়াত রেকর্ড করুন</div>
+      </div>
+
+      <div class="secondary-controls">
+        <button id="listenBtn" class="btn-soft" type="button">🔊 কারির তেলাওয়াত শুনুন</button>
+        <button id="prevAyahBtn" class="btn-outline" type="button">← আগের আয়াত</button>
+        <button id="nextAyahBtn" class="btn-outline" type="button">পরের আয়াত →</button>
+      </div>
+
+      <div id="feedbackBox" class="feedback-box">
+        <strong>সহায়ক বার্তা:</strong> প্রথমে কারির নির্ভুল তেলাওয়াত শুনুন, এরপর মাইক্রোফোনে চাপ দিয়ে আপনার তেলাওয়াত রেকর্ড করে মিলিয়ে দেখুন।
+        <div id="recordedAudioWrap" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- Tajweed Guide & Learning Progress -->
+    <section class="card">
+      <div class="progress-row">
+        <strong>অনুশীলনের অগ্রগতি (Learning Progress)</strong>
+        <span id="progressStats">০ টি আয়াত অনুশীলিত</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="tajweed-grid">
+        <div class="tajweed-item">
+          <strong>মাখরাজ (Makhraj)</strong>
+          <span>প্রতিটি হরফের সঠিক উচ্চারণস্থল থেকে স্পষ্টভাবে উচ্চারণ করুন।</span>
+        </div>
+        <div class="tajweed-item">
+          <strong>মাদ্দ (Madd)</strong>
+          <span>নির্দিষ্ট মাত্রায় টান বজায় রেখে শব্দের অর্থ ও ছন্দ ঠিক রাখুন।</span>
+        </div>
+        <div class="tajweed-item">
+          <strong>গুন্নাহ (Ghunnah)</strong>
+          <span>নুন ও মিমের নির্দিষ্ট ক্ষেত্রে নাকের ভেতর দিয়ে স্বাভাবিক গুন্নাহ করুন।</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      দ্রষ্টব্য: পূর্ণাঙ্গ অটোমেটিক তাজবিদ ও ভুল শনাক্তকরণে অভিজ্ঞ ক্বারি বা শিক্ষকের তত্ত্বাবধান অত্যন্ত গুরুত্বপূর্ণ।
+    </p>
+  </main>
+
+  <audio id="reciterAudio"></audio>
+
+  <script>
+    const surahSelect = document.getElementById('surahSelect');
+    const ayahSelect = document.getElementById('ayahSelect');
+    const reciterSelect = document.getElementById('reciterSelect');
+    const surahMetaText = document.getElementById('surahMetaText');
+    const ayahCounter = document.getElementById('ayahCounter');
+    const arabicText = document.getElementById('arabicText');
+    const banglaText = document.getElementById('banglaText');
+    const micBtn = document.getElementById('micBtn');
+    const micTitle = document.getElementById('micTitle');
+    const micHint = document.getElementById('micHint');
+    const listenBtn = document.getElementById('listenBtn');
+    const prevAyahBtn = document.getElementById('prevAyahBtn');
+    const nextAyahBtn = document.getElementById('nextAyahBtn');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const recordedAudioWrap = document.getElementById('recordedAudioWrap');
+    const progressStats = document.getElementById('progressStats');
+    const progressFill = document.getElementById('progressFill');
+    const reciterAudio = document.getElementById('reciterAudio');
+
+    let surahs = [];
+    let currentAyahs = [];
+    let currentAyahIndex = 0;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
+    const STORAGE_KEY = 'quran_tilawat_assistant_practiced_v1';
+
+    function getPracticedSet() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function markPracticed(surahNum, ayahNum) {
+      const practiced = getPracticedSet();
+      practiced.add(`${surahNum}:${ayahNum}`);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...practiced]));
+      } catch {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const practiced = getPracticedSet();
+      const totalAyahs = currentAyahs.length || 1;
+      const currentSurahNum = Number(surahSelect.value || 1);
+      const practicedInSurah = [...practiced].filter(key => key.startsWith(`${currentSurahNum}:`)).length;
+      const pct = Math.min(100, Math.round((practicedInSurah / totalAyahs) * 100));
+
+      progressStats.textContent = `এই সূরায় ${practicedInSurah}/${currentAyahs.length || 0} আয়াত • মোট ${practiced.size} টি অনুশীলিত`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    async function initSurahs() {
+      try {
+        const res = await fetch('https://api.alquran.cloud/v1/surah');
+        const json = await res.json();
+        surahs = json.data;
+
+        surahSelect.innerHTML = surahs.map(s =>
+          `<option value="${s.number}">${s.number}. ${s.englishName} (${s.name})</option>`
+        ).join('');
+
+        surahSelect.value = 1;
+        await loadSurahData(1, 0);
+      } catch (err) {
+        surahMetaText.textContent = 'সূরার তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।';
+      }
+    }
+
+    async function loadSurahData(surahNumber, targetIndex = 0) {
+      reciterAudio.pause();
+      surahMetaText.textContent = 'সূরার তথ্য লোড হচ্ছে...';
+
+      const reciter = reciterSelect.value;
+      const surahInfo = surahs.find(s => s.number === Number(surahNumber));
+
+      try {
+        const [arRes, bnRes, auRes] = await Promise.all([
+          fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}`),
+          fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/bn.bengali`),
+          fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/${reciter}`)
+        ]);
+
+        const arJson = await arRes.json();
+        const bnJson = await bnRes.json();
+        const auJson = await auRes.json();
+
+        currentAyahs = arJson.data.ayahs.map((a, i) => ({
+          numberInSurah: a.numberInSurah,
+          arabic: a.text,
+          bangla: bnJson.data.ayahs[i]?.text || '',
+          audio: auJson.data.ayahs[i]?.audio || ''
+        }));
+
+        ayahSelect.innerHTML = currentAyahs.map((a, idx) =>
+          `<option value="${idx}">আয়াত ${a.numberInSurah}</option>`
+        ).join('');
+
+        surahMetaText.textContent =
+          `সূরা ${surahInfo?.englishName || ''} • আয়াত ১–${currentAyahs.length}`;
+
+        selectAyah(targetIndex);
+        updateProgressUI();
+      } catch (err) {
+        banglaText.textContent = 'আয়াত লোড করতে সমস্যা হয়েছে।';
+      }
+    }
+
+    function selectAyah(index) {
+      if (!currentAyahs.length) return;
+      currentAyahIndex = Math.max(0, Math.min(index, currentAyahs.length - 1));
+      const ayah = currentAyahs[currentAyahIndex];
+
+      ayahSelect.value = currentAyahIndex;
+      ayahCounter.textContent = `আয়াত ${ayah.numberInSurah} / ${currentAyahs.length}`;
+      arabicText.textContent = ayah.arabic;
+      banglaText.textContent = ayah.bangla;
+      reciterAudio.src = ayah.audio;
+    }
+
+    listenBtn.addEventListener('click', () => {
+      if (!reciterAudio.src) return;
+      if (!reciterAudio.paused) {
+        reciterAudio.pause();
+        listenBtn.textContent = '🔊 কারির তেলাওয়াত শুনুন';
+      } else {
+        reciterAudio.play();
+        listenBtn.textContent = '⏸ বন্ধ করুন';
+      }
+    });
+
+    reciterAudio.addEventListener('ended', () => {
+      listenBtn.textContent = '🔊 কারির তেলাওয়াত শুনুন';
+    });
+
+    prevAyahBtn.addEventListener('click', () => selectAyah(currentAyahIndex - 1));
+    nextAyahBtn.addEventListener('click', () => selectAyah(currentAyahIndex + 1));
+
+    surahSelect.addEventListener('change', () => loadSurahData(surahSelect.value, 0));
+    ayahSelect.addEventListener('change', () => selectAyah(Number(ayahSelect.value)));
+    reciterSelect.addEventListener('change', () => loadSurahData(surahSelect.value, currentAyahIndex));
+
+    async function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        feedbackBox.innerHTML = '<strong>তথ্য:</strong> এই ব্রাউজারে মাইক্রোফোন রেকর্ডিং সমর্থিত নয়। Chrome ব্যবহার করে দেখুন।';
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = e => {
+          if (e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          const url = URL.createObjectURL(blob);
+          const ayah = currentAyahs[currentAyahIndex];
+
+          markPracticed(surahSelect.value, ayah?.numberInSurah || 1);
+
+          feedbackBox.classList.remove('recording-state');
+          feedbackBox.innerHTML = `
+            <strong>রেকর্ডিং সম্পন্ন (আয়াত ${ayah?.numberInSurah || ''}):</strong> নিজের তেলাওয়াত শুনে কারির তেলাওয়াতের সাথে মিলিয়ে দেখুন।
+            <div style="margin-top:10px;">
+              <audio controls src="${url}" style="width:100%;"></audio>
+            </div>
+          `;
+
+          stream.getTracks().forEach(track => track.stop());
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        micBtn.classList.add('recording');
+        micBtn.textContent = '⏹';
+        micTitle.textContent = 'তেলাওয়াত রেকর্ড হচ্ছে...';
+        micHint.textContent = 'শেষ হলে আবার বোতামে চাপ দিয়ে বন্ধ করুন';
+        feedbackBox.classList.add('recording-state');
+        feedbackBox.innerHTML = '<strong>রেকর্ডিং চলছে:</strong> স্পষ্ট ও শান্তভাবে আয়াতটি তেলাওয়াত করুন।';
+      } catch (err) {
+        feedbackBox.innerHTML = '<strong>অনুমতি প্রয়োজন:</strong> মাইক্রোফোন ব্যবহারের অনুমতি না দিলে রেকর্ড করা যাবে না।';
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      isRecording = false;
+      micBtn.classList.remove('recording');
+      micBtn.textContent = '🎙️';
+      micTitle.textContent = 'তেলাওয়াত শুরু করুন';
+      micHint.textContent = 'মাইক্রোফোনে চাপ দিয়ে তেলাওয়াত রেকর্ড করুন';
+    }
+
+    micBtn.addEventListener('click', () => {
+      if (!isRecording) startRecording();
+      else stopRecording();
+    });
+
+    initSurahs();
+  </script>
+</body>
+</html>
