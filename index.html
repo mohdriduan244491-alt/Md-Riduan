@@ -597,6 +597,26 @@
             text-align: justify;
             color: #111827;
         }
+        .listen-correct-btn {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    transition: transform 0.2s ease;
+}
+
+.listen-correct-btn:hover {
+    transform: translateY(-1px);
+}
+
 
         .ayah-end-symbol {
             color: var(--gold);
@@ -677,6 +697,12 @@
                         <span style="font-size: 0.8rem; color: var(--text-muted);">স্ক্রিনের আয়াতটি তেলাওয়াত করুন</span>
                     </div>
                 </div>
+<div style="margin-bottom: 14px; text-align: center;">
+    <button type="button" class="listen-correct-btn" id="listenCorrectBtn" onclick="playCorrectRecitation()">
+        <i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন
+    </button>
+    <audio id="correctRecitationAudio" style="display:none;"></audio>
+</div>
 
                 <!-- Auto Voice Feedback Switch -->
                 <div class="auto-voice-control">
@@ -862,7 +888,6 @@
                 await renderSurahList();
             }
         }
-
         function renderParaList() {
             let html = '<div class="item-grid">';
             paraNamesBn.forEach((name, idx) => {
@@ -874,6 +899,12 @@
                     </div>
                 `;
             });
+            html += '</div>';
+            modalBody.innerHTML = html;
+        }
+
+      
+        
             html += '</div>';
             modalBody.innerHTML = html;
         }
@@ -910,7 +941,7 @@
             isReadingPages = true;
             modalTabsBar.style.display = 'none';
             modalHeaderTitle.textContent = title;
-            modalBody.innerHTML = '<p style="text-align:center; padding:40px; font-weight:600;">পৃষ্ঠা সমূহ লোড হচ্ছে...</p>';
+            modalBody.innerHTML = '<p style="text-align:center; padding:40px; font-weight:600;">পৃষ্ঠা সমূহ লোড হচ্ছে...</p
 
             try {
                 const endpoint = type === 'juz' 
@@ -920,6 +951,9 @@
                 const res = await fetch(endpoint);
                 const data = await res.json();
                 const ayahs = data.data.ayahs;
+currentAudioMeta = { surah: item.surah, ayah: item.ayah };
+
+
 
                 // Group Ayahs by Mushaf Page Number
                 const pagesMap = {};
@@ -927,6 +961,37 @@
                     if (!pagesMap[a.page]) pagesMap[a.page] = [];
                     pagesMap[a.page].push(a);
                 });
+                function playCorrectRecitation() {
+    const audioEl = document.getElementById('correctRecitationAudio');
+    const btnEl = document.getElementById('listenCorrectBtn');
+
+    if (!currentAudioMeta.surah || !currentAudioMeta.ayah) {
+        micStatus.textContent = "এই আয়াতের অডিও লিংক পাওয়া যায়নি।";
+        return;
+    }
+
+    const s = String(currentAudioMeta.surah).padStart(3, '0');
+    const a = String(currentAudioMeta.ayah).padStart(3, '0');
+    const audioUrl = `https://everyayah.com/data/Alafasy_128kbps/${s}${a}.mp3`;
+
+    if (!audioEl.paused && audioEl.src === audioUrl) {
+        audioEl.pause();
+        audioEl.currentTime = 0;
+        btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
+        return;
+    }
+
+    audioEl.src = audioUrl;
+    btnEl.innerHTML = `<i class="fas fa-stop-circle"></i> তিলাওয়াত চলছে...`;
+    audioEl.play().catch(() => {
+        micStatus.textContent = "অডিও চালু করা যায়নি, ইন্টারনেট সংযোগ চেক করুন।";
+        btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
+    });
+
+    audioEl.onended = () => {
+        btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
+    };
+}
 
                 let pagesHtml = '';
                 Object.keys(pagesMap).forEach(pageNum => {
