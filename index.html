@@ -440,7 +440,6 @@
             font-weight: bold;
         }
 
-        /* Below-Ayah Qaida & Pronunciation Guide Box */
         .below-ayah-guide {
             background: #fffbeb;
             border: 1.5px solid #f59e0b;
@@ -912,7 +911,6 @@
 </head>
 <body>
 
-    <!-- ================= 1. TOP COVER WITH THREE-DOT MENU ================= -->
     <header class="hero-cover">
         <div class="top-menu-wrapper">
             <span class="user-pill" id="headerUserBadge"><i class="fas fa-user-circle"></i> <span id="headerUserName">অতিথি</span></span>
@@ -922,7 +920,7 @@
         </div>
 
         <div class="cover-header">
-            <h1 id="appTitle">Al Quran Tilawat Assistant</h1>
+            <h1 id="appTitle">আল-কুরআন তেলাওয়াত ও নামাজ</h1>
             <p id="appSubtitle">বিশুদ্ধ তেলাওয়াত অনুশীলন ও প্রতিদিনের নামাজের সময়সূচি</p>
         </div>
 
@@ -943,7 +941,6 @@
 
     <main class="main-wrapper">
 
-        <!-- ================= 2. QURAN BOOK CARD ================= -->
         <section class="quran-feature-row">
             <div class="quran-book-card" onclick="openQuranModal()">
                 <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=300&q=80" alt="পবিত্র কুরআন শরীফ" class="quran-book-img">
@@ -955,7 +952,6 @@
             </div>
         </section>
 
-        <!-- ================= 3. TELAWAT CHECKER STUDIO ================= -->
         <section class="telawat-studio">
             <div class="studio-header">
                 <div class="studio-title">
@@ -999,7 +995,6 @@
                 <div class="target-bangla-meaning" id="targetAyahMeaning">পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি।</div>
             </div>
 
-            <!-- Below-Ayah Pronunciation & Qaida Mistake Guide -->
             <div class="below-ayah-guide" id="belowAyahGuide">
                 <div class="guide-title">
                     <i class="fas fa-book-reader"></i> <span id="guideHeaderText">কায়দা ও বাংলা উচ্চারণ গাইড</span>
@@ -1024,7 +1019,6 @@
 
     </main>
 
-    <!-- ================= 4. SETTINGS MODAL (THREE-DOT MENU) ================= -->
     <div class="settings-overlay" id="settingsOverlay" onclick="if(event.target===this) closeSettingsModal()">
         <div class="settings-modal">
             <div class="settings-header">
@@ -1033,7 +1027,6 @@
             </div>
             <div class="settings-body">
 
-                <!-- Login / Logout Section -->
                 <div class="account-box">
                     <div class="account-status-row">
                         <div>
@@ -1054,20 +1047,18 @@
                     </div>
                 </div>
 
-                <!-- Language -->
                 <div class="setting-group">
                     <label for="settingLang" id="lblSettingLang"><i class="fas fa-language"></i> ভাষা (Language)</label>
-                    <select id="settingLang">
+                    <select id="settingLang" onchange="autoSaveSettings()">
                         <option value="bn">বাংলা</option>
                         <option value="en">English</option>
                     </select>
                 </div>
 
-                <!-- Country & City for Prayer Times -->
                 <div class="setting-group">
                     <label id="lblSettingCountryCity"><i class="fas fa-globe-asia"></i> দেশ ও শহর (Country & City)</label>
                     <div class="location-two-col">
-                        <select id="settingCountry" onchange="onCountryChanged()">
+                        <select id="settingCountry" onchange="onCountryChanged(); autoSaveSettings();">
                             <option value="Bangladesh" data-city="Dhaka">Bangladesh (বাংলাদেশ)</option>
                             <option value="Saudi Arabia" data-city="Mecca">Saudi Arabia (সৌদি আরব)</option>
                             <option value="United Arab Emirates" data-city="Dubai">UAE (সংযুক্ত আরব আমিরাত)</option>
@@ -1079,14 +1070,17 @@
                             <option value="United Kingdom" data-city="London">United Kingdom (যুক্তরাজ্য)</option>
                             <option value="United States" data-city="New York">United States (যুক্তরাষ্ট্র)</option>
                         </select>
-                        <input type="text" id="settingCity" placeholder="শহরের নাম (যেমন: Dhaka, Chittagong)">
+
+                        <select id="settingCitySelect" onchange="onCityDropdownChanged()">
+                            <!-- দেশ অনুযায়ী শহরের অপশন JS দিয়ে লোড হবে -->
+                        </select>
                     </div>
+                    <input type="text" id="settingCity" placeholder="অন্য শহর লিখুন (যেমন: Rangamati, Sylhet)" style="margin-top:8px;" onchange="autoSaveSettings()">
                 </div>
 
-                <!-- Reciter -->
                 <div class="setting-group">
                     <label for="settingReciter" id="lblSettingReciter"><i class="fas fa-headphones"></i> কারী পরিবর্তন করুন (Reciter)</label>
-                    <select id="settingReciter">
+                    <select id="settingReciter" onchange="autoSaveSettings()">
                         <option value="Alafasy_128kbps">মিশারি রশিদ আল-আফাসি (Mishary Alafasy)</option>
                         <option value="Abdul_Basit_Murattal_192kbps">আব্দুল বাসিত (Abdul Basit)</option>
                         <option value="Husary_128kbps">মাহমুদ খলিল আল-হুসরি (Al-Husary)</option>
@@ -1094,10 +1088,9 @@
                     </select>
                 </div>
 
-                <!-- Prayer Method & Madhab -->
                 <div class="setting-group">
                     <label for="settingMethod" id="lblSettingMethod"><i class="fas fa-clock"></i> নামাজের সময়সূচির পদ্ধতি (Method)</label>
-                    <select id="settingMethod">
+                    <select id="settingMethod" onchange="autoSaveSettings()">
                         <option value="1">করাচি / বাংলাদেশ স্ট্যান্ডার্ড (Karachi)</option>
                         <option value="4">মক্কা - উম্মুল কুরা (Umm al-Qura)</option>
                         <option value="2">ISNA (উত্তর আমেরিকা)</option>
@@ -1107,7 +1100,7 @@
 
                 <div class="setting-group">
                     <label for="settingSchool" id="lblSettingSchool"><i class="fas fa-mosque"></i> আসর নামাজের মাজহাব (School)</label>
-                    <select id="settingSchool">
+                    <select id="settingSchool" onchange="autoSaveSettings()">
                         <option value="1">হানাফি (Hanafi)</option>
                         <option value="0">শাফি / হাম্বলি / মালিকি (Shafi)</option>
                     </select>
@@ -1116,7 +1109,7 @@
                 <div class="setting-row-switch">
                     <span id="lblSettingAutoVoice"><i class="fas fa-volume-up"></i> অটো ভয়েস গাইড</span>
                     <label class="switch">
-                        <input type="checkbox" id="settingAutoVoice" checked>
+                        <input type="checkbox" id="settingAutoVoice" checked onchange="autoSaveSettings()">
                         <span class="slider"></span>
                     </label>
                 </div>
@@ -1128,7 +1121,6 @@
         </div>
     </div>
 
-    <!-- ================= 5. FULLSCREEN QURAN READER MODAL ================= -->
     <div class="quran-overlay-modal" id="quranOverlayModal">
         <div class="modal-top-bar">
             <button class="back-btn" id="modalBackBtn" onclick="handleModalBack()">
@@ -1156,10 +1148,23 @@
             autoVoice: true,
             country: 'Bangladesh',
             city: 'Dhaka',
-            user: null // { provider: 'Google', name: '...' }
+            user: null
         };
 
         let appSettings = { ...defaultSettings, ...JSON.parse(localStorage.getItem('quranAppSettings') || '{}') };
+
+        const countryCitiesMap = {
+            "Bangladesh": ["Dhaka", "Chittagong", "Sylhet", "Rajshahi", "Khulna", "Barisal", "Rangpur", "Mymensingh", "Cox's Bazar", "Rangamati"],
+            "Saudi Arabia": ["Mecca", "Medina", "Riyadh", "Jeddah", "Dammam", "Taif"],
+            "United Arab Emirates": ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Al Ain"],
+            "India": ["New Delhi", "Mumbai", "Kolkata", "Hyderabad", "Bengaluru", "Chennai"],
+            "Pakistan": ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad"],
+            "Malaysia": ["Kuala Lumpur", "George Town", "Johor Bahru", "Malacca", "Ipoh"],
+            "Qatar": ["Doha", "Al Wakrah", "Al Khor"],
+            "Kuwait": ["Kuwait City", "Hawalli", "Salmiya"],
+            "United Kingdom": ["London", "Birmingham", "Manchester", "Bradford", "Leicester"],
+            "United States": ["New York", "Los Angeles", "Chicago", "Houston", "Detroit"]
+        };
 
         const i18n = {
             bn: {
@@ -1264,11 +1269,33 @@
             updateAuthUI();
         }
 
+        function populateCityOptions(country, selectedCity = "") {
+            const citySelect = document.getElementById('settingCitySelect');
+            const cityInput = document.getElementById('settingCity');
+            const cities = countryCitiesMap[country] || ["Dhaka"];
+
+            citySelect.innerHTML = cities.map(c => `<option value="${c}">${c}</option>`).join('');
+
+            if (selectedCity && cities.includes(selectedCity)) {
+                citySelect.value = selectedCity;
+                cityInput.value = selectedCity;
+            } else if (selectedCity) {
+                cityInput.value = selectedCity;
+            } else {
+                citySelect.value = cities[0];
+                cityInput.value = cities[0];
+            }
+        }
+
         function onCountryChanged() {
-            const countrySelect = document.getElementById('settingCountry');
-            const selectedOption = countrySelect.options[countrySelect.selectedIndex];
-            const defaultCity = selectedOption.getAttribute('data-city') || '';
-            document.getElementById('settingCity').value = defaultCity;
+            const country = document.getElementById('settingCountry').value;
+            populateCityOptions(country);
+        }
+
+        function onCityDropdownChanged() {
+            const chosenCity = document.getElementById('settingCitySelect').value;
+            document.getElementById('settingCity').value = chosenCity;
+            autoSaveSettings();
         }
 
         function applyLanguageUI() {
@@ -1306,7 +1333,7 @@
         function openSettingsModal() {
             document.getElementById('settingLang').value = appSettings.lang;
             document.getElementById('settingCountry').value = appSettings.country;
-            document.getElementById('settingCity').value = appSettings.city;
+            populateCityOptions(appSettings.country, appSettings.city);
             document.getElementById('settingReciter').value = appSettings.reciter;
             document.getElementById('settingMethod').value = appSettings.method;
             document.getElementById('settingSchool').value = appSettings.school;
@@ -1323,11 +1350,12 @@
             persistSettings();
         }
 
-        function saveAndApplySettings() {
+        function autoSaveSettings() {
             appSettings.lang = document.getElementById('settingLang').value;
             appSettings.country = document.getElementById('settingCountry').value;
-            const cityVal = document.getElementById('settingCity').value.trim();
-            appSettings.city = cityVal || document.getElementById('settingCountry').options[document.getElementById('settingCountry').selectedIndex].getAttribute('data-city') || 'Dhaka';
+            const cityInputVal = document.getElementById('settingCity').value.trim();
+            const citySelectVal = document.getElementById('settingCitySelect').value;
+            appSettings.city = cityInputVal || citySelectVal || 'Dhaka';
             appSettings.reciter = document.getElementById('settingReciter').value;
             appSettings.method = document.getElementById('settingMethod').value;
             appSettings.school = document.getElementById('settingSchool').value;
@@ -1341,6 +1369,10 @@
 
             applyLanguageUI();
             loadPrayerTimes();
+        }
+
+        function saveAndApplySettings() {
+            autoSaveSettings();
             closeSettingsModal();
         }
 
@@ -1607,7 +1639,6 @@
         ];
 
         let currentTargetArabic = presetAyahs[0].ar;
-        let currentBanglaPron = presetAyahs[0].bnPron;
         let currentAudioMeta = { surah: presetAyahs[0].surah, ayah: presetAyahs[0].ayah };
 
         const micBtn = document.getElementById('micBtn');
@@ -1662,7 +1693,6 @@
             const idx = document.getElementById('presetAyahSelect').value;
             const item = presetAyahs[idx];
             currentTargetArabic = item.ar;
-            currentBanglaPron = item.bnPron;
             currentAudioMeta = { surah: item.surah, ayah: item.ayah };
             document.getElementById('ayahRefBadge').textContent = item.ref;
             targetAyahDisplay.textContent = item.ar;
@@ -1832,6 +1862,7 @@
         }
 
         window.onload = () => {
+            populateCityOptions(appSettings.country, appSettings.city);
             applyLanguageUI();
             loadPrayerTimes();
         };
