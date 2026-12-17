@@ -34,7 +34,7 @@
             padding-bottom: 40px;
         }
 
-        /* ================= 1. TOP ISLAMIC COVER & PRAYER TIMES ================= */
+        /* ================= 1. TOP ISLAMIC COVER & THREE-DOT MENU ================= */
         .hero-cover {
             background: linear-gradient(135deg, rgba(6, 78, 59, 0.94), rgba(2, 44, 34, 0.96)),
                         url('https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
@@ -44,7 +44,50 @@
             border-bottom-right-radius: 30px;
             box-shadow: 0 10px 25px rgba(6, 78, 59, 0.25);
             position: relative;
-            overflow: hidden;
+        }
+
+        .top-menu-wrapper {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-pill {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fef3c7;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(6px);
+        }
+
+        .three-dot-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fef3c7;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            transition: background 0.2s ease;
+        }
+
+        .three-dot-btn:hover {
+            background: rgba(255, 255, 255, 0.26);
         }
 
         .hero-cover::before {
@@ -88,6 +131,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
             font-size: 0.85rem;
             color: #fde68a;
             margin-bottom: 12px;
@@ -206,7 +251,7 @@
             white-space: nowrap;
         }
 
-        /* ================= 3. UNCOMMON TELAWAT CHECKER TOOL ================= */
+        /* ================= 3. TELAWAT CHECKER TOOL ================= */
         .telawat-studio {
             background: var(--card-bg);
             border-radius: 24px;
@@ -340,7 +385,7 @@
             border-radius: 20px;
             padding: 26px 20px;
             text-align: center;
-            margin-bottom: 22px;
+            margin-bottom: 16px;
             position: relative;
             box-shadow: inset 0 0 20px rgba(217, 119, 6, 0.1);
         }
@@ -365,10 +410,21 @@
             word-spacing: 6px;
         }
 
-        .target-bangla-meaning {
-            font-size: 0.92rem;
-            color: #4b5563;
+        .bangla-pronunciation-box {
             margin-top: 12px;
+            padding: 10px 14px;
+            background: rgba(6, 78, 59, 0.06);
+            border-radius: 12px;
+            border: 1px dashed rgba(6, 78, 59, 0.25);
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .target-bangla-meaning {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-top: 10px;
             padding-top: 10px;
             border-top: 1px solid rgba(217, 119, 6, 0.25);
         }
@@ -382,6 +438,48 @@
             padding: 0 4px;
             border-radius: 4px;
             font-weight: bold;
+        }
+
+        /* Below-Ayah Qaida & Pronunciation Guide Box */
+        .below-ayah-guide {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+        }
+
+        .guide-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .guide-pronunciation-line {
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .qaida-mistake-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .qaida-mistake-item {
+            background: #fef2f2;
+            border-left: 4px solid var(--danger);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: #7f1d1d;
         }
 
         .mic-action-area {
@@ -456,7 +554,179 @@
             color: #374151;
         }
 
-        /* ================= 4. SEPARATE FULLSCREEN QURAN READER MODAL ================= */
+        /* ================= 4. SETTINGS MODAL (FROM THREE-DOT MENU) ================= */
+        .settings-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .settings-overlay.open {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .settings-modal {
+            background: #fff;
+            width: 100%;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            border-top: 5px solid var(--gold);
+        }
+
+        .settings-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        .settings-header h3 {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .settings-close-btn {
+            background: rgba(255,255,255,0.18);
+            color: #fff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .settings-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .account-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .account-status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .auth-btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .auth-btn {
+            padding: 9px 10px;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .google-btn {
+            background: #ffffff;
+            color: #1f2937;
+            border: 1px solid #d1d5db;
+        }
+
+        .facebook-btn {
+            background: #1877f2;
+            color: #ffffff;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .setting-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .setting-group select,
+        .setting-group input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f9fafb;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .location-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .setting-row-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .save-settings-btn {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        /* ================= 5. FULLSCREEN QURAN READER MODAL ================= */
         .quran-overlay-modal {
             position: fixed;
             top: 0;
@@ -636,59 +906,70 @@
         @media (max-width: 600px) {
             .prayer-grid { grid-template-columns: repeat(3, 1fr); }
             .target-arabic-text { font-size: 1.75rem; }
+            .location-two-col { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
+    <!-- ================= 1. TOP COVER WITH THREE-DOT MENU ================= -->
     <header class="hero-cover">
+        <div class="top-menu-wrapper">
+            <span class="user-pill" id="headerUserBadge"><i class="fas fa-user-circle"></i> <span id="headerUserName">অতিথি</span></span>
+            <button type="button" class="three-dot-btn" id="openSettingsBtn" title="সেটিংস মেনু" onclick="openSettingsModal()">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+        </div>
+
         <div class="cover-header">
-            <h1>আল-কুরআন তেলাওয়াত ও নামাজ</h1>
-            <p>বিশুদ্ধ তেলাওয়াত অনুশীলন ও প্রতিদিনের নামাজের সময়সূচি</p>
+            <h1 id="appTitle">Al Quran Tilawat Assistant</h1>
+            <p id="appSubtitle">বিশুদ্ধ তেলাওয়াত অনুশীলন ও প্রতিদিনের নামাজের সময়সূচি</p>
         </div>
 
         <div class="prayer-container">
             <div class="prayer-meta">
-                <span><i class="fas fa-map-marker-alt"></i> <span id="locationName">ঢাকা, বাংলাদেশ</span></span>
+                <span><i class="fas fa-map-marker-alt"></i> <span id="locationName">Bangladesh, Dhaka</span></span>
                 <span id="hijriDate">লোড হচ্ছে...</span>
             </div>
             <div class="prayer-grid" id="prayerGrid">
-                <div class="prayer-box"><span class="p-name">ফজর</span><span class="p-time" id="fajrTime">--:--</span></div>
-                <div class="prayer-box"><span class="p-name">যোহর</span><span class="p-time" id="dhuhrTime">--:--</span></div>
-                <div class="prayer-box"><span class="p-name">আসর</span><span class="p-time" id="asrTime">--:--</span></div>
-                <div class="prayer-box"><span class="p-name">মাগরিব</span><span class="p-time" id="maghribTime">--:--</span></div>
-                <div class="prayer-box"><span class="p-name">ইশা</span><span class="p-time" id="ishaTime">--:--</span></div>
+                <div class="prayer-box"><span class="p-name" id="lblFajr">ফজর</span><span class="p-time" id="fajrTime">--:--</span></div>
+                <div class="prayer-box"><span class="p-name" id="lblDhuhr">যোহর</span><span class="p-time" id="dhuhrTime">--:--</span></div>
+                <div class="prayer-box"><span class="p-name" id="lblAsr">আসর</span><span class="p-time" id="asrTime">--:--</span></div>
+                <div class="prayer-box"><span class="p-name" id="lblMaghrib">মাগরিব</span><span class="p-time" id="maghribTime">--:--</span></div>
+                <div class="prayer-box"><span class="p-name" id="lblIsha">ইশা</span><span class="p-time" id="ishaTime">--:--</span></div>
             </div>
         </div>
     </header>
 
     <main class="main-wrapper">
 
+        <!-- ================= 2. QURAN BOOK CARD ================= -->
         <section class="quran-feature-row">
             <div class="quran-book-card" onclick="openQuranModal()">
                 <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=300&q=80" alt="পবিত্র কুরআন শরীফ" class="quran-book-img">
                 <div class="quran-book-info">
-                    <h3>আল-কুরআনুল কারীম</h3>
-                    <p>৩০ পারা ও ১১৪টি সূরা পৃষ্ঠা আকারে পড়তে এখানে ট্যাপ করুন</p>
+                    <h3 id="quranCardTitle">আল-কুরআনুল কারীম</h3>
+                    <p id="quranCardDesc">৩০ পারা ও ১১৪টি সূরা পৃষ্ঠা আকারে পড়তে এখানে ট্যাপ করুন</p>
                 </div>
-                <span class="open-badge"><i class="fas fa-book-open"></i> খুলুন</span>
+                <span class="open-badge" id="quranOpenBadge"><i class="fas fa-book-open"></i> খুলুন</span>
             </div>
         </section>
 
+        <!-- ================= 3. TELAWAT CHECKER STUDIO ================= -->
         <section class="telawat-studio">
             <div class="studio-header">
                 <div class="studio-title">
                     <i class="fas fa-microphone-alt"></i>
                     <div>
-                        <h2>তেলাওয়াত বিশুদ্ধকরণ স্টুডিও</h2>
-                        <span style="font-size: 0.8rem; color: var(--text-muted);">স্ক্রিনের আয়াতটি তেলাওয়াত করুন</span>
+                        <h2 id="studioTitle">তেলাওয়াত বিশুদ্ধকরণ স্টুডিও</h2>
+                        <span id="studioSubtitle" style="font-size: 0.8rem; color: var(--text-muted);">স্ক্রিনের আয়াতটি তেলাওয়াত করুন</span>
                     </div>
                 </div>
 
                 <div class="auto-voice-control">
-                    <span>অটো ভয়েস গাইড</span>
+                    <span id="lblAutoVoice">অটো ভয়েস গাইড</span>
                     <label class="switch">
-                        <input type="checkbox" id="autoVoiceToggle" checked>
+                        <input type="checkbox" id="autoVoiceToggle" checked onchange="syncAutoVoiceFromStudio()">
                         <span class="slider"></span>
                     </label>
                 </div>
@@ -712,7 +993,23 @@
             <div class="mihrab-ayah-card">
                 <div class="ayah-ref-badge" id="ayahRefBadge">সূরা আল-ফাতিহা : আয়াত ১</div>
                 <div class="target-arabic-text" id="targetAyahDisplay">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                <div class="bangla-pronunciation-box" id="targetBanglaPronunciation">
+                    বাংলা উচ্চারণ: বিসমিল্লাহির রাহমানির রাহীম
+                </div>
                 <div class="target-bangla-meaning" id="targetAyahMeaning">পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি।</div>
+            </div>
+
+            <!-- Below-Ayah Pronunciation & Qaida Mistake Guide -->
+            <div class="below-ayah-guide" id="belowAyahGuide">
+                <div class="guide-title">
+                    <i class="fas fa-book-reader"></i> <span id="guideHeaderText">কায়দা ও বাংলা উচ্চারণ গাইড</span>
+                </div>
+                <div class="guide-pronunciation-line" id="guidePronunciationText">
+                    উচ্চারণ: বিসমিল্লাহির রাহমানির রাহীম
+                </div>
+                <ul class="qaida-mistake-list" id="qaidaMistakeList">
+                    <li style="font-size:0.86rem; color:#6b7280;">তেলাওয়াত করলে ভুল শব্দ অনুযায়ী কোন কায়দা/হরকত/মাখরাজে ভুল হয়েছে তা এখানে দেখাবে।</li>
+                </ul>
             </div>
 
             <div class="mic-action-area">
@@ -727,6 +1024,111 @@
 
     </main>
 
+    <!-- ================= 4. SETTINGS MODAL (THREE-DOT MENU) ================= -->
+    <div class="settings-overlay" id="settingsOverlay" onclick="if(event.target===this) closeSettingsModal()">
+        <div class="settings-modal">
+            <div class="settings-header">
+                <h3><i class="fas fa-cog"></i> <span id="settingsModalTitle">অ্যাপ সেটিংস</span></h3>
+                <button class="settings-close-btn" onclick="closeSettingsModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="settings-body">
+
+                <!-- Login / Logout Section -->
+                <div class="account-box">
+                    <div class="account-status-row">
+                        <div>
+                            <div style="font-size:0.78rem; color:#047857; font-weight:700;" id="lblAccountStatus">অ্যাকাউন্ট স্ট্যাটাস</div>
+                            <div style="font-size:0.95rem; font-weight:700; color:#111827;" id="accountUserInfo">লগইন করা নেই (Guest)</div>
+                        </div>
+                        <button type="button" class="logout-btn" id="logoutBtn" style="display:none;" onclick="logoutUser()">
+                            <i class="fas fa-sign-out-alt"></i> লগআউট
+                        </button>
+                    </div>
+                    <div class="auth-btn-group" id="authLoginButtons">
+                        <button type="button" class="auth-btn google-btn" onclick="loginWithProvider('Google')">
+                            <i class="fab fa-google" style="color:#ea4335;"></i> Google
+                        </button>
+                        <button type="button" class="auth-btn facebook-btn" onclick="loginWithProvider('Facebook')">
+                            <i class="fab fa-facebook-f"></i> Facebook
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Language -->
+                <div class="setting-group">
+                    <label for="settingLang" id="lblSettingLang"><i class="fas fa-language"></i> ভাষা (Language)</label>
+                    <select id="settingLang">
+                        <option value="bn">বাংলা</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+                <!-- Country & City for Prayer Times -->
+                <div class="setting-group">
+                    <label id="lblSettingCountryCity"><i class="fas fa-globe-asia"></i> দেশ ও শহর (Country & City)</label>
+                    <div class="location-two-col">
+                        <select id="settingCountry" onchange="onCountryChanged()">
+                            <option value="Bangladesh" data-city="Dhaka">Bangladesh (বাংলাদেশ)</option>
+                            <option value="Saudi Arabia" data-city="Mecca">Saudi Arabia (সৌদি আরব)</option>
+                            <option value="United Arab Emirates" data-city="Dubai">UAE (সংযুক্ত আরব আমিরাত)</option>
+                            <option value="India" data-city="New Delhi">India (ভারত)</option>
+                            <option value="Pakistan" data-city="Karachi">Pakistan (পাকিস্তান)</option>
+                            <option value="Malaysia" data-city="Kuala Lumpur">Malaysia (মালয়েশিয়া)</option>
+                            <option value="Qatar" data-city="Doha">Qatar (কাতার)</option>
+                            <option value="Kuwait" data-city="Kuwait City">Kuwait (কুয়েত)</option>
+                            <option value="United Kingdom" data-city="London">United Kingdom (যুক্তরাজ্য)</option>
+                            <option value="United States" data-city="New York">United States (যুক্তরাষ্ট্র)</option>
+                        </select>
+                        <input type="text" id="settingCity" placeholder="শহরের নাম (যেমন: Dhaka, Chittagong)">
+                    </div>
+                </div>
+
+                <!-- Reciter -->
+                <div class="setting-group">
+                    <label for="settingReciter" id="lblSettingReciter"><i class="fas fa-headphones"></i> কারী পরিবর্তন করুন (Reciter)</label>
+                    <select id="settingReciter">
+                        <option value="Alafasy_128kbps">মিশারি রশিদ আল-আফাসি (Mishary Alafasy)</option>
+                        <option value="Abdul_Basit_Murattal_192kbps">আব্দুল বাসিত (Abdul Basit)</option>
+                        <option value="Husary_128kbps">মাহমুদ খলিল আল-হুসরি (Al-Husary)</option>
+                        <option value="Abdurrahmaan_As-Sudais_192kbps">আব্দুর রহমান আস-সুদাইস (As-Sudais)</option>
+                    </select>
+                </div>
+
+                <!-- Prayer Method & Madhab -->
+                <div class="setting-group">
+                    <label for="settingMethod" id="lblSettingMethod"><i class="fas fa-clock"></i> নামাজের সময়সূচির পদ্ধতি (Method)</label>
+                    <select id="settingMethod">
+                        <option value="1">করাচি / বাংলাদেশ স্ট্যান্ডার্ড (Karachi)</option>
+                        <option value="4">মক্কা - উম্মুল কুরা (Umm al-Qura)</option>
+                        <option value="2">ISNA (উত্তর আমেরিকা)</option>
+                        <option value="5">মিশরীয় জরিপ (Egyptian)</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label for="settingSchool" id="lblSettingSchool"><i class="fas fa-mosque"></i> আসর নামাজের মাজহাব (School)</label>
+                    <select id="settingSchool">
+                        <option value="1">হানাফি (Hanafi)</option>
+                        <option value="0">শাফি / হাম্বলি / মালিকি (Shafi)</option>
+                    </select>
+                </div>
+
+                <div class="setting-row-switch">
+                    <span id="lblSettingAutoVoice"><i class="fas fa-volume-up"></i> অটো ভয়েস গাইড</span>
+                    <label class="switch">
+                        <input type="checkbox" id="settingAutoVoice" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <button type="button" class="save-settings-btn" id="saveSettingsBtn" onclick="saveAndApplySettings()">
+                    <i class="fas fa-check-circle"></i> সেটিংস সংরক্ষণ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 5. FULLSCREEN QURAN READER MODAL ================= -->
     <div class="quran-overlay-modal" id="quranOverlayModal">
         <div class="modal-top-bar">
             <button class="back-btn" id="modalBackBtn" onclick="handleModalBack()">
@@ -745,25 +1147,212 @@
     </div>
 
     <script>
-        /* ================= 1. PRAYER TIMES ================= */
-        async function loadPrayerTimes() {
-            const defaultLat = 23.8103;
-            const defaultLon = 90.4125;
+        /* ================= 0. APP SETTINGS, AUTH & TRANSLATIONS ================= */
+        const defaultSettings = {
+            lang: 'bn',
+            reciter: 'Alafasy_128kbps',
+            method: '1',
+            school: '1',
+            autoVoice: true,
+            country: 'Bangladesh',
+            city: 'Dhaka',
+            user: null // { provider: 'Google', name: '...' }
+        };
 
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    pos => fetchPrayerAPI(pos.coords.latitude, pos.coords.longitude, "আপনার বর্তমান অবস্থান"),
-                    () => fetchPrayerAPI(defaultLat, defaultLon, "ঢাকা, বাংলাদেশ")
-                );
+        let appSettings = { ...defaultSettings, ...JSON.parse(localStorage.getItem('quranAppSettings') || '{}') };
+
+        const i18n = {
+            bn: {
+                appTitle: 'আল-কুরআন তেলাওয়াত ও নামাজ',
+                appSubtitle: 'বিশুদ্ধ তেলাওয়াত অনুশীলন ও প্রতিদিনের নামাজের সময়সূচি',
+                fajr: 'ফজর', dhuhr: 'যোহর', asr: 'আসর', maghrib: 'মাগরিব', isha: 'ইশা',
+                quranCardTitle: 'আল-কুরআনুল কারীম',
+                quranCardDesc: '৩০ পারা ও ১১৪টি সূরা পৃষ্ঠা আকারে পড়তে এখানে ট্যাপ করুন',
+                openBadge: '<i class="fas fa-book-open"></i> খুলুন',
+                studioTitle: 'তেলাওয়াত বিশুদ্ধকরণ স্টুডিও',
+                studioSubtitle: 'স্ক্রিনের আয়াতটি তেলাওয়াত করুন',
+                autoVoice: 'অটো ভয়েস গাইড',
+                listenBtn: '<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন',
+                playingBtn: '<i class="fas fa-stop-circle"></i> তিলাওয়াত চলছে...',
+                micIdle: 'মাইক্রোফোনে ট্যাপ করে উপরের আয়াতটি পড়ুন',
+                micListening: 'শোনা হচ্ছে... স্পষ্টভাবে আয়াতটি তেলাওয়াত করুন',
+                micAgain: 'পুনরায় যাচাই করতে মাইক্রোফোনে ট্যাপ করুন',
+                backBtn: '<i class="fas fa-arrow-left"></i> ফিরে যান',
+                tabSurah: 'সূরা সমূহ (১১৪)',
+                tabPara: 'পারা সমূহ (৩০)',
+                settingsTitle: 'অ্যাপ সেটিংস',
+                lblLang: '<i class="fas fa-language"></i> ভাষা (Language)',
+                lblCountryCity: '<i class="fas fa-globe-asia"></i> দেশ ও শহর (Country & City)',
+                lblReciter: '<i class="fas fa-headphones"></i> কারী পরিবর্তন করুন (Reciter)',
+                lblMethod: '<i class="fas fa-clock"></i> নামাজের সময়সূচির পদ্ধতি (Method)',
+                lblSchool: '<i class="fas fa-mosque"></i> আসর নামাজের মাজহাব (School)',
+                lblAutoVoice: '<i class="fas fa-volume-up"></i> অটো ভয়েস গাইড',
+                saveBtn: '<i class="fas fa-check-circle"></i> সেটিংস সংরক্ষণ করুন',
+                guest: 'অতিথি',
+                notLoggedIn: 'লগইন করা নেই (Guest)'
+            },
+            en: {
+                appTitle: 'Al-Quran Recitation & Prayer',
+                appSubtitle: 'Correct your recitation with daily prayer times',
+                fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha',
+                quranCardTitle: 'Al-Quran Al-Kareem',
+                quranCardDesc: 'Tap here to read 30 Juz & 114 Surahs page by page',
+                openBadge: '<i class="fas fa-book-open"></i> Open',
+                studioTitle: 'Recitation Correction Studio',
+                studioSubtitle: 'Recite the Ayah displayed on screen',
+                autoVoice: 'Auto Voice Guide',
+                listenBtn: '<i class="fas fa-volume-up"></i> Listen Correct Recitation',
+                playingBtn: '<i class="fas fa-stop-circle"></i> Playing...',
+                micIdle: 'Tap the microphone and recite the Ayah above',
+                micListening: 'Listening... recite clearly',
+                micAgain: 'Tap microphone to verify again',
+                backBtn: '<i class="fas fa-arrow-left"></i> Back',
+                tabSurah: 'Surahs (114)',
+                tabPara: 'Juz / Para (30)',
+                settingsTitle: 'App Settings',
+                lblLang: '<i class="fas fa-language"></i> Language',
+                lblCountryCity: '<i class="fas fa-globe-asia"></i> Country & City',
+                lblReciter: '<i class="fas fa-headphones"></i> Select Reciter (Qari)',
+                lblMethod: '<i class="fas fa-clock"></i> Prayer Calculation Method',
+                lblSchool: '<i class="fas fa-mosque"></i> Asr Juristic School',
+                lblAutoVoice: '<i class="fas fa-volume-up"></i> Auto Voice Guide',
+                saveBtn: '<i class="fas fa-check-circle"></i> Save Settings',
+                guest: 'Guest',
+                notLoggedIn: 'Not logged in (Guest)'
+            }
+        };
+
+        function persistSettings() {
+            localStorage.setItem('quranAppSettings', JSON.stringify(appSettings));
+        }
+
+        function updateAuthUI() {
+            const t = i18n[appSettings.lang] || i18n.bn;
+            const badgeName = document.getElementById('headerUserName');
+            const userInfo = document.getElementById('accountUserInfo');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const loginBtns = document.getElementById('authLoginButtons');
+
+            if (appSettings.user && appSettings.user.name) {
+                badgeName.textContent = appSettings.user.name;
+                userInfo.textContent = `${appSettings.user.name} (${appSettings.user.provider})`;
+                logoutBtn.style.display = 'inline-flex';
+                loginBtns.style.display = 'none';
             } else {
-                fetchPrayerAPI(defaultLat, defaultLon, "ঢাকা, বাংলাদেশ");
+                badgeName.textContent = t.guest;
+                userInfo.textContent = t.notLoggedIn;
+                logoutBtn.style.display = 'none';
+                loginBtns.style.display = 'grid';
             }
         }
 
-        async function fetchPrayerAPI(lat, lon, locLabel) {
-            document.getElementById('locationName').textContent = locLabel;
+        function loginWithProvider(provider) {
+            const inputName = prompt(
+                appSettings.lang === 'en'
+                    ? `Enter your ${provider} account name:`
+                    : `${provider} অ্যাকাউন্টের নাম লিখুন:`
+            );
+            const finalName = (inputName && inputName.trim()) ? inputName.trim() : `${provider} User`;
+            appSettings.user = { provider, name: finalName };
+            persistSettings();
+            updateAuthUI();
+        }
+
+        function logoutUser() {
+            appSettings.user = null;
+            persistSettings();
+            updateAuthUI();
+        }
+
+        function onCountryChanged() {
+            const countrySelect = document.getElementById('settingCountry');
+            const selectedOption = countrySelect.options[countrySelect.selectedIndex];
+            const defaultCity = selectedOption.getAttribute('data-city') || '';
+            document.getElementById('settingCity').value = defaultCity;
+        }
+
+        function applyLanguageUI() {
+            const t = i18n[appSettings.lang] || i18n.bn;
+            document.getElementById('appTitle').textContent = t.appTitle;
+            document.getElementById('appSubtitle').textContent = t.appSubtitle;
+            document.getElementById('lblFajr').textContent = t.fajr;
+            document.getElementById('lblDhuhr').textContent = t.dhuhr;
+            document.getElementById('lblAsr').textContent = t.asr;
+            document.getElementById('lblMaghrib').textContent = t.maghrib;
+            document.getElementById('lblIsha').textContent = t.isha;
+            document.getElementById('quranCardTitle').textContent = t.quranCardTitle;
+            document.getElementById('quranCardDesc').textContent = t.quranCardDesc;
+            document.getElementById('quranOpenBadge').innerHTML = t.openBadge;
+            document.getElementById('studioTitle').textContent = t.studioTitle;
+            document.getElementById('studioSubtitle').textContent = t.studioSubtitle;
+            document.getElementById('lblAutoVoice').textContent = t.autoVoice;
+            document.getElementById('listenCorrectBtn').innerHTML = t.listenBtn;
+            document.getElementById('micStatus').textContent = t.micIdle;
+            document.getElementById('modalBackBtn').innerHTML = t.backBtn;
+            document.getElementById('tabSurah').textContent = t.tabSurah;
+            document.getElementById('tabPara').textContent = t.tabPara;
+            document.getElementById('settingsModalTitle').textContent = t.settingsTitle;
+            document.getElementById('lblSettingLang').innerHTML = t.lblLang;
+            document.getElementById('lblSettingCountryCity').innerHTML = t.lblCountryCity;
+            document.getElementById('lblSettingReciter').innerHTML = t.lblReciter;
+            document.getElementById('lblSettingMethod').innerHTML = t.lblMethod;
+            document.getElementById('lblSettingSchool').innerHTML = t.lblSchool;
+            document.getElementById('lblSettingAutoVoice').innerHTML = t.lblAutoVoice;
+            document.getElementById('saveSettingsBtn').innerHTML = t.saveBtn;
+            document.getElementById('autoVoiceToggle').checked = appSettings.autoVoice;
+            updateAuthUI();
+        }
+
+        function openSettingsModal() {
+            document.getElementById('settingLang').value = appSettings.lang;
+            document.getElementById('settingCountry').value = appSettings.country;
+            document.getElementById('settingCity').value = appSettings.city;
+            document.getElementById('settingReciter').value = appSettings.reciter;
+            document.getElementById('settingMethod').value = appSettings.method;
+            document.getElementById('settingSchool').value = appSettings.school;
+            document.getElementById('settingAutoVoice').checked = appSettings.autoVoice;
+            document.getElementById('settingsOverlay').classList.add('open');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsOverlay').classList.remove('open');
+        }
+
+        function syncAutoVoiceFromStudio() {
+            appSettings.autoVoice = document.getElementById('autoVoiceToggle').checked;
+            persistSettings();
+        }
+
+        function saveAndApplySettings() {
+            appSettings.lang = document.getElementById('settingLang').value;
+            appSettings.country = document.getElementById('settingCountry').value;
+            const cityVal = document.getElementById('settingCity').value.trim();
+            appSettings.city = cityVal || document.getElementById('settingCountry').options[document.getElementById('settingCountry').selectedIndex].getAttribute('data-city') || 'Dhaka';
+            appSettings.reciter = document.getElementById('settingReciter').value;
+            appSettings.method = document.getElementById('settingMethod').value;
+            appSettings.school = document.getElementById('settingSchool').value;
+            appSettings.autoVoice = document.getElementById('settingAutoVoice').checked;
+
+            persistSettings();
+
+            const audioEl = document.getElementById('correctRecitationAudio');
+            audioEl.pause();
+            audioEl.currentTime = 0;
+
+            applyLanguageUI();
+            loadPrayerTimes();
+            closeSettingsModal();
+        }
+
+        /* ================= 1. PRAYER TIMES BY COUNTRY & CITY ================= */
+        async function loadPrayerTimes() {
+            const country = appSettings.country || 'Bangladesh';
+            const city = appSettings.city || 'Dhaka';
+            document.getElementById('locationName').textContent = `${country}, ${city}`;
+
             try {
-                const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=1&school=1`);
+                const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${appSettings.method}&school=${appSettings.school}`;
+                const res = await fetch(url);
                 const data = await res.json();
                 if (data.code === 200) {
                     const timings = data.data.timings;
@@ -773,11 +1362,13 @@
                     document.getElementById('asrTime').textContent = format12Hour(timings.Asr);
                     document.getElementById('maghribTime').textContent = format12Hour(timings.Maghrib);
                     document.getElementById('ishaTime').textContent = format12Hour(timings.Isha);
-                    document.getElementById('hijriDate').textContent = `${hijri.day} ${hijri.month.en}, ${hijri.year} হিজরি`;
+                    document.getElementById('hijriDate').textContent = `${hijri.day} ${hijri.month.en}, ${hijri.year} ${appSettings.lang === 'en' ? 'AH' : 'হিজরি'}`;
                     highlightCurrentPrayer(timings);
+                } else {
+                    document.getElementById('hijriDate').textContent = appSettings.lang === 'en' ? "City not found" : "শহর খুঁজে পাওয়া যায়নি";
                 }
             } catch (e) {
-                document.getElementById('hijriDate').textContent = "সময়সূচি লোড হতে সমস্যা হয়েছে";
+                document.getElementById('hijriDate').textContent = appSettings.lang === 'en' ? "Failed to load schedule" : "সময়সূচি লোড হতে সমস্যা হয়েছে";
             }
         }
 
@@ -831,7 +1422,7 @@
             quranModal.classList.add('open');
             isReadingPages = false;
             modalTabsBar.style.display = 'flex';
-            modalHeaderTitle.textContent = "আল-কুরআনুল কারীম";
+            modalHeaderTitle.textContent = appSettings.lang === 'en' ? "Al-Quran Al-Kareem" : "আল-কুরআনুল কারীম";
             switchQuranTab(currentTab);
         }
 
@@ -839,7 +1430,7 @@
             if (isReadingPages) {
                 isReadingPages = false;
                 modalTabsBar.style.display = 'flex';
-                modalHeaderTitle.textContent = "আল-কুরআনুল কারীম";
+                modalHeaderTitle.textContent = appSettings.lang === 'en' ? "Al-Quran Al-Kareem" : "আল-কুরআনুল কারীম";
                 switchQuranTab(currentTab);
             } else {
                 quranModal.classList.remove('open');
@@ -864,7 +1455,7 @@
                 const paraNum = idx + 1;
                 html += `
                     <div class="quran-list-item" onclick="loadQuranPages('juz', ${paraNum}, '${name}')">
-                        <div class="num">পারা নং ${paraNum}</div>
+                        <div class="num">${appSettings.lang === 'en' ? 'Juz' : 'পারা নং'} ${paraNum}</div>
                         <div class="title">${name}</div>
                     </div>
                 `;
@@ -939,7 +1530,7 @@
                             <div style="display:flex; justify-content:space-between; align-items:center;">
                                 <span class="page-header-tag">পৃষ্ঠা নং: ${pageNum}</span>
                                 <button class="practice-this-btn" onclick="selectAyahForTelawat('${sampleAyahText}', '${sampleRef}', ${sampleSurahNum}, ${sampleAyahNum})">
-                                    <i class="fas fa-microphone"></i> এই পৃষ্ঠা থেকে তেলাওয়াত যাচাই করুন
+                                    <i class="fas fa-microphone"></i> ${appSettings.lang === 'en' ? 'Practice this page' : 'এই পৃষ্ঠা থেকে তেলাওয়াত যাচাই করুন'}
                                 </button>
                             </div>
                             <div class="page-arabic-content">${arabicJoined}</div>
@@ -958,70 +1549,160 @@
         function selectAyahForTelawat(arabicText, refTitle, surahNum = 1, ayahNum = 1) {
             currentTargetArabic = arabicText;
             currentAudioMeta = { surah: surahNum, ayah: ayahNum };
+            const pron = generateBanglaPronunciation(arabicText);
             document.getElementById('ayahRefBadge').textContent = refTitle;
             document.getElementById('targetAyahDisplay').textContent = arabicText;
-            document.getElementById('targetAyahMeaning').textContent = "কুরআন মাজীদ থেকে নির্বাচিত আয়াত";
+            document.getElementById('targetBanglaPronunciation').textContent = `বাংলা উচ্চারণ: ${pron}`;
+            document.getElementById('guidePronunciationText').textContent = `উচ্চারণ: ${pron}`;
+            document.getElementById('targetAyahMeaning').textContent = appSettings.lang === 'en' ? "Selected Ayah from Quran Reader" : "কুরআন মাজীদ থেকে নির্বাচিত আয়াত";
+            resetGuideMistakes();
             document.getElementById('feedbackBox').classList.remove('show');
             quranModal.classList.remove('open');
         }
 
-        /* ================= 3. TELAWAT VERIFICATION & AUDIO ================= */
+        /* ================= 3. TELAWAT VERIFICATION, QAIDA & BANGLA PRONUNCIATION ================= */
         const presetAyahs = [
-            { surah: 1, ayah: 1, ref: "সূরা আল-ফাতিহা : আয়াত ১", ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", bn: "পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি।" },
-            { surah: 1, ayah: 2, ref: "সূরা আল-ফাতিহা : আয়াত ২", ar: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", bn: "সকল প্রশংসা জগতসমূহের প্রতিপালক আল্লাহর জন্য।" },
-            { surah: 112, ayah: 1, ref: "সূরা আল-ইখলাস : আয়াত ১", ar: "قُلْ هُوَ اللَّهُ أَحَدٌ", bn: "বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়।" },
-            { surah: 112, ayah: 2, ref: "সূরা আল-ইখলাস : আয়াত ২", ar: "اللَّهُ الصَّمَدُ", bn: "আল্লাহ অমুখাপেক্ষী।" },
-            { surah: 108, ayah: 1, ref: "সূরা আল-কাওসার : আয়াত ১", ar: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", bn: "নিশ্চয়ই আমি আপনাকে কাওসার দান করেছি।" },
-            { surah: 103, ayah: 1, ref: "সূরা আল-আসর : আয়াত ১-২", ar: "وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", bn: "সময়ের কসম! নিশ্চয়ই মানুষ ক্ষতিগ্রস্ত।" }
+            {
+                surah: 1, ayah: 1,
+                ref: "সূরা আল-ফাতিহা : আয়াত ১",
+                ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                bnPron: "বিসমিল্লাহির রাহমানির রাহীম",
+                bn: "পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি।"
+            },
+            {
+                surah: 1, ayah: 2,
+                ref: "সূরা আল-ফাতিহা : আয়াত ২",
+                ar: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+                bnPron: "আলহামদুলিল্লাহি রাব্বিল আলামীন",
+                bn: "সকল প্রশংসা জগতসমূহের প্রতিপালক আল্লাহর জন্য।"
+            },
+            {
+                surah: 112, ayah: 1,
+                ref: "সূরা আল-ইখলাস : আয়াত ১",
+                ar: "قُلْ هُوَ اللَّهُ أَحَدٌ",
+                bnPron: "কুল হুওয়াল্লাহু আহাদ",
+                bn: "বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়।"
+            },
+            {
+                surah: 112, ayah: 2,
+                ref: "সূরা আল-ইখলাস : আয়াত ২",
+                ar: "اللَّهُ الصَّمَدُ",
+                bnPron: "আল্লাহুস সামাদ",
+                bn: "আল্লাহ অমুখাপেক্ষী।"
+            },
+            {
+                surah: 108, ayah: 1,
+                ref: "সূরা আল-কাওসার : আয়াত ১",
+                ar: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+                bnPron: "ইন্না আ'তাইনাকাল কাওসার",
+                bn: "নিশ্চয়ই আমি আপনাকে কাওসার দান করেছি।"
+            },
+            {
+                surah: 103, ayah: 1,
+                ref: "সূরা আল-আসর : আয়াত ১-২",
+                ar: "وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ",
+                bnPron: "ওয়াল আসরি ইন্নাল ইনসানা লাফী খুসর",
+                bn: "সময়ের কসম! নিশ্চয়ই মানুষ ক্ষতিগ্রস্ত।"
+            }
         ];
 
         let currentTargetArabic = presetAyahs[0].ar;
+        let currentBanglaPron = presetAyahs[0].bnPron;
         let currentAudioMeta = { surah: presetAyahs[0].surah, ayah: presetAyahs[0].ayah };
+
         const micBtn = document.getElementById('micBtn');
         const micStatus = document.getElementById('micStatus');
         const feedbackBox = document.getElementById('feedbackBox');
         const targetAyahDisplay = document.getElementById('targetAyahDisplay');
+        const qaidaMistakeList = document.getElementById('qaidaMistakeList');
+
+        function generateBanglaPronunciation(arabicText) {
+            const letterMap = {
+                'ا': 'আ', 'أ': 'আ', 'إ': 'ই', 'آ': 'আ', 'ٱ': 'আল',
+                'ب': 'ব', 'ت': 'ত', 'ث': 'ছ', 'ج': 'জ', 'ح': 'হা',
+                'خ': 'খ', 'د': 'দ', 'ذ': 'য', 'ر': 'র', 'ز': 'য',
+                'س': 'স', 'ش': 'শ', 'ص': 'স্ব', 'ض': 'দ্ব', 'ط': 'ত্ব',
+                'ظ': 'য্ব', 'ع': 'আ', 'غ': 'গ', 'ف': 'ফ', 'ق': 'ক্ব',
+                'ك': 'ক', 'ل': 'ল', 'ম': 'ম', 'ন': 'ন', 'و': 'ওয়া',
+                'ه': 'হ', 'ة': 'হ', 'ء': 'আ', 'ئ': 'ই', 'ؤ': 'উ', 'ي': 'য়ী', 'ى': 'আ'
+            };
+            const words = arabicText.trim().split(/\s+/);
+            return words.map(w => {
+                const chars = [...w];
+                const mapped = chars.map(ch => letterMap[ch] || '').join('');
+                return mapped || w;
+            }).join(' ');
+        }
+
+        function detectQaidaRuleForWord(origWord) {
+            const rules = [];
+            if (/[\u0651]/.test(origWord)) {
+                rules.push("তাশদীদ (شدة): শব্দে তাশদীদ রয়েছে, হরফটি শক্ত করে টেনে পড়তে হবে।");
+            }
+            if (/[\u064B\u064C\u064D]/.test(origWord)) {
+                rules.push("তানবীন (تنوين): দুই যবর/যের/পেশের উচ্চারণ (নূন সাকিন/গুন্নাহর নিয়ম) খেয়াল করুন।");
+            }
+            if (/[صضطظقغحعخثذ]/.test(origWord)) {
+                rules.push("মাখরাজ ও সিফাত: মোটা হরফ বা গলার/জিহ্বার বিশেষ মাখরাজ সঠিক রাখুন।");
+            }
+            if (/[\u0670]/.test(origWord) || /[اوي]/.test(origWord)) {
+                rules.push("মাদ্দ (مد): টান বা মাদ্দের হরফ থাকলে পরিমাণমতো টান দিন।");
+            }
+            if (rules.length === 0) {
+                rules.push("হরকত ও মাখরাজ: যবর, যের, পেশ ও হরফের সঠিক মাখরাজ অনুযায়ী পুনরায় পড়ুন।");
+            }
+            return rules.join(" | ");
+        }
+
+        function resetGuideMistakes() {
+            qaidaMistakeList.innerHTML = `<li style="font-size:0.86rem; color:#6b7280;">তেলাওয়াত করলে ভুল শব্দ অনুযায়ী কোন কায়দা/হরকত/মাখরাজে ভুল হয়েছে তা এখানে দেখাবে।</li>`;
+        }
 
         function changeTargetAyah() {
             const idx = document.getElementById('presetAyahSelect').value;
             const item = presetAyahs[idx];
             currentTargetArabic = item.ar;
+            currentBanglaPron = item.bnPron;
             currentAudioMeta = { surah: item.surah, ayah: item.ayah };
             document.getElementById('ayahRefBadge').textContent = item.ref;
             targetAyahDisplay.textContent = item.ar;
+            document.getElementById('targetBanglaPronunciation').textContent = `বাংলা উচ্চারণ: ${item.bnPron}`;
+            document.getElementById('guidePronunciationText').textContent = `উচ্চারণ: ${item.bnPron}`;
             document.getElementById('targetAyahMeaning').textContent = item.bn;
+            resetGuideMistakes();
             feedbackBox.classList.remove('show');
         }
 
         function playCorrectRecitation() {
             const audioEl = document.getElementById('correctRecitationAudio');
             const btnEl = document.getElementById('listenCorrectBtn');
+            const t = i18n[appSettings.lang] || i18n.bn;
 
             if (!currentAudioMeta.surah || !currentAudioMeta.ayah) {
-                micStatus.textContent = "এই আয়াতের অডিও লিংক পাওয়া যায়নি।";
+                micStatus.textContent = appSettings.lang === 'en' ? "Audio not available for this Ayah." : "এই আয়াতের অডিও লিংক পাওয়া যায়নি।";
                 return;
             }
 
             const s = String(currentAudioMeta.surah).padStart(3, '0');
             const a = String(currentAudioMeta.ayah).padStart(3, '0');
-            const audioUrl = `https://everyayah.com/data/Alafasy_128kbps/${s}${a}.mp3`;
+            const audioUrl = `https://everyayah.com/data/${appSettings.reciter}/${s}${a}.mp3`;
 
             if (!audioEl.paused && audioEl.src === audioUrl) {
                 audioEl.pause();
                 audioEl.currentTime = 0;
-                btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
+                btnEl.innerHTML = t.listenBtn;
                 return;
             }
 
             audioEl.src = audioUrl;
-            btnEl.innerHTML = `<i class="fas fa-stop-circle"></i> তিলাওয়াত চলছে...`;
+            btnEl.innerHTML = t.playingBtn;
             audioEl.play().catch(() => {
-                micStatus.textContent = "অডিও চালু করা যায়নি, ইন্টারনেট সংযোগ চেক করুন।";
-                btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
+                micStatus.textContent = appSettings.lang === 'en' ? "Could not play audio. Check internet." : "অডিও চালু করা যায়নি, ইন্টারনেট সংযোগ চেক করুন।";
+                btnEl.innerHTML = t.listenBtn;
             });
 
             audioEl.onended = () => {
-                btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
+                btnEl.innerHTML = t.listenBtn;
             };
         }
 
@@ -1036,12 +1717,10 @@
         }
 
         function speakFeedback(text) {
-            const isAutoOn = document.getElementById('autoVoiceToggle').checked;
-            if (!isAutoOn || !('speechSynthesis' in window)) return;
-
+            if (!appSettings.autoVoice || !('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
             const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'bn-BD';
+            utterance.lang = appSettings.lang === 'en' ? 'en-US' : 'bn-BD';
             utterance.rate = 0.95;
             window.speechSynthesis.speak(utterance);
         }
@@ -1059,8 +1738,9 @@
             recognition.onstart = () => {
                 isRecording = true;
                 micBtn.classList.add('recording');
-                micStatus.textContent = "শোনা হচ্ছে... স্পষ্টভাবে আয়াতটি তেলাওয়াত করুন";
+                micStatus.textContent = (i18n[appSettings.lang] || i18n.bn).micListening;
                 targetAyahDisplay.innerHTML = currentTargetArabic;
+                resetGuideMistakes();
                 feedbackBox.classList.remove('show');
             };
 
@@ -1070,19 +1750,19 @@
             };
 
             recognition.onerror = () => {
-                micStatus.textContent = "আওয়াজ স্পষ্ট পাওয়া যায়নি, আবার চেষ্টা করুন।";
+                micStatus.textContent = appSettings.lang === 'en' ? "Could not hear clearly. Try again." : "আওয়াজ স্পষ্ট পাওয়া যায়নি, আবার চেষ্টা করুন।";
             };
 
             recognition.onend = () => {
                 isRecording = false;
                 micBtn.classList.remove('recording');
-                micStatus.textContent = "পুনরায় যাচাই করতে মাইক্রোফোনে ট্যাপ করুন";
+                micStatus.textContent = (i18n[appSettings.lang] || i18n.bn).micAgain;
             };
         }
 
         micBtn.addEventListener('click', () => {
             if (!recognition) {
-                alert("আপনার ব্রাউজারে ভয়েস রিকগনিশন সাপোর্ট করছে না। অনুগ্রহ করে Google Chrome ব্যবহার করুন।");
+                alert(appSettings.lang === 'en' ? "Speech recognition not supported. Use Google Chrome." : "আপনার ব্রাউজারে ভয়েস রিকগনিশন সাপোর্ট করছে না। অনুগ্রহ করে Google Chrome ব্যবহার করুন।");
                 return;
             }
             if (isRecording) {
@@ -1106,16 +1786,16 @@
 
             if (similarityRatio < 0.3) {
                 targetAyahDisplay.innerHTML = targetAr;
+                resetGuideMistakes();
                 feedbackBox.className = "feedback-box show status-neutral";
-                feedbackBox.innerHTML = `
-                    <strong><i class="fas fa-info-circle"></i> ভিন্ন আয়াত বা অস্পষ্ট পাঠ:</strong>
-                    আপনি সম্ভবত স্ক্রিনে থাকা আয়াতটি পাঠ করেননি। অনুগ্রহ করে উপরের নির্ধারিত আয়াতটি তেলাওয়াত করুন।
-                `;
+                feedbackBox.innerHTML = appSettings.lang === 'en'
+                    ? `<strong><i class="fas fa-info-circle"></i> Different Ayah:</strong> Please recite the Ayah shown on screen.`
+                    : `<strong><i class="fas fa-info-circle"></i> ভিন্ন আয়াত বা অস্পষ্ট পাঠ:</strong> আপনি সম্ভবত স্ক্রিনে থাকা আয়াতটি পাঠ করেননি। অনুগ্রহ করে উপরের নির্ধারিত আয়াতটি তেলাওয়াত করুন।`;
                 return;
             }
 
             let errorCount = 0;
-            let wrongWordsList = [];
+            let mistakeDetails = [];
 
             const highlightedHTML = targetOriginalWords.map((origWord, index) => {
                 const cleanTarget = cleanArabic(origWord);
@@ -1123,7 +1803,8 @@
 
                 if (cleanTarget !== cleanSpoken) {
                     errorCount++;
-                    wrongWordsList.push(origWord);
+                    const ruleDesc = detectQaidaRuleForWord(origWord);
+                    mistakeDetails.push(`<li class="qaida-mistake-item"><strong>${origWord}:</strong> ${ruleDesc}</li>`);
                     return `<span class="err-word">${origWord}</span>`;
                 }
                 return origWord;
@@ -1132,22 +1813,26 @@
             targetAyahDisplay.innerHTML = highlightedHTML;
 
             if (errorCount === 0) {
+                qaidaMistakeList.innerHTML = `<li style="font-size:0.88rem; color:#065f46; font-weight:600;"><i class="fas fa-check"></i> কোনো কায়দা বা উচ্চারণে ভুল পাওয়া যায়নি।</li>`;
                 feedbackBox.className = "feedback-box show status-correct";
-                feedbackBox.innerHTML = `
-                    <strong><i class="fas fa-check-circle"></i> মাশাআল্লাহ! আপনার তেলাওয়াত সম্পূর্ণ সঠিক হয়েছে।</strong>
-                `;
-                speakFeedback("মাশাআল্লাহ, আপনার তেলাওয়াত সম্পূর্ণ সঠিক হয়েছে।");
+                feedbackBox.innerHTML = appSettings.lang === 'en'
+                    ? `<strong><i class="fas fa-check-circle"></i> MashAllah! Your recitation is completely correct.</strong>`
+                    : `<strong><i class="fas fa-check-circle"></i> মাশাআল্লাহ! আপনার তেলাওয়াত সম্পূর্ণ সঠিক হয়েছে।</strong>`;
+                speakFeedback(appSettings.lang === 'en' ? "MashAllah, your recitation is correct." : "মাশাআল্লাহ, আপনার তেলাওয়াত সম্পূর্ণ সঠিক হয়েছে।");
             } else {
+                qaidaMistakeList.innerHTML = mistakeDetails.join('');
                 feedbackBox.className = "feedback-box show status-error";
-                feedbackBox.innerHTML = `
-                    <strong><i class="fas fa-exclamation-triangle"></i> তেলাওয়াতে ${errorCount}টি স্থানে ভুল পাওয়া গেছে:</strong>
-                    <p style="margin-top:6px; font-size:0.9rem;">ভুল শব্দগুলোর নিচে লাল দাগ দেওয়া হয়েছে। সঠিক উচ্চারণ দেখে আবার পড়ুন।</p>
-                `;
-                speakFeedback(`আপনার তেলাওয়াতে ${errorCount}টি শব্দে ভুল হয়েছে। লাল দাগ দেওয়া শব্দগুলো আবার শুদ্ধ করে পড়ুন।`);
+                feedbackBox.innerHTML = appSettings.lang === 'en'
+                    ? `<strong><i class="fas fa-exclamation-triangle"></i> ${errorCount} mistake(s) found:</strong><p style="margin-top:6px; font-size:0.9rem;">Incorrect words are underlined in red and Qaida hints are shown below the Ayah.</p>`
+                    : `<strong><i class="fas fa-exclamation-triangle"></i> তেলাওয়াতে ${errorCount}টি স্থানে ভুল পাওয়া গেছে:</strong><p style="margin-top:6px; font-size:0.9rem;">ভুল শব্দের নিচে লাল দাগ এবং আয়াতের নিচে কায়দা ও বাংলা উচ্চারণ গাইড দেখানো হয়েছে।</p>`;
+                speakFeedback(appSettings.lang === 'en'
+                    ? `You made ${errorCount} mistakes. Check the Qaida hints below the Ayah.`
+                    : `আপনার তেলাওয়াতে ${errorCount}টি শব্দে ভুল হয়েছে। আয়াতের নিচে কায়দা ও উচ্চারণ গাইড দেখুন।`);
             }
         }
 
         window.onload = () => {
+            applyLanguageUI();
             loadPrayerTimes();
         };
     </script>
