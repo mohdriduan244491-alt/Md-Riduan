@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>আল-কুরআন তেলাওয়াত স্টুডিও ও নামাজের সময়সূচি</title>
-    <!-- Google Fonts: Hind Siliguri & Amiri Quranic Font -->
     <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
             --primary: #064e3b;
@@ -38,7 +36,7 @@
 
         /* ================= 1. TOP ISLAMIC COVER & PRAYER TIMES ================= */
         .hero-cover {
-            background: linear-gradient(135deg, rgba(6, 78, 59, 0.94), rgba(2, 44, 34, 0.96)), 
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.94), rgba(2, 44, 34, 0.96)),
                         url('https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
             color: white;
             padding: 28px 20px 35px;
@@ -252,7 +250,6 @@
             color: var(--primary);
         }
 
-        /* Auto Voice Toggle Switch */
         .auto-voice-control {
             display: flex;
             align-items: center;
@@ -298,11 +295,10 @@
         input:checked + .slider { background-color: var(--primary-light); }
         input:checked + .slider:before { transform: translateX(20px); }
 
-        /* Ayah Selector inside Studio */
         .ayah-selector-bar {
             display: flex;
             gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
         }
 
@@ -318,7 +314,26 @@
             outline: none;
         }
 
-        /* Screen Ayah Display Box (Uncommon Mihrab Style) */
+        .listen-correct-btn {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            color: #fff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+            transition: transform 0.2s ease;
+        }
+
+        .listen-correct-btn:hover {
+            transform: translateY(-1px);
+        }
+
         .mihrab-ayah-card {
             background: radial-gradient(circle at top, #fffbeb, #fef3c7 90%);
             border: 2px solid #f59e0b;
@@ -358,7 +373,6 @@
             border-top: 1px solid rgba(217, 119, 6, 0.25);
         }
 
-        /* Red Underline for Wrong Words Only */
         .err-word {
             color: var(--danger);
             text-decoration: underline wavy var(--danger);
@@ -370,7 +384,6 @@
             font-weight: bold;
         }
 
-        /* Mic Button & Wave */
         .mic-action-area {
             display: flex;
             flex-direction: column;
@@ -411,7 +424,6 @@
             color: var(--text-muted);
         }
 
-        /* Feedback Report Box */
         .feedback-box {
             margin-top: 20px;
             padding: 16px;
@@ -444,7 +456,7 @@
             color: #374151;
         }
 
-        /* ================= 4. FULL-SCREEN QURAN READER MODAL (NOT BELOW) ================= */
+        /* ================= 4. SEPARATE FULLSCREEN QURAN READER MODAL ================= */
         .quran-overlay-modal {
             position: fixed;
             top: 0;
@@ -529,7 +541,6 @@
             margin: 0 auto;
         }
 
-        /* List Grid for Para & Surah */
         .item-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -566,7 +577,6 @@
             margin-top: 2px;
         }
 
-        /* Quran Pages Stacked Vertically */
         .quran-page-sheet {
             background: #fffdf7;
             border: 2px solid #d97706;
@@ -597,26 +607,6 @@
             text-align: justify;
             color: #111827;
         }
-        .listen-correct-btn {
-    background: linear-gradient(135deg, #d97706, #b45309);
-    color: #fff;
-    border: none;
-    padding: 9px 16px;
-    border-radius: 12px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
-    transition: transform 0.2s ease;
-}
-
-.listen-correct-btn:hover {
-    transform: translateY(-1px);
-}
-
 
         .ayah-end-symbol {
             color: var(--gold);
@@ -651,10 +641,9 @@
 </head>
 <body>
 
-    <!-- ================= 1. TOP COVER & CURRENT PRAYER SCHEDULE ================= -->
     <header class="hero-cover">
         <div class="cover-header">
-            <h1>Al Quran Tilawat Assistant</h1>
+            <h1>আল-কুরআন তেলাওয়াত ও নামাজ</h1>
             <p>বিশুদ্ধ তেলাওয়াত অনুশীলন ও প্রতিদিনের নামাজের সময়সূচি</p>
         </div>
 
@@ -675,7 +664,6 @@
 
     <main class="main-wrapper">
 
-        <!-- ================= 2. QURAN SHARIF SIDE CARD ================= -->
         <section class="quran-feature-row">
             <div class="quran-book-card" onclick="openQuranModal()">
                 <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=300&q=80" alt="পবিত্র কুরআন শরীফ" class="quran-book-img">
@@ -687,7 +675,6 @@
             </div>
         </section>
 
-        <!-- ================= 3. UNCOMMON TELAWAT CHECKER TOOL ================= -->
         <section class="telawat-studio">
             <div class="studio-header">
                 <div class="studio-title">
@@ -697,14 +684,7 @@
                         <span style="font-size: 0.8rem; color: var(--text-muted);">স্ক্রিনের আয়াতটি তেলাওয়াত করুন</span>
                     </div>
                 </div>
-<div style="margin-bottom: 14px; text-align: center;">
-    <button type="button" class="listen-correct-btn" id="listenCorrectBtn" onclick="playCorrectRecitation()">
-        <i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন
-    </button>
-    <audio id="correctRecitationAudio" style="display:none;"></audio>
-</div>
 
-                <!-- Auto Voice Feedback Switch -->
                 <div class="auto-voice-control">
                     <span>অটো ভয়েস গাইড</span>
                     <label class="switch">
@@ -714,7 +694,6 @@
                 </div>
             </div>
 
-            <!-- Select Preset Ayah -->
             <div class="ayah-selector-bar">
                 <select id="presetAyahSelect" onchange="changeTargetAyah()">
                     <option value="0">সূরা আল-ফাতিহা - আয়াত ১ (বিসমিল্লাহ...)</option>
@@ -724,16 +703,18 @@
                     <option value="4">সূরা আল-কাওসার - আয়াত ১ (ইন্না আ'তাইনা...)</option>
                     <option value="5">সূরা আল-আসর - আয়াত ১-২ (ওয়াল আসর...)</option>
                 </select>
+                <button type="button" class="listen-correct-btn" id="listenCorrectBtn" onclick="playCorrectRecitation()">
+                    <i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন
+                </button>
+                <audio id="correctRecitationAudio" style="display:none;"></audio>
             </div>
 
-            <!-- Mihrab Ayah Display -->
             <div class="mihrab-ayah-card">
                 <div class="ayah-ref-badge" id="ayahRefBadge">সূরা আল-ফাতিহা : আয়াত ১</div>
                 <div class="target-arabic-text" id="targetAyahDisplay">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
                 <div class="target-bangla-meaning" id="targetAyahMeaning">পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি।</div>
             </div>
 
-            <!-- Microphone Controls -->
             <div class="mic-action-area">
                 <button class="mic-btn" id="micBtn" title="তেলাওয়াত শুরু করুন">
                     <i class="fas fa-microphone" id="micIcon"></i>
@@ -741,13 +722,11 @@
                 <div class="mic-status-text" id="micStatus">মাইক্রোফোনে ট্যাপ করে উপরের আয়াতটি পড়ুন</div>
             </div>
 
-            <!-- Verification Result Box -->
             <div class="feedback-box" id="feedbackBox"></div>
         </section>
 
     </main>
 
-    <!-- ================= 4. SEPARATE FULLSCREEN QURAN READER INTERFACE ================= -->
     <div class="quran-overlay-modal" id="quranOverlayModal">
         <div class="modal-top-bar">
             <button class="back-btn" id="modalBackBtn" onclick="handleModalBack()">
@@ -757,22 +736,16 @@
             <div style="width: 70px;"></div>
         </div>
 
-        <!-- Para & Surah Tabs -->
         <div class="modal-tabs" id="modalTabsBar">
             <button class="tab-btn active" id="tabSurah" onclick="switchQuranTab('surah')">সূরা সমূহ (১১৪)</button>
             <button class="tab-btn" id="tabPara" onclick="switchQuranTab('para')">পারা সমূহ (৩০)</button>
         </div>
 
-        <!-- Dynamic Content Area (List OR Pages Stacked Below Each Other) -->
-        <div class="modal-body-scroll" id="modalBodyScroll">
-            <!-- Content injected by JS -->
-        </div>
+        <div class="modal-body-scroll" id="modalBodyScroll"></div>
     </div>
 
     <script>
-        /* ==========================================================================
-           1. PRAYER TIMES FETCHING (CURRENT LOCATION / DEFAULT DHAKA)
-           ========================================================================== */
+        /* ================= 1. PRAYER TIMES ================= */
         async function loadPrayerTimes() {
             const defaultLat = 23.8103;
             const defaultLon = 90.4125;
@@ -790,7 +763,7 @@
         async function fetchPrayerAPI(lat, lon, locLabel) {
             document.getElementById('locationName').textContent = locLabel;
             try {
-                const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=1`);
+                const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=1&school=1`);
                 const data = await res.json();
                 if (data.code === 200) {
                     const timings = data.data.timings;
@@ -835,9 +808,7 @@
             else boxes[4].classList.add('active-prayer');
         }
 
-        /* ==========================================================================
-           2. QURAN OVERLAY INTERFACE (PARA & SURAH -> PAGES STACKED)
-           ========================================================================== */
+        /* ================= 2. QURAN OVERLAY INTERFACE ================= */
         const quranModal = document.getElementById('quranOverlayModal');
         const modalBody = document.getElementById('modalBodyScroll');
         const modalTabsBar = document.getElementById('modalTabsBar');
@@ -866,13 +837,11 @@
 
         function handleModalBack() {
             if (isReadingPages) {
-                // Return from Pages view to Para/Surah List view
                 isReadingPages = false;
                 modalTabsBar.style.display = 'flex';
                 modalHeaderTitle.textContent = "আল-কুরআনুল কারীম";
                 switchQuranTab(currentTab);
             } else {
-                // Close entire Quran Modal and return to main tool
                 quranModal.classList.remove('open');
             }
         }
@@ -888,6 +857,7 @@
                 await renderSurahList();
             }
         }
+
         function renderParaList() {
             let html = '<div class="item-grid">';
             paraNamesBn.forEach((name, idx) => {
@@ -899,12 +869,6 @@
                     </div>
                 `;
             });
-            html += '</div>';
-            modalBody.innerHTML = html;
-        }
-
-      
-        
             html += '</div>';
             modalBody.innerHTML = html;
         }
@@ -936,62 +900,26 @@
             modalBody.innerHTML = html;
         }
 
-        // Load Pages Stacked Vertically (নিচে নিচে পৃষ্ঠা সমূহ দেখাবে)
         async function loadQuranPages(type, number, title) {
             isReadingPages = true;
             modalTabsBar.style.display = 'none';
             modalHeaderTitle.textContent = title;
-            modalBody.innerHTML = '<p style="text-align:center; padding:40px; font-weight:600;">পৃষ্ঠা সমূহ লোড হচ্ছে...</p
+            modalBody.innerHTML = '<p style="text-align:center; padding:40px; font-weight:600;">পৃষ্ঠা সমূহ লোড হচ্ছে...</p>';
 
             try {
-                const endpoint = type === 'juz' 
+                const endpoint = type === 'juz'
                     ? `https://api.alquran.cloud/v1/juz/${number}/quran-uthmani`
                     : `https://api.alquran.cloud/v1/surah/${number}/quran-uthmani`;
-                
+
                 const res = await fetch(endpoint);
                 const data = await res.json();
                 const ayahs = data.data.ayahs;
-currentAudioMeta = { surah: item.surah, ayah: item.ayah };
 
-
-
-                // Group Ayahs by Mushaf Page Number
                 const pagesMap = {};
                 ayahs.forEach(a => {
                     if (!pagesMap[a.page]) pagesMap[a.page] = [];
                     pagesMap[a.page].push(a);
                 });
-                function playCorrectRecitation() {
-    const audioEl = document.getElementById('correctRecitationAudio');
-    const btnEl = document.getElementById('listenCorrectBtn');
-
-    if (!currentAudioMeta.surah || !currentAudioMeta.ayah) {
-        micStatus.textContent = "এই আয়াতের অডিও লিংক পাওয়া যায়নি।";
-        return;
-    }
-
-    const s = String(currentAudioMeta.surah).padStart(3, '0');
-    const a = String(currentAudioMeta.ayah).padStart(3, '0');
-    const audioUrl = `https://everyayah.com/data/Alafasy_128kbps/${s}${a}.mp3`;
-
-    if (!audioEl.paused && audioEl.src === audioUrl) {
-        audioEl.pause();
-        audioEl.currentTime = 0;
-        btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
-        return;
-    }
-
-    audioEl.src = audioUrl;
-    btnEl.innerHTML = `<i class="fas fa-stop-circle"></i> তিলাওয়াত চলছে...`;
-    audioEl.play().catch(() => {
-        micStatus.textContent = "অডিও চালু করা যায়নি, ইন্টারনেট সংযোগ চেক করুন।";
-        btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
-    });
-
-    audioEl.onended = () => {
-        btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
-    };
-}
 
                 let pagesHtml = '';
                 Object.keys(pagesMap).forEach(pageNum => {
@@ -1001,15 +929,16 @@ currentAudioMeta = { surah: item.surah, ayah: item.ayah };
                         arabicJoined += `${a.text} <span class="ayah-end-symbol">﴿${a.numberInSurah}﴾</span> `;
                     });
 
-                    // First ayah of the page can be sent directly to Telawat Checker
                     const sampleAyahText = pageAyahs[0].text.replace(/'/g, "\\'");
                     const sampleRef = `${pageAyahs[0].surah ? pageAyahs[0].surah.englishName : title} : আয়াত ${pageAyahs[0].numberInSurah}`;
+                    const sampleSurahNum = pageAyahs[0].surah ? pageAyahs[0].surah.number : (type === 'surah' ? number : 1);
+                    const sampleAyahNum = pageAyahs[0].numberInSurah || 1;
 
                     pagesHtml += `
                         <div class="quran-page-sheet">
                             <div style="display:flex; justify-content:space-between; align-items:center;">
                                 <span class="page-header-tag">পৃষ্ঠা নং: ${pageNum}</span>
-                                <button class="practice-this-btn" onclick="selectAyahForTelawat('${sampleAyahText}', '${sampleRef}')">
+                                <button class="practice-this-btn" onclick="selectAyahForTelawat('${sampleAyahText}', '${sampleRef}', ${sampleSurahNum}, ${sampleAyahNum})">
                                     <i class="fas fa-microphone"></i> এই পৃষ্ঠা থেকে তেলাওয়াত যাচাই করুন
                                 </button>
                             </div>
@@ -1026,8 +955,9 @@ currentAudioMeta = { surah: item.surah, ayah: item.ayah };
             }
         }
 
-        function selectAyahForTelawat(arabicText, refTitle) {
+        function selectAyahForTelawat(arabicText, refTitle, surahNum = 1, ayahNum = 1) {
             currentTargetArabic = arabicText;
+            currentAudioMeta = { surah: surahNum, ayah: ayahNum };
             document.getElementById('ayahRefBadge').textContent = refTitle;
             document.getElementById('targetAyahDisplay').textContent = arabicText;
             document.getElementById('targetAyahMeaning').textContent = "কুরআন মাজীদ থেকে নির্বাচিত আয়াত";
@@ -1035,19 +965,18 @@ currentAudioMeta = { surah: item.surah, ayah: item.ayah };
             quranModal.classList.remove('open');
         }
 
-        /* ==========================================================================
-           3. TELAWAT VERIFICATION ENGINE (RED UNDERLINE + AUTO VOICE + UNRELATED CHECK)
-           ========================================================================== */
+        /* ================= 3. TELAWAT VERIFICATION & AUDIO ================= */
         const presetAyahs = [
-            { ref: "সূরা আল-ফাতিহা : আয়াত ১", ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", bn: "পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি।" },
-            { ref: "সূরা আল-ফাতিহা : আয়াত ২", ar: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", bn: "সকল প্রশংসা জগতসমূহের প্রতিপালক আল্লাহর জন্য।" },
-            { ref: "সূরা আল-ইখলাস : আয়াত ১", ar: "قُلْ هُوَ اللَّهُ أَحَدٌ", bn: "বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়।" },
-            { ref: "সূরা আল-ইখলাস : আয়াত ২", ar: "اللَّهُ الصَّمَدُ", bn: "আল্লাহ অমুখাপেক্ষী।" },
-            { ref: "সূরা আল-কাওসার : আয়াত ১", ar: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", bn: "নিশ্চয়ই আমি আপনাকে কাওসার দান করেছি।" },
-            { ref: "সূরা আল-আসর : আয়াত ১-২", ar: "وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", bn: "সময়ের কসম! নিশ্চয়ই মানুষ ক্ষতিগ্রস্ত।" }
+            { surah: 1, ayah: 1, ref: "সূরা আল-ফাতিহা : আয়াত ১", ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", bn: "পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি।" },
+            { surah: 1, ayah: 2, ref: "সূরা আল-ফাতিহা : আয়াত ২", ar: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", bn: "সকল প্রশংসা জগতসমূহের প্রতিপালক আল্লাহর জন্য।" },
+            { surah: 112, ayah: 1, ref: "সূরা আল-ইখলাস : আয়াত ১", ar: "قُلْ هُوَ اللَّهُ أَحَدٌ", bn: "বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়।" },
+            { surah: 112, ayah: 2, ref: "সূরা আল-ইখলাস : আয়াত ২", ar: "اللَّهُ الصَّمَدُ", bn: "আল্লাহ অমুখাপেক্ষী।" },
+            { surah: 108, ayah: 1, ref: "সূরা আল-কাওসার : আয়াত ১", ar: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", bn: "নিশ্চয়ই আমি আপনাকে কাওসার দান করেছি।" },
+            { surah: 103, ayah: 1, ref: "সূরা আল-আসর : আয়াত ১-২", ar: "وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", bn: "সময়ের কসম! নিশ্চয়ই মানুষ ক্ষতিগ্রস্ত।" }
         ];
 
         let currentTargetArabic = presetAyahs[0].ar;
+        let currentAudioMeta = { surah: presetAyahs[0].surah, ayah: presetAyahs[0].ayah };
         const micBtn = document.getElementById('micBtn');
         const micStatus = document.getElementById('micStatus');
         const feedbackBox = document.getElementById('feedbackBox');
@@ -1057,24 +986,55 @@ currentAudioMeta = { surah: item.surah, ayah: item.ayah };
             const idx = document.getElementById('presetAyahSelect').value;
             const item = presetAyahs[idx];
             currentTargetArabic = item.ar;
+            currentAudioMeta = { surah: item.surah, ayah: item.ayah };
             document.getElementById('ayahRefBadge').textContent = item.ref;
             targetAyahDisplay.textContent = item.ar;
             document.getElementById('targetAyahMeaning').textContent = item.bn;
             feedbackBox.classList.remove('show');
         }
 
-        // Normalize Arabic text (Remove Tashkeel/Harakat for accurate word matching)
+        function playCorrectRecitation() {
+            const audioEl = document.getElementById('correctRecitationAudio');
+            const btnEl = document.getElementById('listenCorrectBtn');
+
+            if (!currentAudioMeta.surah || !currentAudioMeta.ayah) {
+                micStatus.textContent = "এই আয়াতের অডিও লিংক পাওয়া যায়নি।";
+                return;
+            }
+
+            const s = String(currentAudioMeta.surah).padStart(3, '0');
+            const a = String(currentAudioMeta.ayah).padStart(3, '0');
+            const audioUrl = `https://everyayah.com/data/Alafasy_128kbps/${s}${a}.mp3`;
+
+            if (!audioEl.paused && audioEl.src === audioUrl) {
+                audioEl.pause();
+                audioEl.currentTime = 0;
+                btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
+                return;
+            }
+
+            audioEl.src = audioUrl;
+            btnEl.innerHTML = `<i class="fas fa-stop-circle"></i> তিলাওয়াত চলছে...`;
+            audioEl.play().catch(() => {
+                micStatus.textContent = "অডিও চালু করা যায়নি, ইন্টারনেট সংযোগ চেক করুন।";
+                btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
+            });
+
+            audioEl.onended = () => {
+                btnEl.innerHTML = `<i class="fas fa-volume-up"></i> শুদ্ধ তিলাওয়াত শুনুন`;
+            };
+        }
+
         function cleanArabic(str) {
             return str
-                .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '') // Remove harakat
-                .replace(/[أإآٱ]/g, 'ا') // Normalize Alef
+                .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+                .replace(/[أإآٱ]/g, 'ا')
                 .replace(/ة/g, 'ه')
                 .replace(/ى/g, 'ي')
-                .replace(/[^\u0621-\u064A\s]/g, '') // Keep Arabic letters only
+                .replace(/[^\u0621-\u064A\s]/g, '')
                 .trim();
         }
 
-        // Auto Voice Announcement (Bangla Text-to-Speech)
         function speakFeedback(text) {
             const isAutoOn = document.getElementById('autoVoiceToggle').checked;
             if (!isAutoOn || !('speechSynthesis' in window)) return;
@@ -1086,7 +1046,6 @@ currentAudioMeta = { surah: item.surah, ayah: item.ayah };
             window.speechSynthesis.speak(utterance);
         }
 
-        // Speech Recognition Setup
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         let recognition = null;
         let isRecording = false;
@@ -1101,7 +1060,7 @@ currentAudioMeta = { surah: item.surah, ayah: item.ayah };
                 isRecording = true;
                 micBtn.classList.add('recording');
                 micStatus.textContent = "শোনা হচ্ছে... স্পষ্টভাবে আয়াতটি তেলাওয়াত করুন";
-                targetAyahDisplay.innerHTML = currentTargetArabic; // Reset previous underlines
+                targetAyahDisplay.innerHTML = currentTargetArabic;
                 feedbackBox.classList.remove('show');
             };
 
@@ -1133,13 +1092,11 @@ currentAudioMeta = { surah: item.surah, ayah: item.ayah };
             }
         });
 
-        // Core Logic: Compare Target Ayah with Spoken Recitation
         function evaluateRecitation(targetAr, spokenAr) {
             const targetOriginalWords = targetAr.trim().split(/\s+/);
             const targetCleanWords = targetOriginalWords.map(w => cleanArabic(w)).filter(Boolean);
             const spokenCleanWords = cleanArabic(spokenAr).split(/\s+/).filter(Boolean);
 
-            // 1. Check if the user recited a completely different Ayah or unrelated speech
             let matchedCount = 0;
             targetCleanWords.forEach(tw => {
                 if (spokenCleanWords.includes(tw)) matchedCount++;
@@ -1147,18 +1104,16 @@ currentAudioMeta = { surah: item.surah, ayah: item.ayah };
 
             const similarityRatio = matchedCount / targetCleanWords.length;
 
-            // If less than 30% words match, treat as another Ayah -> Show nothing/neutral message
             if (similarityRatio < 0.3) {
-                targetAyahDisplay.innerHTML = targetAr; // No red underline
+                targetAyahDisplay.innerHTML = targetAr;
                 feedbackBox.className = "feedback-box show status-neutral";
                 feedbackBox.innerHTML = `
-                    <strong><i class="fas fa-info-circle"></i> ভিন্ন আয়াত বা অস্পষ্ট পাঠ:</strong> 
+                    <strong><i class="fas fa-info-circle"></i> ভিন্ন আয়াত বা অস্পষ্ট পাঠ:</strong>
                     আপনি সম্ভবত স্ক্রিনে থাকা আয়াতটি পাঠ করেননি। অনুগ্রহ করে উপরের নির্ধারিত আয়াতটি তেলাওয়াত করুন।
                 `;
                 return;
             }
 
-            // 2. Check word-by-word accuracy and apply RED UNDERLINE ONLY on wrong words
             let errorCount = 0;
             let wrongWordsList = [];
 
@@ -1174,10 +1129,8 @@ currentAudioMeta = { surah: item.surah, ayah: item.ayah };
                 return origWord;
             }).join(' ');
 
-            // Update main display with red underlines on wrong words
             targetAyahDisplay.innerHTML = highlightedHTML;
 
-            // 3. Display Result & Trigger Auto Voice Feedback
             if (errorCount === 0) {
                 feedbackBox.className = "feedback-box show status-correct";
                 feedbackBox.innerHTML = `
@@ -1194,7 +1147,6 @@ currentAudioMeta = { surah: item.surah, ayah: item.ayah };
             }
         }
 
-        // Initialize App
         window.onload = () => {
             loadPrayerTimes();
         };
