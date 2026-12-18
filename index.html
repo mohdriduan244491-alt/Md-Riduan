@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>আল-কুরআন তেলাওয়াত স্টুডিও ও নামাজের সময়সূচি</title>
+    <title>Al Quran Tilawat Assistant</title>
     <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -31,7 +31,7 @@
         body {
             background-color: var(--bg-color);
             color: var(--text-dark);
-            padding-bottom: 40px;
+            padding-bottom: 48px;
         }
 
         /* ================= 1. TOP ISLAMIC COVER, COMPASS & THREE-DOT MENU ================= */
@@ -39,7 +39,7 @@
             background: linear-gradient(135deg, rgba(6, 78, 59, 0.94), rgba(2, 44, 34, 0.96)),
                         url('https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
             color: white;
-            padding: 24px 20px 35px;
+            padding: 24px 20px 36px;
             border-bottom-left-radius: 30px;
             border-bottom-right-radius: 30px;
             box-shadow: 0 10px 25px rgba(6, 78, 59, 0.25);
@@ -57,7 +57,7 @@
         }
 
         .qibla-mini-card {
-            background: rgba(0, 0, 0, 0.32);
+            background: rgba(0, 0, 0, 0.34);
             border: 1px solid rgba(251, 191, 36, 0.45);
             border-radius: 16px;
             padding: 6px 12px;
@@ -72,19 +72,17 @@
             height: 36px;
             border-radius: 50%;
             border: 2px solid #fbbf24;
-            background: rgba(6, 78, 59, 0.85);
-            position: relative;
+            background: rgba(6, 78, 59, 0.88);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.2s ease;
         }
 
         .qibla-needle {
             font-size: 1rem;
             color: #fbbf24;
             display: inline-block;
-            transition: transform 0.25s ease;
+            transform: rotate(0deg);
         }
 
         .qibla-meta {
@@ -159,9 +157,10 @@
         }
 
         .cover-header h1 {
-            font-size: 1.55rem;
+            font-size: 1.6rem;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
+            color: #ffffff;
         }
 
         .cover-header p {
@@ -236,21 +235,18 @@
             padding: 0 16px;
             position: relative;
             z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
-        /* ================= 2. QURAN CARD & TUTORIAL BUTTON ================= */
+        /* ================= 2. QURAN CARD SECTION ================= */
         .quran-feature-row {
-            display: flex;
-            align-items: stretch;
-            justify-content: space-between;
             background: var(--card-bg);
             border-radius: 20px;
             padding: 14px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-            margin-bottom: 22px;
             border: 1px solid #e5e7eb;
-            gap: 12px;
-            flex-wrap: wrap;
         }
 
         .quran-book-card {
@@ -260,13 +256,11 @@
             cursor: pointer;
             background: linear-gradient(135deg, #065f46, #064e3b);
             color: white;
-            padding: 12px 16px;
+            padding: 13px 16px;
             border-radius: 16px;
             border: 2px solid #f59e0b;
             box-shadow: 0 8px 18px rgba(6, 78, 59, 0.2);
             transition: all 0.25s ease;
-            flex: 1;
-            min-width: 240px;
         }
 
         .quran-book-card:hover {
@@ -283,14 +277,18 @@
             flex-shrink: 0;
         }
 
+        .quran-book-info {
+            flex: 1;
+        }
+
         .quran-book-info h3 {
-            font-size: 1.1rem;
+            font-size: 1.12rem;
             color: #fef3c7;
             margin-bottom: 2px;
         }
 
         .quran-book-info p {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: #d1fae5;
             line-height: 1.3;
         }
@@ -299,48 +297,19 @@
             background: #f59e0b;
             color: #1f2937;
             font-weight: 700;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             padding: 6px 12px;
             border-radius: 20px;
             white-space: nowrap;
         }
 
-        .tutorial-launcher-btn {
-            background: linear-gradient(135deg, #fef3c7, #fde68a);
-            color: #78350f;
-            border: 2px solid #d97706;
-            border-radius: 16px;
-            padding: 12px 16px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            min-width: 145px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .tutorial-launcher-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
-        }
-
-        .tutorial-launcher-btn i {
-            font-size: 1.3rem;
-            color: var(--primary);
-        }
-
-        /* ================= 3. TELAWAT CHECKER TOOL ================= */
+        /* ================= 3. TELAWAT CHECKER STUDIO ================= */
         .telawat-studio {
             background: var(--card-bg);
             border-radius: 24px;
             padding: 24px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
             border-top: 5px solid var(--gold);
-            position: relative;
         }
 
         .studio-header {
@@ -454,14 +423,8 @@
             align-items: center;
             gap: 7px;
             box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
-            transition: transform 0.2s ease;
         }
 
-        .listen-correct-btn:hover {
-            transform: translateY(-1px);
-        }
-
-        /* Prev / Next Ayah Navigation Row */
         .ayah-nav-row {
             display: flex;
             align-items: center;
@@ -484,11 +447,6 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            transition: background 0.2s ease;
-        }
-
-        .ayah-nav-btn:hover:not(:disabled) {
-            background: #d1fae5;
         }
 
         .ayah-nav-btn:disabled {
@@ -503,7 +461,6 @@
             padding: 24px 18px;
             text-align: center;
             margin-bottom: 16px;
-            position: relative;
             box-shadow: inset 0 0 20px rgba(217, 119, 6, 0.1);
         }
 
@@ -652,83 +609,69 @@
             animation: fadeIn 0.3s ease;
         }
 
-        .status-correct {
-            background: #ecfdf5;
-            border-color: #10b981;
-            color: #065f46;
+        .status-correct { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+        .status-error { background: #fef2f2; border-color: #f87171; color: #991b1b; }
+        .status-neutral { background: #f3f4f6; border-color: #9ca3af; color: #374151; }
+
+        /* ================= 4. INLINE TUTORIAL & AI USTAD SECTION ================= */
+        .inline-tutorial-section {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 22px;
+            box-shadow: 0 10px 28px rgba(6, 78, 59, 0.08);
+            border-top: 5px solid var(--primary-light);
         }
 
-        .status-error {
-            background: #fef2f2;
-            border-color: #f87171;
-            color: #991b1b;
-        }
-
-        .status-neutral {
-            background: #f3f4f6;
-            border-color: #9ca3af;
-            color: #374151;
-        }
-
-        /* ================= 4. TUTORIAL & AI USTAD MODAL ================= */
-        .tutorial-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(4px);
-            z-index: 10001;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-        }
-
-        .tutorial-overlay.open {
+        .tutorial-top-header {
             display: flex;
-            animation: fadeIn 0.2s ease;
-        }
-
-        .tutorial-modal {
-            background: #fff;
-            width: 100%;
-            max-width: 540px;
-            max-height: 92vh;
-            overflow-y: auto;
-            border-radius: 22px;
-            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3);
-            border-top: 5px solid var(--primary);
-        }
-
-        .tutorial-header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: white;
-            padding: 15px 18px;
-            display: flex;
-            align-items: center;
+            flex-wrap: wrap;
             justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 5;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed #cbd5e1;
+            margin-bottom: 14px;
         }
 
-        .tutorial-body {
-            padding: 16px;
+        .voice-ask-controls {
             display: flex;
-            flex-direction: column;
-            gap: 14px;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .voice-ask-btn {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 22px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+        }
+
+        .voice-ask-btn.listening {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            animation: pulseRing 1.4s infinite;
         }
 
         .topic-chips {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
+            margin-bottom: 14px;
         }
 
         .topic-chip {
             background: #f0fdf4;
             color: var(--primary);
             border: 1px solid #86efac;
-            padding: 7px 12px;
+            padding: 7px 13px;
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 700;
@@ -745,7 +688,8 @@
             background: #fffbeb;
             border: 1.5px solid #f59e0b;
             border-radius: 16px;
-            padding: 14px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
         }
 
         .ustad-lesson-card h4 {
@@ -755,20 +699,20 @@
         }
 
         .ustad-lesson-card p {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             color: #1f2937;
-            line-height: 1.55;
+            line-height: 1.6;
         }
 
         .qa-box {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 16px;
-            padding: 12px;
+            padding: 14px;
         }
 
         .qa-messages {
-            max-height: 210px;
+            max-height: 220px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -777,10 +721,10 @@
         }
 
         .msg-bubble {
-            padding: 9px 12px;
+            padding: 10px 13px;
             border-radius: 12px;
-            font-size: 0.88rem;
-            line-height: 1.45;
+            font-size: 0.9rem;
+            line-height: 1.5;
         }
 
         .msg-ustad {
@@ -803,10 +747,10 @@
 
         .qa-input-row input {
             flex: 1;
-            padding: 9px 12px;
+            padding: 10px 12px;
             border-radius: 10px;
             border: 1px solid #cbd5e1;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             outline: none;
         }
 
@@ -814,13 +758,13 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 9px 14px;
+            padding: 10px 16px;
             border-radius: 10px;
             font-weight: 700;
             cursor: pointer;
         }
 
-        /* ================= 5. SETTINGS MODAL (FROM THREE-DOT MENU) ================= */
+        /* ================= 5. SETTINGS MODAL (THREE-DOT MENU) ================= */
         .settings-overlay {
             position: fixed;
             inset: 0;
@@ -841,7 +785,7 @@
         .settings-modal {
             background: #fff;
             width: 100%;
-            max-width: 460px;
+            max-width: 465px;
             max-height: 90vh;
             overflow-y: auto;
             border-radius: 22px;
@@ -886,6 +830,67 @@
             gap: 14px;
         }
 
+        .share-link-box {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .share-link-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+            margin-bottom: 8px;
+        }
+
+        .share-link-row input {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 9px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.84rem;
+            background: #fff;
+            color: #1f2937;
+        }
+
+        .copy-link-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 0 12px;
+            border-radius: 9px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .share-apps-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 7px;
+        }
+
+        .share-app-btn {
+            border: none;
+            border-radius: 9px;
+            padding: 8px 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+
+        .wa-btn { background: #25d366; }
+        .msg-btn { background: #0084ff; }
+        .native-share-btn { background: #064e3b; }
+
         .account-box {
             background: #f0fdf4;
             border: 1px solid #bbf7d0;
@@ -920,16 +925,8 @@
             gap: 6px;
         }
 
-        .google-btn {
-            background: #ffffff;
-            color: #1f2937;
-            border: 1px solid #d1d5db;
-        }
-
-        .facebook-btn {
-            background: #1877f2;
-            color: #ffffff;
-        }
+        .google-btn { background: #ffffff; color: #1f2937; border: 1px solid #d1d5db; }
+        .facebook-btn { background: #1877f2; color: #ffffff; }
 
         .logout-btn {
             background: #dc2626;
@@ -1040,8 +1037,6 @@
             gap: 6px;
         }
 
-        .back-btn:hover { background: rgba(255, 255, 255, 0.25); }
-
         .modal-tabs {
             display: flex;
             background: #e6ece8;
@@ -1059,13 +1054,11 @@
             cursor: pointer;
             background: transparent;
             color: var(--primary);
-            transition: 0.2s;
         }
 
         .tab-btn.active {
             background: var(--primary);
             color: #fef3c7;
-            box-shadow: 0 2px 8px rgba(6, 78, 59, 0.25);
         }
 
         .modal-body-scroll {
@@ -1090,28 +1083,10 @@
             padding: 14px;
             border-radius: 12px;
             cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
 
-        .quran-list-item:hover {
-            border-color: var(--primary);
-            background: #f0fdf4;
-            transform: translateY(-2px);
-        }
-
-        .quran-list-item .num {
-            font-size: 0.8rem;
-            color: var(--gold);
-            font-weight: 700;
-        }
-
-        .quran-list-item .title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-top: 2px;
-        }
+        .quran-list-item .num { font-size: 0.8rem; color: var(--gold); font-weight: 700; }
+        .quran-list-item .title { font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
 
         .quran-page-sheet {
             background: #fffdf7;
@@ -1119,12 +1094,9 @@
             border-radius: 14px;
             padding: 22px 18px;
             margin-bottom: 20px;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
-            position: relative;
         }
 
         .page-header-tag {
-            text-align: center;
             font-size: 0.85rem;
             font-weight: 700;
             color: var(--primary);
@@ -1144,11 +1116,7 @@
             color: #111827;
         }
 
-        .ayah-end-symbol {
-            color: var(--gold);
-            font-size: 1.4rem;
-            margin: 0 4px;
-        }
+        .ayah-end-symbol { color: var(--gold); font-size: 1.4rem; margin: 0 4px; }
 
         .practice-this-btn {
             margin-top: 12px;
@@ -1174,30 +1142,28 @@
             .target-arabic-text { font-size: 1.75rem; }
             .location-two-col { grid-template-columns: 1fr; }
             .top-bar-row { flex-wrap: wrap; }
+            .share-apps-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ================= 1. TOP COVER WITH QIBLA COMPASS & THREE-DOT MENU ================= -->
+    <!-- ================= 1. TOP COVER WITH WEST QIBLA COMPASS & THREE-DOT MENU ================= -->
     <header class="hero-cover">
         <div class="top-bar-row">
-            <div class="qibla-mini-card" id="qiblaCompassCard" title="কিবলা দিকনির্দেশক">
+            <div class="qibla-mini-card" id="qiblaCompassCard" title="কিবলা দিকনির্দেশক (পশ্চিম)">
                 <div class="compass-dial" id="compassDial">
-                    <i class="fas fa-location-arrow qibla-needle" id="qiblaNeedle"></i>
+                    <i class="fas fa-arrow-left qibla-needle" id="qiblaNeedle"></i>
                 </div>
-                <div class="compass-dial" id="compassDial">
-    <i class="fas fa-arrow-left qibla-needle" id="qiblaNeedle" style="transform: rotate(0deg);"></i>
-</div>
-<div class="qibla-meta">
-    <strong id="qiblaLabel">কিবলা কম্পাস</strong>
-    <span id="qiblaDegreeText">270° (পশ্চিম)</span>
-</div>
-
+                <div class="qibla-meta">
+                    <strong id="qiblaLabel">কিবলা কম্পাস</strong>
+                    <span id="qiblaDegreeText">270° (পশ্চিম)</span>
+                </div>
+            </div>
 
             <div class="top-menu-wrapper">
                 <span class="user-pill" id="headerUserBadge"><i class="fas fa-user-circle"></i> <span id="headerUserName">অতিথি</span></span>
-                <button type="button" class="three-dot-btn" id="openSettingsBtn" title="সেটিংস মেনু" onclick="openSettingsModal()">
+                <button type="button" class="three-dot-btn" id="openSettingsBtn" title="সেটিংস ও শেয়ার মেনু" onclick="openSettingsModal()">
                     <i class="fas fa-ellipsis-v"></i>
                 </button>
             </div>
@@ -1225,7 +1191,7 @@
 
     <main class="main-wrapper">
 
-        <!-- ================= 2. QURAN CARD & TUTORIAL LAUNCHER ================= -->
+        <!-- ================= 2. QURAN CARD ================= -->
         <section class="quran-feature-row">
             <div class="quran-book-card" onclick="openQuranModal()">
                 <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=300&q=80" alt="পবিত্র কুরআন শরীফ" class="quran-book-img">
@@ -1235,11 +1201,6 @@
                 </div>
                 <span class="open-badge" id="quranOpenBadge"><i class="fas fa-book-open"></i> খুলুন</span>
             </div>
-
-            <button type="button" class="tutorial-launcher-btn" id="openTutorialBtn" onclick="openTutorialModal()">
-                <i class="fas fa-chalkboard-teacher"></i>
-                <span id="tutorialBtnLabel">টিউটরিয়াল ও ওস্তাদ</span>
-            </button>
         </section>
 
         <!-- ================= 3. TELAWAT CHECKER STUDIO ================= -->
@@ -1278,7 +1239,6 @@
                 <audio id="correctRecitationAudio" style="display:none;"></audio>
             </div>
 
-            <!-- Prev & Next Ayah Buttons by Surah -->
             <div class="ayah-nav-row">
                 <button type="button" class="ayah-nav-btn" id="prevAyahBtn" onclick="navigateSurahAyah(-1)">
                     <i class="fas fa-chevron-left"></i> <span id="lblPrevAyah">আগের আয়াত</span>
@@ -1319,59 +1279,93 @@
             <div class="feedback-box" id="feedbackBox"></div>
         </section>
 
+        <!-- ================= 4. ALWAYS-OPEN INLINE TUTORIAL & VOICE USTAD ================= -->
+        <section class="inline-tutorial-section" id="inlineTutorialSection">
+            <div class="tutorial-top-header">
+                <div class="studio-title">
+                    <i class="fas fa-chalkboard-teacher" style="background:#ecfdf5; color:var(--primary-light);"></i>
+                    <div>
+                        <h2>টিউটরিয়াল ও AI ওস্তাদ</h2>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">নিজের চাহিদামতো শিখুন ও মুখে প্রশ্ন করুন</span>
+                    </div>
+                </div>
+
+                <div class="voice-ask-controls">
+                    <div class="auto-voice-control">
+                        <span>ভয়েস চালু</span>
+                        <label class="switch">
+                            <input type="checkbox" id="ustadVoiceToggle" checked onchange="syncUstadVoiceToggle()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <button type="button" class="voice-ask-btn" id="askVoiceBtn" onclick="toggleVoiceQuestion()">
+                        <i class="fas fa-headset"></i> মুখে প্রশ্ন করুন
+                    </button>
+                </div>
+            </div>
+
+            <div class="topic-chips">
+                <button type="button" class="topic-chip active" onclick="selectTutorialTopic('makhraj', this)">মাখরাজ (হরফের উচ্চারণ)</button>
+                <button type="button" class="topic-chip" onclick="selectTutorialTopic('harakat', this)">হরকত ও তানবীন</button>
+                <button type="button" class="topic-chip" onclick="selectTutorialTopic('madd', this)">মাদ্দ ও টান</button>
+                <button type="button" class="topic-chip" onclick="selectTutorialTopic('gunnah', this)">তাশদীদ ও গুন্নাহ</button>
+            </div>
+
+            <div class="ustad-lesson-card" id="ustadLessonCard">
+                <h4>মাখরাজ (হরফের সঠিক উচ্চারণ স্থান)</h4>
+                <p>আরবি প্রতিটি হরফের মুখের ভেতর একটি নির্দিষ্ট জায়গা বা মাখরাজ আছে। যেমন: <b>ق (ক্ব)</b> জিহ্বার গোড়ার দিক থেকে মোটা করে উচ্চারণ করতে হয়, আর <b>ك (ক)</b> তার সামান্য নিচ থেকে পাতলা করে। অনুশীলনের সময় নিজের কণ্ঠ শুনে আয়াতটি আবার পড়ুন।</p>
+            </div>
+
+            <div class="qa-box">
+                <div style="font-size:0.88rem; font-weight:700; color:var(--primary); margin-bottom:8px;">
+                    <i class="fas fa-comments"></i> শিক্ষকের সাথে কথোপকথন (লিখে বা ভয়েসে):
+                </div>
+                <div class="qa-messages" id="qaMessages">
+                    <div class="msg-bubble msg-ustad">
+                        আসসালামু আলাইকুম! আমি আপনার তেলাওয়াত ওস্তাদ। উপরে <strong>“মুখে প্রশ্ন করুন”</strong> বাটনে চাপ দিয়ে সরাসরি বলতে পারেন, অথবা নিচে লিখে যেকোনো প্রশ্ন করতে পারেন।
+                    </div>
+                </div>
+                <div class="qa-input-row">
+                    <input type="text" id="studentQuestionInput" placeholder="যেমন: মাদ্দ কতটুকু টানতে হয়? বা গুন্নাহ কী?" onkeydown="if(event.key==='Enter') askUstadQuestion()">
+                    <button type="button" class="qa-send-btn" onclick="askUstadQuestion()">জিজ্ঞাসা</button>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <!-- ================= 4. TUTORIAL & AI USTAD MODAL ================= -->
-    <div class="tutorial-overlay" id="tutorialOverlay" onclick="if(event.target===this) closeTutorialModal()">
-        <div class="tutorial-modal">
-            <div class="tutorial-header">
-                <h3><i class="fas fa-chalkboard-teacher"></i> <span id="tutorialModalTitle">টিউটরিয়াল ও AI শিক্ষক</span></h3>
-                <button type="button" class="settings-close-btn" onclick="closeTutorialModal()"><i class="fas fa-times"></i></button>
-            </div>
-            <div class="tutorial-body">
-                <div>
-                    <div style="font-size:0.88rem; font-weight:700; color:var(--primary); margin-bottom:8px;">
-                        আপনি কী শিখতে চান? বিষয় বেছে নিন:
-                    </div>
-                    <div class="topic-chips">
-                        <button type="button" class="topic-chip active" onclick="selectTutorialTopic('makhraj', this)">মাখরাজ (হরফের উচ্চারণ)</button>
-                        <button type="button" class="topic-chip" onclick="selectTutorialTopic('harakat', this)">হরকত ও তানবীন</button>
-                        <button type="button" class="topic-chip" onclick="selectTutorialTopic('madd', this)">মাদ্দ ও টান</button>
-                        <button type="button" class="topic-chip" onclick="selectTutorialTopic('gunnah', this)">তাশদীদ ও গুন্নাহ</button>
-                    </div>
-                </div>
-
-                <div class="ustad-lesson-card" id="ustadLessonCard">
-                    <h4>মাখরাজ (হরফের সঠিক উচ্চারণ স্থান)</h4>
-                    <p>আরবি প্রতিটি হরফের মুখের ভেতর একটি নির্দিষ্ট জায়গা বা মাখরাজ আছে। যেমন: <b>ق (ক্ব)</b> জিহ্বার গোড়ার দিক থেকে মোটা করে উচ্চারণ করতে হয়, আর <b>ك (ক)</b> তার সামান্য নিচ থেকে পাতলা করে। অনুশীলনের সময় নিজের কণ্ঠ শুনে আয়াতটি আবার পড়ুন।</p>
-                </div>
-
-                <div class="qa-box">
-                    <div style="font-size:0.88rem; font-weight:700; color:var(--primary); margin-bottom:8px;">
-                        <i class="fas fa-comments"></i> শিক্ষকের কাছে খোলাখুলি প্রশ্ন করুন:
-                    </div>
-                    <div class="qa-messages" id="qaMessages">
-                        <div class="msg-bubble msg-ustad">
-                            আসসালামু আলাইকুম! আমি আপনার তেলাওয়াত শিক্ষক। মাখরাজ, তাজবীদ বা কোনো আয়াত কীভাবে পড়বেন—নিঃসংকোচে প্রশ্ন করুন, আমি সহজভাবে বুঝিয়ে বলব।
-                        </div>
-                    </div>
-                    <div class="qa-input-row">
-                        <input type="text" id="studentQuestionInput" placeholder="যেমন: মাদ্দ কতটুকু টানতে হয়? বা গুন্নাহ কী?" onkeydown="if(event.key==='Enter') askUstadQuestion()">
-                        <button type="button" class="qa-send-btn" onclick="askUstadQuestion()">জিজ্ঞাসা</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= 5. SETTINGS MODAL (THREE-DOT MENU) ================= -->
+    <!-- ================= 5. SETTINGS & SHARE MODAL (THREE-DOT MENU) ================= -->
     <div class="settings-overlay" id="settingsOverlay" onclick="if(event.target===this) closeSettingsModal()">
         <div class="settings-modal">
             <div class="settings-header">
-                <h3><i class="fas fa-cog"></i> <span id="settingsModalTitle">অ্যাপ সেটিংস</span></h3>
+                <h3><i class="fas fa-cog"></i> <span id="settingsModalTitle">অ্যাপ সেটিংস ও শেয়ার</span></h3>
                 <button class="settings-close-btn" onclick="closeSettingsModal()"><i class="fas fa-times"></i></button>
             </div>
             <div class="settings-body">
+
+                <!-- App Link & Share Box -->
+                <div class="share-link-box">
+                    <div style="font-size:0.86rem; font-weight:700; color:#92400e;">
+                        <i class="fas fa-share-alt"></i> অ্যাপ ও টুলের লিংক পাঠান
+                    </div>
+                    <div class="share-link-row">
+                        <input type="text" id="appShareLinkInput" readonly>
+                        <button type="button" class="copy-link-btn" id="copyLinkBtn" onclick="copyAppLink()">
+                            <i class="fas fa-copy"></i> কপি
+                        </button>
+                    </div>
+                    <div class="share-apps-row">
+                        <a class="share-app-btn wa-btn" id="whatsappShareLink" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <a class="share-app-btn msg-btn" id="messengerShareLink" target="_blank" rel="noopener">
+                            <i class="fab fa-facebook-messenger"></i> Messenger
+                        </a>
+                        <button type="button" class="share-app-btn native-share-btn" onclick="nativeShareApp()">
+                            <i class="fas fa-paper-plane"></i> শেয়ার
+                        </button>
+                    </div>
+                </div>
 
                 <div class="account-box">
                     <div class="account-status-row">
@@ -1473,7 +1467,7 @@
             <button class="back-btn" id="modalBackBtn" onclick="handleModalBack()">
                 <i class="fas fa-arrow-left"></i> ফিরে যান
             </button>
-            <h3 id="modalHeaderTitle" style="font-size: 1.1rem;">আল-কুরআনুল কারীম</h3>
+            <h3 id="modalHeaderTitle" style="font-size: 1.1rem;">Al Quran Tilawat Assistant</h3>
             <div style="width: 70px;"></div>
         </div>
 
@@ -1486,7 +1480,9 @@
     </div>
 
     <script>
-        /* ================= 0. APP SETTINGS, AUTH & TRANSLATIONS ================= */
+        /* ================= 0. APP SETTINGS, SHARE LINKS & TRANSLATIONS ================= */
+        const APP_BRAND_NAME = 'Al Quran Tilawat Assistant';
+
         const defaultSettings = {
             lang: 'bn',
             reciter: 'Alafasy_128kbps',
@@ -1515,13 +1511,12 @@
 
         const i18n = {
             bn: {
-                appTitle: 'আল-কুরআন তেলাওয়াত ও নামাজ',
+                appTitle: APP_BRAND_NAME,
                 appSubtitle: 'বিশুদ্ধ তেলাওয়াত অনুশীলন ও প্রতিদিনের নামাজের সময়সূচি',
                 fajr: 'ফজর', dhuhr: 'যোহর', asr: 'আসর', maghrib: 'মাগরিব', isha: 'ইশা',
                 quranCardTitle: 'আল-কুরআনুল কারীম',
                 quranCardDesc: '৩০ পারা ও ১১৪টি সূরা পৃষ্ঠা আকারে পড়তে এখানে ট্যাপ করুন',
                 openBadge: '<i class="fas fa-book-open"></i> খুলুন',
-                tutorialBtn: 'টিউটরিয়াল ও ওস্তাদ',
                 studioTitle: 'তেলাওয়াত বিশুদ্ধকরণ স্টুডিও',
                 studioSubtitle: 'স্ক্রিনের আয়াতটি তেলাওয়াত করুন',
                 autoVoice: 'AI শিক্ষক ভয়েস',
@@ -1535,7 +1530,7 @@
                 backBtn: '<i class="fas fa-arrow-left"></i> ফিরে যান',
                 tabSurah: 'সূরা সমূহ (১১৪)',
                 tabPara: 'পারা সমূহ (৩০)',
-                settingsTitle: 'অ্যাপ সেটিংস',
+                settingsTitle: 'অ্যাপ সেটিংস ও শেয়ার',
                 lblLang: '<i class="fas fa-language"></i> ভাষা (Language)',
                 lblCountryCity: '<i class="fas fa-globe-asia"></i> দেশ ও শহর (Country & City)',
                 lblReciter: '<i class="fas fa-headphones"></i> কারী পরিবর্তন করুন (Reciter)',
@@ -1547,13 +1542,12 @@
                 notLoggedIn: 'লগইন করা নেই (Guest)'
             },
             en: {
-                appTitle: 'Al-Quran Recitation & Prayer',
+                appTitle: APP_BRAND_NAME,
                 appSubtitle: 'Correct your recitation with daily prayer times',
                 fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha',
                 quranCardTitle: 'Al-Quran Al-Kareem',
                 quranCardDesc: 'Tap here to read 30 Juz & 114 Surahs page by page',
                 openBadge: '<i class="fas fa-book-open"></i> Open',
-                tutorialBtn: 'Tutorial & Ustad',
                 studioTitle: 'Recitation Correction Studio',
                 studioSubtitle: 'Recite the Ayah displayed on screen',
                 autoVoice: 'AI Teacher Voice',
@@ -1567,7 +1561,7 @@
                 backBtn: '<i class="fas fa-arrow-left"></i> Back',
                 tabSurah: 'Surahs (114)',
                 tabPara: 'Juz / Para (30)',
-                settingsTitle: 'App Settings',
+                settingsTitle: 'App Settings & Share',
                 lblLang: '<i class="fas fa-language"></i> Language',
                 lblCountryCity: '<i class="fas fa-globe-asia"></i> Country & City',
                 lblReciter: '<i class="fas fa-headphones"></i> Select Reciter (Qari)',
@@ -1582,6 +1576,43 @@
 
         function persistSettings() {
             localStorage.setItem('quranAppSettings', JSON.stringify(appSettings));
+        }
+
+        function setupShareLinks() {
+            const shareUrl = window.location.href;
+            const shareText = `${APP_BRAND_NAME} - কুরআন তেলাওয়াত অনুশীলন ও নামাজের সময়সূচি: ${shareUrl}`;
+            const input = document.getElementById('appShareLinkInput');
+            const wa = document.getElementById('whatsappShareLink');
+            const msg = document.getElementById('messengerShareLink');
+
+            if (input) input.value = shareUrl;
+            if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+            if (msg) msg.href = `https://www.facebook.com/dialog/send?link=${encodeURIComponent(shareUrl)}&app_id=291494419107518&redirect_uri=${encodeURIComponent(shareUrl)}`;
+        }
+
+        function copyAppLink() {
+            const input = document.getElementById('appShareLinkInput');
+            const btn = document.getElementById('copyLinkBtn');
+            if (!input) return;
+            navigator.clipboard?.writeText(input.value).catch(() => {
+                input.select();
+                document.execCommand('copy');
+            });
+            btn.innerHTML = '<i class="fas fa-check"></i> কপি হয়েছে';
+            setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> কপি'; }, 1800);
+        }
+
+        function nativeShareApp() {
+            const shareUrl = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: APP_BRAND_NAME,
+                    text: 'কুরআন তেলাওয়াত অনুশীলন ও নামাজের সময়সূচি',
+                    url: shareUrl
+                }).catch(() => {});
+            } else {
+                copyAppLink();
+            }
         }
 
         function updateAuthUI() {
@@ -1653,7 +1684,7 @@
 
         function applyLanguageUI() {
             const t = i18n[appSettings.lang] || i18n.bn;
-            document.getElementById('appTitle').textContent = t.appTitle;
+            document.getElementById('appTitle').textContent = APP_BRAND_NAME;
             document.getElementById('appSubtitle').textContent = t.appSubtitle;
             document.getElementById('lblFajr').textContent = t.fajr;
             document.getElementById('lblDhuhr').textContent = t.dhuhr;
@@ -1663,7 +1694,6 @@
             document.getElementById('quranCardTitle').textContent = t.quranCardTitle;
             document.getElementById('quranCardDesc').textContent = t.quranCardDesc;
             document.getElementById('quranOpenBadge').innerHTML = t.openBadge;
-            document.getElementById('tutorialBtnLabel').textContent = t.tutorialBtn;
             document.getElementById('studioTitle').textContent = t.studioTitle;
             document.getElementById('studioSubtitle').textContent = t.studioSubtitle;
             document.getElementById('lblAutoVoice').textContent = t.autoVoice;
@@ -1683,10 +1713,13 @@
             document.getElementById('lblSettingAutoVoice').innerHTML = t.lblAutoVoice;
             document.getElementById('saveSettingsBtn').innerHTML = t.saveBtn;
             document.getElementById('autoVoiceToggle').checked = appSettings.autoVoice;
+            document.getElementById('ustadVoiceToggle').checked = appSettings.autoVoice;
+            updateQiblaCompassDisplay();
             updateAuthUI();
         }
 
         function openSettingsModal() {
+            setupShareLinks();
             document.getElementById('settingLang').value = appSettings.lang;
             document.getElementById('settingCountry').value = appSettings.country;
             populateCityOptions(appSettings.country, appSettings.city);
@@ -1703,6 +1736,13 @@
 
         function syncAutoVoiceFromStudio() {
             appSettings.autoVoice = document.getElementById('autoVoiceToggle').checked;
+            document.getElementById('ustadVoiceToggle').checked = appSettings.autoVoice;
+            persistSettings();
+        }
+
+        function syncUstadVoiceToggle() {
+            appSettings.autoVoice = document.getElementById('ustadVoiceToggle').checked;
+            document.getElementById('autoVoiceToggle').checked = appSettings.autoVoice;
             persistSettings();
         }
 
@@ -1732,63 +1772,16 @@
             closeSettingsModal();
         }
 
-        /* ================= QIBLA COMPASS GUIDANCE ================= */
-        const kaabaLat = 21.4225;
-        const kaabaLon = 39.8262;
-        let currentQiblaBearing = 278;
-
-        function computeQiblaBearing(lat, lon) {
-            const toRad = d => (d * Math.PI) / 180;
-            const toDeg = r => (r * 180) / Math.PI;
-            const phiK = toRad(kaabaLat);
-            const lambdaK = toRad(kaabaLon);
-            const phi = toRad(lat);
-            const lambda = toRad(lon);
-
-            const y = Math.sin(lambdaK - lambda) * Math.cos(phiK);
-            const x = Math.cos(phi) * Math.sin(phiK) - Math.sin(phi) * Math.cos(phiK) * Math.cos(lambdaK - lambda);
-            const bearing = (toDeg(Math.atan2(y, x)) + 360) % 360;
-            return Math.round(bearing);
-        }
-
-        function getCardinalDirectionBn(deg) {
-            const dirs = ["উত্তর", "উত্তর-পূর্ব", "পূর্ব", "দক্ষিণ-পূর্ব", "দক্ষিণ", "দক্ষিণ-পশ্চিম", "পশ্চিম", "উত্তর-পশ্চিম"];
-            return dirs[Math.round(deg / 45) % 8];
-        }
-
-        function updateQiblaCompassDisplay(bearing, heading = 0) {
-            currentQiblaBearing = bearing;
+        /* ================= WEST-LOCKED QIBLA COMPASS ================= */
+        function updateQiblaCompassDisplay() {
             const needle = document.getElementById('qiblaNeedle');
             const degreeText = document.getElementById('qiblaDegreeText');
-            const rot = (bearing - heading + 360) % 360;
-            needle.style.transform = `rotate(${rot}deg)`;
-            degreeText.textContent = `${bearing}° (${getCardinalDirectionBn(bearing)})`;
+            if (needle) needle.style.transform = 'rotate(0deg)';
+            if (degreeText) degreeText.textContent = appSettings.lang === 'en' ? '270° (West)' : '270° (পশ্চিম)';
         }
 
         function initQiblaCompass() {
-            updateQiblaCompassDisplay(computeQiblaBearing(23.8103, 90.4125), 0);
-
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(pos => {
-                    const b = computeQiblaBearing(pos.coords.latitude, pos.coords.longitude);
-                    updateQiblaCompassDisplay(b, 0);
-                });
-            }
-
-            window.addEventListener('deviceorientationabsolute', handleOrientation, true);
-            window.addEventListener('deviceorientation', handleOrientation, true);
-        }
-
-        function handleOrientation(e) {
-            let heading = null;
-            if (typeof e.webkitCompassHeading === 'number') {
-                heading = e.webkitCompassHeading;
-            } else if (e.absolute && typeof e.alpha === 'number') {
-                heading = (360 - e.alpha) % 360;
-            }
-            if (heading !== null && !Number.isNaN(heading)) {
-                updateQiblaCompassDisplay(currentQiblaBearing, heading);
-            }
+            updateQiblaCompassDisplay();
         }
 
         /* ================= 1. PRAYER TIMES BY COUNTRY & CITY ================= */
@@ -1804,9 +1797,6 @@
                 if (data.code === 200) {
                     const timings = data.data.timings;
                     const hijri = data.data.date.hijri;
-                    if (data.data.meta && data.data.meta.latitude && data.data.meta.longitude) {
-                        updateQiblaCompassDisplay(computeQiblaBearing(data.data.meta.latitude, data.data.meta.longitude), 0);
-                    }
                     document.getElementById('fajrTime').textContent = format12Hour(timings.Fajr);
                     document.getElementById('dhuhrTime').textContent = format12Hour(timings.Dhuhr);
                     document.getElementById('asrTime').textContent = format12Hour(timings.Asr);
@@ -1820,6 +1810,7 @@
             } catch (e) {
                 document.getElementById('hijriDate').textContent = appSettings.lang === 'en' ? "Failed to load schedule" : "সময়সূচি লোড হতে সমস্যা হয়েছে";
             }
+            updateQiblaCompassDisplay();
         }
 
         function format12Hour(time24) {
@@ -1872,7 +1863,7 @@
             quranModal.classList.add('open');
             isReadingPages = false;
             modalTabsBar.style.display = 'flex';
-            modalHeaderTitle.textContent = appSettings.lang === 'en' ? "Al-Quran Al-Kareem" : "আল-কুরআনুল কারীম";
+            modalHeaderTitle.textContent = APP_BRAND_NAME;
             switchQuranTab(currentTab);
         }
 
@@ -1880,7 +1871,7 @@
             if (isReadingPages) {
                 isReadingPages = false;
                 modalTabsBar.style.display = 'flex';
-                modalHeaderTitle.textContent = appSettings.lang === 'en' ? "Al-Quran Al-Kareem" : "আল-কুরআনুল কারীম";
+                modalHeaderTitle.textContent = APP_BRAND_NAME;
                 switchQuranTab(currentTab);
             } else {
                 quranModal.classList.remove('open');
@@ -1891,24 +1882,18 @@
             currentTab = tab;
             document.getElementById('tabSurah').classList.toggle('active', tab === 'surah');
             document.getElementById('tabPara').classList.toggle('active', tab === 'para');
-
-            if (tab === 'para') {
-                renderParaList();
-            } else {
-                await renderSurahList();
-            }
+            if (tab === 'para') renderParaList();
+            else await renderSurahList();
         }
 
         function renderParaList() {
             let html = '<div class="item-grid">';
             paraNamesBn.forEach((name, idx) => {
                 const paraNum = idx + 1;
-                html += `
-                    <div class="quran-list-item" onclick="loadQuranPages('juz', ${paraNum}, '${name}')">
-                        <div class="num">${appSettings.lang === 'en' ? 'Juz' : 'পারা নং'} ${paraNum}</div>
-                        <div class="title">${name}</div>
-                    </div>
-                `;
+                html += `<div class="quran-list-item" onclick="loadQuranPages('juz', ${paraNum}, '${name}')">
+                    <div class="num">${appSettings.lang === 'en' ? 'Juz' : 'পারা নং'} ${paraNum}</div>
+                    <div class="title">${name}</div>
+                </div>`;
             });
             html += '</div>';
             modalBody.innerHTML = html;
@@ -1921,7 +1906,7 @@
                     const res = await fetch('https://api.alquran.cloud/v1/surah');
                     const data = await res.json();
                     surahListCache = data.data;
-                } catch (e) {
+                } catch {
                     modalBody.innerHTML = '<p style="text-align:center; color:red;">ইন্টারনেট সংযোগ পরীক্ষা করুন।</p>';
                     return;
                 }
@@ -1929,13 +1914,11 @@
 
             let html = '<div class="item-grid">';
             surahListCache.forEach(s => {
-                html += `
-                    <div class="quran-list-item" onclick="loadQuranPages('surah', ${s.number}, '${s.englishName} (${s.name})')">
-                        <div class="num">সূরা ${s.number} • আয়াত ${s.numberOfAyahs}</div>
-                        <div class="title">${s.name}</div>
-                        <div style="font-size:0.85rem; color:#4b5563;">${s.englishName}</div>
-                    </div>
-                `;
+                html += `<div class="quran-list-item" onclick="loadQuranPages('surah', ${s.number}, '${s.englishName} (${s.name})')">
+                    <div class="num">সূরা ${s.number} • আয়াত ${s.numberOfAyahs}</div>
+                    <div class="title">${s.name}</div>
+                    <div style="font-size:0.85rem; color:#4b5563;">${s.englishName}</div>
+                </div>`;
             });
             html += '</div>';
             modalBody.innerHTML = html;
@@ -1951,7 +1934,6 @@
                 const endpoint = type === 'juz'
                     ? `https://api.alquran.cloud/v1/juz/${number}/quran-uthmani`
                     : `https://api.alquran.cloud/v1/surah/${number}/quran-uthmani`;
-
                 const res = await fetch(endpoint);
                 const data = await res.json();
                 const ayahs = data.data.ayahs;
@@ -1969,29 +1951,25 @@
                     pageAyahs.forEach(a => {
                         arabicJoined += `${a.text} <span class="ayah-end-symbol">﴿${a.numberInSurah}﴾</span> `;
                     });
-
                     const sampleAyahText = pageAyahs[0].text.replace(/'/g, "\\'");
                     const sampleRef = `${pageAyahs[0].surah ? pageAyahs[0].surah.englishName : title} : আয়াত ${pageAyahs[0].numberInSurah}`;
                     const sampleSurahNum = pageAyahs[0].surah ? pageAyahs[0].surah.number : (type === 'surah' ? number : 1);
                     const sampleAyahNum = pageAyahs[0].numberInSurah || 1;
 
-                    pagesHtml += `
-                        <div class="quran-page-sheet">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <span class="page-header-tag">পৃষ্ঠা নং: ${pageNum}</span>
-                                <button class="practice-this-btn" onclick="selectAyahForTelawat('${sampleAyahText}', '${sampleRef}', ${sampleSurahNum}, ${sampleAyahNum})">
-                                    <i class="fas fa-microphone"></i> ${appSettings.lang === 'en' ? 'Practice this page' : 'এই পৃষ্ঠা থেকে তেলাওয়াত যাচাই করুন'}
-                                </button>
-                            </div>
-                            <div class="page-arabic-content">${arabicJoined}</div>
+                    pagesHtml += `<div class="quran-page-sheet">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span class="page-header-tag">পৃষ্ঠা নং: ${pageNum}</span>
+                            <button class="practice-this-btn" onclick="selectAyahForTelawat('${sampleAyahText}', '${sampleRef}', ${sampleSurahNum}, ${sampleAyahNum})">
+                                <i class="fas fa-microphone"></i> ${appSettings.lang === 'en' ? 'Practice this page' : 'এই পৃষ্ঠা থেকে তেলাওয়াত যাচাই করুন'}
+                            </button>
                         </div>
-                    `;
+                        <div class="page-arabic-content">${arabicJoined}</div>
+                    </div>`;
                 });
 
                 modalBody.innerHTML = pagesHtml;
                 modalBody.scrollTop = 0;
-
-            } catch (e) {
+            } catch {
                 modalBody.innerHTML = '<p style="text-align:center; color:red; padding:30px;">পৃষ্ঠা লোড করতে ব্যর্থ হয়েছে।</p>';
             }
         }
@@ -2012,57 +1990,15 @@
             quranModal.classList.remove('open');
         }
 
-        /* ================= 3. TELAWAT VERIFICATION, PREV/NEXT AYAH & AI USTAD VOICE ================= */
+        /* ================= 3. TELAWAT VERIFICATION & PREV/NEXT AYAH ================= */
         const presetAyahs = [
-            {
-                surah: 1, ayah: 1,
-                ref: "সূরা আল-ফাতিহা : আয়াত ১",
-                ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-                bnPron: "বিসমিল্লাহির রাহমানির রাহীম",
-                bn: "পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি।"
-            },
-            {
-                surah: 1, ayah: 2,
-                ref: "সূরা আল-ফাতিহা : আয়াত ২",
-                ar: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
-                bnPron: "আলহামদুলিল্লাহি রাব্বিল আলামীন",
-                bn: "সকল প্রশংসা জগতসমূহের প্রতিপালক আল্লাহর জন্য।"
-            },
-            {
-                surah: 1, ayah: 3,
-                ref: "সূরা আল-ফাতিহা : আয়াত ৩",
-                ar: "الرَّحْمَٰنِ الرَّحِيمِ",
-                bnPron: "আর-রাহমানির রাহীম",
-                bn: "পরম করুণাময়, অসীম দয়ালু।"
-            },
-            {
-                surah: 112, ayah: 1,
-                ref: "সূরা আল-ইখলাস : আয়াত ১",
-                ar: "قُلْ هُوَ اللَّهُ أَحَدٌ",
-                bnPron: "কুল হুওয়াল্লাহু আহাদ",
-                bn: "বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়।"
-            },
-            {
-                surah: 112, ayah: 2,
-                ref: "সূরা আল-ইখলাস : আয়াত ২",
-                ar: "اللَّهُ الصَّمَدُ",
-                bnPron: "আল্লাহুস সামাদ",
-                bn: "আল্লাহ অমুখাপেক্ষী।"
-            },
-            {
-                surah: 108, ayah: 1,
-                ref: "সূরা আল-কাওসার : আয়াত ১",
-                ar: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
-                bnPron: "ইন্না আ'তাইনাকাল কাওসার",
-                bn: "নিশ্চয়ই আমি আপনাকে কাওসার দান করেছি।"
-            },
-            {
-                surah: 103, ayah: 1,
-                ref: "সূরা আল-আসর : আয়াত ১-২",
-                ar: "وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ",
-                bnPron: "ওয়াল আসরি ইন্নাল ইনসানা লাফী খুসর",
-                bn: "সময়ের কসম! নিশ্চয়ই মানুষ ক্ষতিগ্রস্ত।"
-            }
+            { surah: 1, ayah: 1, ref: "সূরা আল-ফাতিহা : আয়াত ১", ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", bnPron: "বিসমিল্লাহির রাহমানির রাহীম", bn: "পরম করুণাময় অসীম দয়ালু আল্লাহর নামে শুরু করছি।" },
+            { surah: 1, ayah: 2, ref: "সূরা আল-ফাতিহা : আয়াত ২", ar: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", bnPron: "আলহামদুলিল্লাহি রাব্বিল আলামীন", bn: "সকল প্রশংসা জগতসমূহের প্রতিপালক আল্লাহর জন্য।" },
+            { surah: 1, ayah: 3, ref: "সূরা আল-ফাতিহা : আয়াত ৩", ar: "الرَّحْمَٰنِ الرَّحِيمِ", bnPron: "আর-রাহমানির রাহীম", bn: "পরম করুণাময়, অসীম দয়ালু।" },
+            { surah: 112, ayah: 1, ref: "সূরা আল-ইখলাস : আয়াত ১", ar: "قُلْ هُوَ اللَّهُ أَحَدٌ", bnPron: "কুল হুওয়াল্লাহু আহাদ", bn: "বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়।" },
+            { surah: 112, ayah: 2, ref: "সূরা আল-ইখলাস : আয়াত ২", ar: "اللَّهُ الصَّمَدُ", bnPron: "আল্লাহুস সামাদ", bn: "আল্লাহ অমুখাপেক্ষী।" },
+            { surah: 108, ayah: 1, ref: "সূরা আল-কাওসার : আয়াত ১", ar: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", bnPron: "ইন্না আ'তাইনাকাল কাওসার", bn: "নিশ্চয়ই আমি আপনাকে কাওসার দান করেছি।" },
+            { surah: 103, ayah: 1, ref: "সূরা আল-আসর : আয়াত ১-২", ar: "وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", bnPron: "ওয়াল আসরি ইন্নাল ইনসানা লাফী খুসর", bn: "সময়ের কসম! নিশ্চয়ই মানুষ ক্ষতিগ্রস্ত।" }
         ];
 
         let currentTargetArabic = presetAyahs[0].ar;
@@ -2151,12 +2087,7 @@
                 'ك': 'ক', 'ل': 'ল', 'ম': 'ম', 'ন': 'ন', 'و': 'ওয়া',
                 'ه': 'হ', 'ة': 'হ', 'ء': 'আ', 'ئ': 'ই', 'ؤ': 'উ', 'ي': 'য়ী', 'ى': 'আ'
             };
-            const words = arabicText.trim().split(/\s+/);
-            return words.map(w => {
-                const chars = [...w];
-                const mapped = chars.map(ch => letterMap[ch] || '').join('');
-                return mapped || w;
-            }).join(' ');
+            return arabicText.trim().split(/\s+/).map(w => [...w].map(ch => letterMap[ch] || '').join('') || w).join(' ');
         }
 
         function detectQaidaAndHowToFix(origWord) {
@@ -2172,7 +2103,7 @@
             }
             if (/[صضطظقغحعخثذ]/.test(origWord)) {
                 tips.push("মাখরাজ ও সিফাত");
-                howToDo.push("মোটা হরফ (যেমন ص, ض, ط, ظ, ق, غ, خ) জিহ্বার গোড়া/মাখরাজ ঠিক রেখে পূর্ণ মুখে পড়ুন।");
+                howToDo.push("মোটা হরফ (যেমন ص, ض, ط, ظ, ق, غ, خ) জিহ্বার মাখরাজ ঠিক রেখে পূর্ণ মুখে পড়ুন।");
             }
             if (/[\u0670]/.test(origWord) || /[اوي]/.test(origWord)) {
                 tips.push("মাদ্দ (مد)");
@@ -2182,10 +2113,7 @@
                 tips.push("হরকত ও মাখরাজ");
                 howToDo.push("যবর, যের ও পেশের উচ্চারণ ঠিক রেখে ধীরে ও স্পষ্টভাবে পুনরায় পড়ুন।");
             }
-            return {
-                label: tips.join(" + "),
-                fixText: howToDo.join(" ")
-            };
+            return { label: tips.join(" + "), fixText: howToDo.join(" ") };
         }
 
         function resetGuideMistakes() {
@@ -2212,12 +2140,6 @@
             const audioEl = document.getElementById('correctRecitationAudio');
             const btnEl = document.getElementById('listenCorrectBtn');
             const t = i18n[appSettings.lang] || i18n.bn;
-
-            if (!currentAudioMeta.surah || !currentAudioMeta.ayah) {
-                micStatus.textContent = appSettings.lang === 'en' ? "Audio not available for this Ayah." : "এই আয়াতের অডিও লিংক পাওয়া যায়নি।";
-                return;
-            }
-
             const s = String(currentAudioMeta.surah).padStart(3, '0');
             const a = String(currentAudioMeta.ayah).padStart(3, '0');
             const audioUrl = `https://everyayah.com/data/${appSettings.reciter}/${s}${a}.mp3`;
@@ -2228,17 +2150,10 @@
                 btnEl.innerHTML = t.listenBtn;
                 return;
             }
-
             audioEl.src = audioUrl;
             btnEl.innerHTML = t.playingBtn;
-            audioEl.play().catch(() => {
-                micStatus.textContent = appSettings.lang === 'en' ? "Could not play audio. Check internet." : "অডিও চালু করা যায়নি, ইন্টারনেট সংযোগ চেক করুন।";
-                btnEl.innerHTML = t.listenBtn;
-            });
-
-            audioEl.onended = () => {
-                btnEl.innerHTML = t.listenBtn;
-            };
+            audioEl.play().catch(() => { btnEl.innerHTML = t.listenBtn; });
+            audioEl.onended = () => { btnEl.innerHTML = t.listenBtn; };
         }
 
         function cleanArabic(str) {
@@ -2280,8 +2195,7 @@
             };
 
             recognition.onresult = (event) => {
-                const spokenTranscript = event.results[0][0].transcript;
-                evaluateRecitation(currentTargetArabic, spokenTranscript);
+                evaluateRecitation(currentTargetArabic, event.results[0][0].transcript);
             };
 
             recognition.onerror = () => {
@@ -2297,14 +2211,11 @@
 
         micBtn.addEventListener('click', () => {
             if (!recognition) {
-                alert(appSettings.lang === 'en' ? "Speech recognition not supported. Use Google Chrome." : "আপনার ব্রাউজারে ভয়েস রিকগনিশন সাপোর্ট করছে না। অনুগ্রহ করে Google Chrome ব্যবহার করুন।");
+                alert("আপনার ব্রাউজারে ভয়েস রিকগনিশন সাপোর্ট করছে না। অনুগ্রহ করে Google Chrome ব্যবহার করুন।");
                 return;
             }
-            if (isRecording) {
-                recognition.stop();
-            } else {
-                recognition.start();
-            }
+            if (isRecording) recognition.stop();
+            else recognition.start();
         });
 
         function evaluateRecitation(targetAr, spokenAr) {
@@ -2313,19 +2224,14 @@
             const spokenCleanWords = cleanArabic(spokenAr).split(/\s+/).filter(Boolean);
 
             let matchedCount = 0;
-            targetCleanWords.forEach(tw => {
-                if (spokenCleanWords.includes(tw)) matchedCount++;
-            });
-
+            targetCleanWords.forEach(tw => { if (spokenCleanWords.includes(tw)) matchedCount++; });
             const similarityRatio = matchedCount / targetCleanWords.length;
 
             if (similarityRatio < 0.3) {
                 targetAyahDisplay.innerHTML = targetAr;
                 resetGuideMistakes();
                 feedbackBox.className = "feedback-box show status-neutral";
-                feedbackBox.innerHTML = appSettings.lang === 'en'
-                    ? `<strong><i class="fas fa-info-circle"></i> Different Ayah:</strong> Please recite the Ayah shown on screen.`
-                    : `<strong><i class="fas fa-info-circle"></i> ভিন্ন আয়াত বা অস্পষ্ট পাঠ:</strong> আপনি সম্ভবত স্ক্রিনে থাকা আয়াতটি পাঠ করেননি। অনুগ্রহ করে উপরের নির্ধারিত আয়াতটি তেলাওয়াত করুন।`;
+                feedbackBox.innerHTML = `<strong><i class="fas fa-info-circle"></i> ভিন্ন আয়াত বা অস্পষ্ট পাঠ:</strong> অনুগ্রহ করে উপরের নির্ধারিত আয়াতটি তেলাওয়াত করুন।`;
                 return;
             }
 
@@ -2336,16 +2242,13 @@
             const highlightedHTML = targetOriginalWords.map((origWord, index) => {
                 const cleanTarget = cleanArabic(origWord);
                 const cleanSpoken = spokenCleanWords[index] || "";
-
                 if (cleanTarget !== cleanSpoken) {
                     errorCount++;
                     const info = detectQaidaAndHowToFix(origWord);
-                    mistakeDetails.push(`
-                        <li class="qaida-mistake-item">
-                            <div><strong>শব্দ: ${origWord}</strong> — <span>কায়দা: ${info.label}</span></div>
-                            <div style="margin-top:3px; color:#1f2937;"><strong>কীভাবে পড়বেন:</strong> ${info.fixText}</div>
-                        </li>
-                    `);
+                    mistakeDetails.push(`<li class="qaida-mistake-item">
+                        <div><strong>শব্দ: ${origWord}</strong> — <span>কায়দা: ${info.label}</span></div>
+                        <div style="margin-top:3px; color:#1f2937;"><strong>কীভাবে পড়বেন:</strong> ${info.fixText}</div>
+                    </li>`);
                     spokenTeacherGuidance.push(`${info.label} অংশে খেয়াল করুন। ${info.fixText}`);
                     return `<span class="err-word">${origWord}</span>`;
                 }
@@ -2357,53 +2260,23 @@
             if (errorCount === 0) {
                 qaidaMistakeList.innerHTML = `<li style="font-size:0.88rem; color:#065f46; font-weight:600;"><i class="fas fa-check"></i> মাশাআল্লাহ! কোনো কায়দা বা উচ্চারণে ভুল পাওয়া যায়নি।</li>`;
                 feedbackBox.className = "feedback-box show status-correct";
-                feedbackBox.innerHTML = appSettings.lang === 'en'
-                    ? `<strong><i class="fas fa-check-circle"></i> MashAllah! Your recitation is completely correct.</strong>`
-                    : `<strong><i class="fas fa-check-circle"></i> মাশাআল্লাহ! আপনার তেলাওয়াত সম্পূর্ণ সঠিক হয়েছে।</strong>`;
-                speakFeedback(appSettings.lang === 'en'
-                    ? "MashAllah, your recitation is correct. Keep practicing like this."
-                    : "মাশাআল্লাহ, আপনার তেলাওয়াত একদম সঠিক হয়েছে। এভাবেই সুন্দরভাবে পড়তে থাকুন।");
+                feedbackBox.innerHTML = `<strong><i class="fas fa-check-circle"></i> মাশাআল্লাহ! আপনার তেলাওয়াত সম্পূর্ণ সঠিক হয়েছে।</strong>`;
+                speakFeedback("মাশাআল্লাহ, আপনার তেলাওয়াত একদম সঠিক হয়েছে। এভাবেই সুন্দরভাবে পড়তে থাকুন।");
             } else {
                 qaidaMistakeList.innerHTML = mistakeDetails.join('');
                 feedbackBox.className = "feedback-box show status-error";
-                feedbackBox.innerHTML = appSettings.lang === 'en'
-                    ? `<strong><i class="fas fa-exclamation-triangle"></i> ${errorCount} mistake(s) found:</strong><p style="margin-top:6px; font-size:0.9rem;">Incorrect words are underlined in red with Ustad guidance below.</p>`
-                    : `<strong><i class="fas fa-exclamation-triangle"></i> তেলাওয়াতে ${errorCount}টি স্থানে ভুল পাওয়া গেছে:</strong><p style="margin-top:6px; font-size:0.9rem;">ভুল শব্দের নিচে লাল দাগ এবং আয়াতের নিচে কায়দা ও কীভাবে শুদ্ধ করতে হবে তার পরামর্শ দেওয়া হয়েছে।</p>`;
-
-                const voiceMsg = appSettings.lang === 'en'
-                    ? `You have ${errorCount} mistakes. ${spokenTeacherGuidance[0] || 'Please check the hints below.'}`
-                    : `আপনার তেলাওয়াতে ${errorCount}টি জায়গায় ভুল হয়েছে। ${spokenTeacherGuidance[0] || ''} নিচের গাইড দেখে আবার চেষ্টা করুন।`;
-                speakFeedback(voiceMsg);
+                feedbackBox.innerHTML = `<strong><i class="fas fa-exclamation-triangle"></i> তেলাওয়াতে ${errorCount}টি স্থানে ভুল পাওয়া গেছে:</strong><p style="margin-top:6px; font-size:0.9rem;">ভুল শব্দের নিচে লাল দাগ এবং আয়াতের নিচে কায়দা ও কীভাবে শুদ্ধ করতে হবে তার পরামর্শ দেওয়া হয়েছে।</p>`;
+                speakFeedback(`আপনার তেলাওয়াতে ${errorCount}টি জায়গায় ভুল হয়েছে। ${spokenTeacherGuidance[0] || ''} নিচের গাইড দেখে আবার চেষ্টা করুন।`);
             }
         }
 
-        /* ================= 4. TUTORIAL & AI USTAD Q&A ================= */
+        /* ================= 4. INLINE TUTORIAL & VOICE Q&A ================= */
         const tutorialTopics = {
-            makhraj: {
-                title: "মাখরাজ (হরফের সঠিক উচ্চারণ স্থান)",
-                body: "আরবি প্রতিটি হরফের মুখের ভেতর একটি নির্দিষ্ট জায়গা বা মাখরাজ আছে। যেমন: <b>ق (ক্ব)</b> জিহ্বার গোড়ার দিক থেকে মোটা করে উচ্চারণ করতে হয়, আর <b>ك (ক)</b> তার সামান্য নিচ থেকে পাতলা করে। অনুশীলনের সময় নিজের কণ্ঠ শুনে আয়াতটি আবার পড়ুন।"
-            },
-            harakat: {
-                title: "হরকত ও তানবীন",
-                body: "এক যবর (َ), এক যের (ِ) ও এক পেশ (ُ)-কে হরকত বলে। হরকতের উচ্চারণ তাড়াতাড়ি করতে হয়, টানা যায় না। আর দুই যবর/যের/পেশকে তানবীন বলে।"
-            },
-            madd: {
-                title: "মাদ্দ ও টান",
-                body: "যবর-এর পর খালি আলিফ, যের-এর পর ইয়া সাকিন এবং পেশ-এর পর ওয়াও সাকিন এলে মাদ্দ হয়। স্বাভাবিক মাদ্দ এক আলিফ পরিমাণ টেনে পড়তে হয়।"
-            },
-            gunnah: {
-                title: "তাশদীদ ও গুন্নাহ",
-                body: "নূন (نْ) বা মীম (مْ)-এ তাশদীদ আসলে সেখানে নাকে আওয়াজ নিয়ে এক আলিফ পরিমাণ গুন্নাহ করতে হয়। গুন্নাহ ছাড়া তাশদীদযুক্ত নূন-মীম অপূর্ণ থাকে।"
-            }
+            makhraj: { title: "মাখরাজ (হরফের সঠিক উচ্চারণ স্থান)", body: "আরবি প্রতিটি হরফের মুখের ভেতর একটি নির্দিষ্ট জায়গা বা মাখরাজ আছে। যেমন: <b>ق (ক্ব)</b> জিহ্বার গোড়ার দিক থেকে মোটা করে উচ্চারণ করতে হয়, আর <b>ك (ক)</b> তার সামান্য নিচ থেকে পাতলা করে।" },
+            harakat: { title: "হরকত ও তানবীন", body: "এক যবর (َ), এক যের (ِ) ও এক পেশ (ُ)-কে হরকত বলে। হরকতের উচ্চারণ তাড়াতাড়ি করতে হয়, টানা যায় না। আর দুই যবর/যের/পেশকে তানবীন বলে।" },
+            madd: { title: "মাদ্দ ও টান", body: "যবর-এর পর খালি আলিফ, যের-এর পর ইয়া সাকিন এবং পেশ-এর পর ওয়াও সাকিন এলে মাদ্দ হয়। স্বাভাবিক মাদ্দ এক আলিফ পরিমাণ টেনে পড়তে হয়।" },
+            gunnah: { title: "তাশদীদ ও গুন্নাহ", body: "নূন (نْ) বা মীম (مْ)-এ তাশদীদ আসলে সেখানে নাকে আওয়াজ নিয়ে এক আলিফ পরিমাণ গুন্নাহ করতে হয়।" }
         };
-
-        function openTutorialModal() {
-            document.getElementById('tutorialOverlay').classList.add('open');
-        }
-
-        function closeTutorialModal() {
-            document.getElementById('tutorialOverlay').classList.remove('open');
-        }
 
         function selectTutorialTopic(key, btnEl) {
             document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('active'));
@@ -2415,27 +2288,16 @@
 
         function generateUstadAnswer(question) {
             const q = question.toLowerCase();
-            if (q.includes('মাদ্দ') || q.includes('টান')) {
-                return "স্বাভাবিক মাদ্দ হলে এক আলিফ পরিমাণ সময় নিয়ে টানবেন। তাড়াহুড়ো করবেন না, আবার অপ্রয়োজনীয় বেশি টানও দেবেন না।";
-            }
-            if (q.includes('গুন্নাহ') || q.includes('তাশদীদ')) {
-                return "নূন বা মীমে তাশদীদ থাকলে নাকের বাঁশিতে হালকা আওয়াজ তুলে এক আলিফ পরিমাণ সময় ধরে গুন্নাহ করবেন।";
-            }
-            if (q.includes('মাখরাজ') || q.includes('উচ্চারণ')) {
-                return "প্রতিটি হরফের মাখরাজ বুঝে পড়ুন। 'শুদ্ধ তিলাওয়াত শুনুন' বাটনে ক্লিক করে কারীর উচ্চারণ শুনে মিলিয়ে অনুশীলন করুন।";
-            }
-            return "খুব ভালো প্রশ্ন করেছেন! তেলাওয়াতের সময় হরকত ঠিক রাখা, মাখরাজ স্পষ্ট করা এবং নিয়মিত অল্প অল্প করে অনুশীলন করলে ইনশাআল্লাহ তেলাওয়াত খুব সুন্দর হবে। নির্দিষ্ট কোনো হরফ বা আয়াত জানতে চাইলে সেটিও লিখুন।";
+            if (q.includes('মাদ্দ') || q.includes('টান')) return "স্বাভাবিক মাদ্দ হলে এক আলিফ পরিমাণ সময় নিয়ে টানবেন। তাড়াহুড়ো করবেন না।";
+            if (q.includes('গুন্নাহ') || q.includes('তাশদীদ')) return "নূন বা মীমে তাশদীদ থাকলে নাকের বাঁশিতে হালকা আওয়াজ তুলে এক আলিফ পরিমাণ সময় ধরে গুন্নাহ করবেন।";
+            if (q.includes('মাখরাজ') || q.includes('উচ্চারণ')) return "প্রতিটি হরফের মাখরাজ বুঝে পড়ুন। 'শুদ্ধ তিলাওয়াত শুনুন' বাটনে ক্লিক করে কারীর উচ্চারণ শুনে মিলিয়ে অনুশীলন করুন।";
+            return "খুব ভালো প্রশ্ন করেছেন! হরকত ঠিক রাখা, মাখরাজ স্পষ্ট করা এবং নিয়মিত অনুশীলন করলে তেলাওয়াত সুন্দর হবে।";
         }
 
-        function askUstadQuestion() {
-            const input = document.getElementById('studentQuestionInput');
-            const qText = input.value.trim();
+        function submitQuestionText(qText) {
             if (!qText) return;
-
             const qaMessages = document.getElementById('qaMessages');
             qaMessages.innerHTML += `<div class="msg-bubble msg-student">${qText}</div>`;
-            input.value = '';
-
             const reply = generateUstadAnswer(qText);
             setTimeout(() => {
                 qaMessages.innerHTML += `<div class="msg-bubble msg-ustad"><strong>ওস্তাদ:</strong> ${reply}</div>`;
@@ -2444,8 +2306,51 @@
             }, 250);
         }
 
+        function askUstadQuestion() {
+            const input = document.getElementById('studentQuestionInput');
+            const qText = input.value.trim();
+            if (!qText) return;
+            input.value = '';
+            submitQuestionText(qText);
+        }
+
+        let voiceQuestionRec = null;
+        let isAskingByVoice = false;
+
+        function toggleVoiceQuestion() {
+            if (!SpeechRecognition) {
+                alert("আপনার ব্রাউজারে ভয়েস প্রশ্ন সাপোর্ট করছে না। অনুগ্রহ করে Google Chrome ব্যবহার করুন।");
+                return;
+            }
+            const btn = document.getElementById('askVoiceBtn');
+            if (isAskingByVoice && voiceQuestionRec) {
+                voiceQuestionRec.stop();
+                return;
+            }
+            voiceQuestionRec = new SpeechRecognition();
+            voiceQuestionRec.lang = appSettings.lang === 'en' ? 'en-US' : 'bn-BD';
+            voiceQuestionRec.interimResults = false;
+
+            voiceQuestionRec.onstart = () => {
+                isAskingByVoice = true;
+                btn.classList.add('listening');
+                btn.innerHTML = '<i class="fas fa-stop"></i> শুনছি...';
+            };
+            voiceQuestionRec.onresult = (event) => {
+                const spokenQ = event.results[0][0].transcript;
+                submitQuestionText(spokenQ);
+            };
+            voiceQuestionRec.onend = () => {
+                isAskingByVoice = false;
+                btn.classList.remove('listening');
+                btn.innerHTML = '<i class="fas fa-headset"></i> মুখে প্রশ্ন করুন';
+            };
+            voiceQuestionRec.start();
+        }
+
         window.onload = () => {
             populateCityOptions(appSettings.country, appSettings.city);
+            setupShareLinks();
             applyLanguageUI();
             initQiblaCompass();
             loadPrayerTimes();
