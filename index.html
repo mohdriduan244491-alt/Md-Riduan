@@ -34,7 +34,7 @@
             padding-bottom: 48px;
         }
 
-        /* ================= 1. TOP ISLAMIC COVER, COMPASS & THREE-DOT MENU ================= */
+        /* ================= 1. TOP ISLAMIC COVER & THREE-DOT MENU ================= */
         .hero-cover {
             background: linear-gradient(135deg, rgba(6, 78, 59, 0.94), rgba(2, 44, 34, 0.96)),
                         url('https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
@@ -49,56 +49,11 @@
         .top-bar-row {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
             gap: 10px;
             margin-bottom: 8px;
             position: relative;
             z-index: 100;
-        }
-
-        .qibla-mini-card {
-            background: rgba(0, 0, 0, 0.34);
-            border: 1px solid rgba(251, 191, 36, 0.45);
-            border-radius: 16px;
-            padding: 6px 12px;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            backdrop-filter: blur(8px);
-        }
-
-        .compass-dial {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 2px solid #fbbf24;
-            background: rgba(6, 78, 59, 0.88);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .qibla-needle {
-            font-size: 1rem;
-            color: #fbbf24;
-            display: inline-block;
-            transform: rotate(0deg);
-        }
-
-        .qibla-meta {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.2;
-        }
-
-        .qibla-meta strong {
-            font-size: 0.78rem;
-            color: #fde68a;
-        }
-
-        .qibla-meta span {
-            font-size: 0.75rem;
-            color: #d1fae5;
         }
 
         .top-menu-wrapper {
@@ -1148,6 +1103,9 @@
 </head>
 <body>
 
+    <!-- ================= 1. TOP COVER & THREE-DOT MENU ================= -->
+    <header class="hero-cover">
+        <div class="top-bar-row">
             <div class="top-menu-wrapper">
                 <span class="user-pill" id="headerUserBadge"><i class="fas fa-user-circle"></i> <span id="headerUserName">অতিথি</span></span>
                 <button type="button" class="three-dot-btn" id="openSettingsBtn" title="সেটিংস ও শেয়ার মেনু" onclick="openSettingsModal()">
@@ -1701,7 +1659,6 @@
             document.getElementById('saveSettingsBtn').innerHTML = t.saveBtn;
             document.getElementById('autoVoiceToggle').checked = appSettings.autoVoice;
             document.getElementById('ustadVoiceToggle').checked = appSettings.autoVoice;
-            updateQiblaCompassDisplay();
             updateAuthUI();
         }
 
@@ -1759,18 +1716,6 @@
             closeSettingsModal();
         }
 
-        /* ================= WEST-LOCKED QIBLA COMPASS ================= */
-        function updateQiblaCompassDisplay() {
-            const needle = document.getElementById('qiblaNeedle');
-            const degreeText = document.getElementById('qiblaDegreeText');
-            if (needle) needle.style.transform = 'rotate(0deg)';
-            if (degreeText) degreeText.textContent = appSettings.lang === 'en' ? '270° (West)' : '270° (পশ্চিম)';
-        }
-
-        function initQiblaCompass() {
-            updateQiblaCompassDisplay();
-        }
-
         /* ================= 1. PRAYER TIMES BY COUNTRY & CITY ================= */
         async function loadPrayerTimes() {
             const country = appSettings.country || 'Bangladesh';
@@ -1797,7 +1742,6 @@
             } catch (e) {
                 document.getElementById('hijriDate').textContent = appSettings.lang === 'en' ? "Failed to load schedule" : "সময়সূচি লোড হতে সমস্যা হয়েছে";
             }
-            updateQiblaCompassDisplay();
         }
 
         function format12Hour(time24) {
@@ -2339,7 +2283,6 @@
             populateCityOptions(appSettings.country, appSettings.city);
             setupShareLinks();
             applyLanguageUI();
-            initQiblaCompass();
             loadPrayerTimes();
             updateNavButtonsState();
         };
