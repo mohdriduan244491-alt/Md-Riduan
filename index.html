@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FOOD BAZAR - Fast & Affordable Online Food Delivery</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#064e3b" />
+  <link rel="icon" type="image/jpeg" href="./1797680534576.jpg" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     :root {
@@ -28,7 +31,7 @@
     body {
       background-color: var(--bg-light);
       color: var(--text-dark);
-      padding-bottom: 80px;
+      padding-bottom: 84px;
     }
 
     /* Header & Search */
@@ -179,7 +182,6 @@
       justify-content: space-between;
     }
 
-    /* Empty Image Placeholder Box */
     .img-box {
       width: 100%;
       height: 130px;
@@ -261,17 +263,9 @@
       border-right: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .box-order:hover {
-      background: var(--dark-green);
-    }
-
     .box-cart {
       background: var(--gold);
       color: var(--dark-green);
-    }
-
-    .box-cart:hover {
-      filter: brightness(0.95);
     }
 
     /* Offers View */
@@ -303,8 +297,8 @@
     }
 
     .avatar {
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       background: var(--primary-green);
       color: var(--gold);
@@ -313,6 +307,7 @@
       justify-content: center;
       font-size: 1.8rem;
       border: 2px solid var(--gold);
+      flex-shrink: 0;
     }
 
     .menu-list {
@@ -348,6 +343,89 @@
       text-align: center;
       color: var(--primary-green);
       font-size: 1.1rem;
+    }
+
+    .sub-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Social Login Icons Row */
+    .social-login-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .social-icon-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      transition: 0.2s;
+    }
+
+    .social-icon-btn i {
+      font-size: 1.5rem;
+    }
+
+    .social-icon-btn.active {
+      border-color: var(--primary-green);
+      background: var(--gold-light);
+    }
+
+    .icon-email { color: #0f764a; }
+    .icon-facebook { color: #1877f2; }
+    .icon-twitter { color: #0f172a; }
+
+    /* Avatar Picker Grid (12 Avatars) */
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .avatar-option {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      background: var(--white);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .avatar-option.selected {
+      border-color: var(--gold);
+      background: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      border: 2px solid var(--gold);
     }
 
     /* Bottom Navigation */
@@ -386,7 +464,7 @@
       color: var(--primary-green);
     }
 
-    /* Modals (Cart & Checkout) */
+    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -407,7 +485,7 @@
       max-width: 520px;
       border-radius: 18px 18px 0 0;
       padding: 18px;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
       border-top: 4px solid var(--gold);
     }
@@ -487,6 +565,19 @@
       cursor: pointer;
     }
 
+    .btn-danger-outline {
+      width: 100%;
+      background: #fff5f5;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
     .cart-item-row {
       display: flex;
       justify-content: space-between;
@@ -504,6 +595,16 @@
       border-radius: 4px;
       font-weight: bold;
       cursor: pointer;
+    }
+
+    .order-history-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-green);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
     }
   </style>
 </head>
@@ -523,7 +624,7 @@
     </div>
     <div class="search-box">
       <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="text" id="searchInput" placeholder="Search burger, sandwich, roll, snacks..." onkeyup="renderProducts()" />
+      <input type="text" id="searchInput" placeholder="Search burger, shawarma, taco, nachos..." onkeyup="renderProducts()" />
     </div>
   </header>
 
@@ -531,16 +632,15 @@
   <main id="homeView" class="view-section active">
     <div class="promo-banner">
       <i class="fa-solid fa-gift"></i>
-      <span>Special Offer: Order any 6 items and get 1 FREE automatically!</span>
+      <span id="promoText">Special Offer: Order any 6 items and get 1 FREE automatically!</span>
     </div>
 
     <div class="container">
       <div class="section-title">
-        <i class="fa-solid fa-fire" style="color: #d97706;"></i> Popular Fast Food & Snacks
+        <i class="fa-solid fa-fire" style="color: #d97706;"></i>
+        <span id="popularHeading">Popular Fast Food & Uncommon Snacks (30-80 Tk)</span>
       </div>
-      <div class="product-grid" id="productGrid">
-        <!-- Products will render here dynamically -->
-      </div>
+      <div class="product-grid" id="productGrid"></div>
     </div>
   </main>
 
@@ -548,12 +648,13 @@
   <section id="offersView" class="view-section">
     <div class="container">
       <div class="section-title">
-        <i class="fa-solid fa-tags" style="color: var(--gold);"></i> Exclusive Deals & Offers
+        <i class="fa-solid fa-tags" style="color: var(--gold);"></i>
+        <span id="offersHeading">Exclusive Deals & Offers</span>
       </div>
       <div class="offer-card">
         <h3><i class="fa-solid fa-star"></i> Buy 6 Get 1 Free!</h3>
         <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Add 6 or more items to your cart and the lowest priced item is automatically added for FREE during checkout.
+          Add 6 or more items to your cart and the lowest priced item is automatically discounted during checkout.
         </p>
       </div>
       <div class="offer-card">
@@ -570,30 +671,38 @@
   <section id="menuView" class="view-section">
     <div class="container">
       <div class="section-title">
-        <i class="fa-solid fa-bars"></i> Account & Settings
+        <i class="fa-solid fa-bars"></i>
+        <span id="menuHeading">Account & Settings</span>
       </div>
 
       <div class="profile-header">
-        <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="avatar" id="headerAvatar"><i class="fa-solid fa-user"></i></div>
         <div>
           <h3 id="userNameDisplay">Guest User</h3>
-          <p id="userStatusDisplay" style="font-size: 0.82rem; color: var(--text-muted);">Not logged in</p>
+          <p id="userStatusDisplay" class="sub-meta">Not logged in</p>
+          <p id="savedAddressPreview" class="sub-meta">Address: Not set</p>
         </div>
       </div>
 
       <div class="menu-list">
-        <div class="menu-item" onclick="toggleLogin()">
+        <div class="menu-item" onclick="handleAuthMenuClick()">
           <div class="menu-item-left">
             <i class="fa-solid fa-right-to-bracket" id="loginIcon"></i>
-            <span id="loginText">Login</span>
+            <div>
+              <span id="loginText">Login / Account</span>
+              <div class="sub-meta" id="loginProviderSub">Email, Facebook, Twitter (X)</div>
+            </div>
           </div>
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
         </div>
 
-        <div class="menu-item" onclick="changeAddressPrompt()">
+        <div class="menu-item" onclick="openAddressModal()">
           <div class="menu-item-left">
             <i class="fa-solid fa-location-dot"></i>
-            <span>Add / Update Address</span>
+            <div>
+              <span id="addressMenuText">Add / Update Address</span>
+              <div class="sub-meta" id="addressMenuSub">Saved permanently</div>
+            </div>
           </div>
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
         </div>
@@ -606,10 +715,13 @@
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
         </div>
 
-        <div class="menu-item" onclick="alert('Change Avatar option ready! You can link an image URL here.')">
+        <div class="menu-item" onclick="openAvatarModal()">
           <div class="menu-item-left">
             <i class="fa-solid fa-circle-user"></i>
-            <span>Avatar Settings</span>
+            <div>
+              <span id="avatarMenuText">Avatar Settings (12 Avatars)</span>
+              <div class="sub-meta" id="avatarNameSub">Classic User</div>
+            </div>
           </div>
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
         </div>
@@ -617,7 +729,15 @@
         <div class="menu-item" onclick="openCart()">
           <div class="menu-item-left">
             <i class="fa-solid fa-bag-shopping"></i>
-            <span>My Cart & Orders</span>
+            <span>My Cart & Checkout</span>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
+        </div>
+
+        <div class="menu-item" onclick="openOrdersModal()">
+          <div class="menu-item-left">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Order History (<strong id="orderHistoryCount">0</strong>)</span>
           </div>
           <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
         </div>
@@ -654,14 +774,14 @@
     <div class="modal-content">
       <div class="modal-header">
         <h3><i class="fa-solid fa-cart-shopping" style="color: var(--primary-green);"></i> Your Order Cart</h3>
-        <button class="close-btn" onclick="closeCart()">&times;</button>
+        <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
       </div>
 
       <div id="cartItemsContainer"></div>
 
       <div class="form-group" style="margin-top: 12px;">
         <label><i class="fa-solid fa-route"></i> Select Delivery Distance (Daraz Style):</label>
-        <select id="distanceSelect" onchange="updateCartSummary()">
+        <select id="distanceSelect" onchange="saveSettings(); updateCartSummary();">
           <option value="20">Within 2 km (20 Tk)</option>
           <option value="40">2 km - 5 km (40 Tk)</option>
           <option value="60">Above 5 km (60 Tk)</option>
@@ -684,23 +804,156 @@
     </div>
   </div>
 
+  <!-- Login Modal (Email, Facebook, Twitter side-by-side icons) -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-right-to-bracket" style="color: var(--primary-green);"></i> Login to FOOD BAZAR</h3>
+        <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+      </div>
+
+      <div class="social-login-row">
+        <button type="button" class="social-icon-btn active" id="btnProviderEmail" onclick="selectLoginProvider('Email')">
+          <i class="fa-solid fa-envelope icon-email"></i>
+          <span>Email</span>
+        </button>
+        <button type="button" class="social-icon-btn" id="btnProviderFacebook" onclick="selectLoginProvider('Facebook')">
+          <i class="fa-brands fa-facebook icon-facebook"></i>
+          <span>Facebook</span>
+        </button>
+        <button type="button" class="social-icon-btn" id="btnProviderTwitter" onclick="selectLoginProvider('Twitter')">
+          <i class="fa-brands fa-x-twitter icon-twitter"></i>
+          <span>Twitter</span>
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label id="loginNameLabel">Full Name</label>
+        <input type="text" id="loginNameInput" placeholder="Enter your name" />
+      </div>
+
+      <div class="form-group">
+        <label id="loginHandleLabel">Email Address</label>
+        <input type="text" id="loginHandleInput" placeholder="name@example.com" />
+      </div>
+
+      <button class="btn-primary" onclick="submitLogin()">Continue & Save Session</button>
+      <button class="btn-danger-outline" id="logoutBtnModal" onclick="logoutUser()" style="display:none;">Logout</button>
+    </div>
+  </div>
+
+  <!-- Avatar Picker Modal (12 Avatars) -->
+  <div class="modal-overlay" id="avatarModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-circle-user" style="color: var(--primary-green);"></i> Choose Your Avatar (12)</h3>
+        <button class="close-btn" onclick="closeModal('avatarModal')">&times;</button>
+      </div>
+      <div class="avatar-grid" id="avatarGrid"></div>
+      <button class="btn-primary" onclick="closeModal('avatarModal')">Done</button>
+    </div>
+  </div>
+
+  <!-- Address Modal -->
+  <div class="modal-overlay" id="addressModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-location-dot" style="color: var(--primary-green);"></i> Saved Delivery Address</h3>
+        <button class="close-btn" onclick="closeModal('addressModal')">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>Full Address</label>
+        <textarea id="profileAddressInput" rows="3" placeholder="House, Road, Area, City..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="profilePhoneInput" placeholder="01XXXXXXXXX" />
+      </div>
+      <button class="btn-primary" onclick="saveAddressFromModal()">Save Address Permanently</button>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div class="modal-overlay" id="ordersModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary-green);"></i> Order History</h3>
+        <button class="close-btn" onclick="closeModal('ordersModal')">&times;</button>
+      </div>
+      <div id="orderHistoryList"></div>
+    </div>
+  </div>
+
   <script>
-    // Product List — Replace "image": "" with your image filename later (e.g. "mini-burger.jpg")
+    const STORAGE_KEY = "food_bazar_state_v1";
+
+    // Image box kept empty ("") — put your image filename later (e.g. "shawarma.jpg")
     const products = [
       { id: 1, name: "Mini Burger", desc: "Soft bun with fresh patty & special sauce.", price: 30, image: "" },
       { id: 2, name: "Large Burger", desc: "Big juicy burger with cheese & crispy salad.", price: 70, image: "" },
       { id: 3, name: "Sandwich", desc: "Creamy fresh sandwich, light & tasty.", price: 25, image: "" },
-      { id: 4, name: "Chicken Roll", desc: "Crispy paratha roll with spicy chicken filling.", price: 35, image: "" },
-      { id: 5, name: "Vegetable Singara", desc: "Hot crispy singara stuffed with spiced veggies.", price: 10, image: "" },
-      { id: 6, name: "Samosa", desc: "Crunchy golden triangular snack.", price: 10, image: "" },
-      { id: 7, name: "French Fries", desc: "Crispy salted potato fries.", price: 40, image: "" },
-      { id: 8, name: "Egg Chop / Pakora", desc: "Popular evening snack loved by everyone.", price: 15, image: "" }
+      { id: 4, name: "Shawarma Roll", desc: "Garlic mayo, spiced chicken & pita wrap.", price: 65, image: "" },
+      { id: 5, name: "Cheese Nachos", desc: "Crunchy tortilla chips with warm cheese dip.", price: 55, image: "" },
+      { id: 6, name: "Crispy Taco", desc: "Folded shell with savory filling & salsa.", price: 60, image: "" },
+      { id: 7, name: "Peri-Peri Wedges", desc: "Spicy coated potato wedges, super crunchy.", price: 45, image: "" },
+      { id: 8, name: "Korean Corn Dog", desc: "Crispy batter snack with street-style glaze.", price: 75, image: "" },
+      { id: 9, name: "Masala Quesadilla", desc: "Toasted flatbread with melty spiced stuffing.", price: 80, image: "" },
+      { id: 10, name: "Chicken Roll", desc: "Crispy paratha roll with spicy chicken filling.", price: 35, image: "" },
+      { id: 11, name: "Vegetable Singara", desc: "Hot crispy singara stuffed with spiced veggies.", price: 10, image: "" },
+      { id: 12, name: "Samosa", desc: "Crunchy golden triangular snack.", price: 10, image: "" }
     ];
 
-    let cart = [];
-    let isLoggedIn = false;
-    let savedAddress = "";
-    let currentLang = "English";
+    const avatars = [
+      { id: "av1", label: "Classic", icon: "fa-user", bg: "#0f764a", color: "#d4af37" },
+      { id: "av2", label: "Chef", icon: "fa-hat-chef", bg: "#064e3b", color: "#fef3c7" },
+      { id: "av3", label: "Burger", icon: "fa-burger", bg: "#b45309", color: "#ffffff" },
+      { id: "av4", label: "Crown", icon: "fa-crown", bg: "#1f2937", color: "#d4af37" },
+      { id: "av5", label: "Smile", icon: "fa-face-smile", bg: "#047857", color: "#ffffff" },
+      { id: "av6", label: "Star", icon: "fa-star", bg: "#92400e", color: "#fde68a" },
+      { id: "av7", label: "Pizza", icon: "fa-pizza-slice", bg: "#15803d", color: "#fef08a" },
+      { id: "av8", label: "Coffee", icon: "fa-mug-hot", bg: "#3f2e21", color: "#f5d061" },
+      { id: "av9", label: "Rocket", icon: "fa-rocket", bg: "#0f172a", color: "#38bdf8" },
+      { id: "av10", label: "Heart", icon: "fa-heart", bg: "#9f1239", color: "#ffe4e6" },
+      { id: "av11", label: "Shield", icon: "fa-shield-halved", bg: "#1e3a8a", color: "#fde047" },
+      { id: "av12", label: "Sparkles", icon: "fa-wand-magic-sparkles", bg: "#4c1d95", color: "#facc15" }
+    ];
+
+    const defaultState = {
+      isLoggedIn: false,
+      userName: "Guest User",
+      loginProvider: "Email",
+      loginHandle: "",
+      avatarId: "av1",
+      savedAddress: "",
+      savedPhone: "",
+      language: "English",
+      distance: "20",
+      cart: [],
+      orders: []
+    };
+
+    let state = loadState();
+    let selectedProvider = state.loginProvider || "Email";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveSettings() {
+      const distEl = document.getElementById("distanceSelect");
+      const addrEl = document.getElementById("orderAddress");
+      const phoneEl = document.getElementById("orderPhone");
+      if (distEl) state.distance = distEl.value;
+      if (addrEl && addrEl.value.trim()) state.savedAddress = addrEl.value.trim();
+      if (phoneEl && phoneEl.value.trim()) state.savedPhone = phoneEl.value.trim();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
     function renderProducts() {
       const query = document.getElementById("searchInput").value.toLowerCase();
@@ -737,13 +990,13 @@
     }
 
     function addToCart(id) {
-      const existing = cart.find(c => c.id === id);
-      if (existing) {
-        existing.qty++;
-      } else {
+      const existing = state.cart.find(c => c.id === id);
+      if (existing) existing.qty++;
+      else {
         const product = products.find(p => p.id === id);
-        cart.push({ ...product, qty: 1 });
+        state.cart.push({ ...product, qty: 1 });
       }
+      saveSettings();
       updateCartBadge();
     }
 
@@ -753,42 +1006,45 @@
     }
 
     function updateCartBadge() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
       document.getElementById("cartCount").innerText = totalItems;
     }
 
-    function openCart() {
-      if (savedAddress && !document.getElementById("orderAddress").value) {
-        document.getElementById("orderAddress").value = savedAddress;
-      }
-      renderCartItems();
-      document.getElementById("cartModal").classList.add("open");
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
     }
 
-    function closeCart() {
-      document.getElementById("cartModal").classList.remove("open");
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openCart() {
+      document.getElementById("distanceSelect").value = state.distance || "20";
+      document.getElementById("orderAddress").value = state.savedAddress || "";
+      document.getElementById("orderPhone").value = state.savedPhone || "";
+      renderCartItems();
+      openModal("cartModal");
     }
 
     function changeQty(id, delta) {
-      const item = cart.find(c => c.id === id);
+      const item = state.cart.find(c => c.id === id);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(c => c.id !== id);
-      }
+      if (item.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
+      saveSettings();
       updateCartBadge();
       renderCartItems();
     }
 
     function renderCartItems() {
       const container = document.getElementById("cartItemsContainer");
-      if (cart.length === 0) {
+      if (state.cart.length === 0) {
         container.innerHTML = `<p style="text-align:center; color:#6b7280; padding:12px;">Your cart is empty.</p>`;
         updateCartSummary();
         return;
       }
 
-      container.innerHTML = cart.map(item => `
+      container.innerHTML = state.cart.map(item => `
         <div class="cart-item-row">
           <div>
             <strong>${item.name}</strong><br>
@@ -813,28 +1069,27 @@
       let totalQty = 0;
       let minPrice = Infinity;
 
-      cart.forEach(item => {
+      state.cart.forEach(item => {
         subtotal += item.price * item.qty;
         totalQty += item.qty;
         if (item.price < minPrice) minPrice = item.price;
       });
 
-      // Offer: Order 6 items, get 1 free
       const freeCount = Math.floor(totalQty / 6);
       const discount = freeCount > 0 ? freeCount * minPrice : 0;
-      const grandTotal = cart.length > 0 ? Math.max(0, subtotal - discount + deliveryCharge) : 0;
+      const grandTotal = state.cart.length > 0 ? Math.max(0, subtotal - discount + deliveryCharge) : 0;
 
       summary.innerHTML = `
         <div class="summary-row"><span>Total Items:</span><span>${totalQty}</span></div>
         <div class="summary-row"><span>Subtotal:</span><span>${subtotal} Tk</span></div>
         ${freeCount > 0 ? `<div class="summary-row" style="color:#0f764a; font-weight:700;"><span>Offer (Buy 6 Get 1 Free x${freeCount}):</span><span>- ${discount} Tk</span></div>` : ""}
-        <div class="summary-row"><span>Delivery Charge:</span><span>${cart.length > 0 ? deliveryCharge : 0} Tk</span></div>
+        <div class="summary-row"><span>Delivery Charge:</span><span>${state.cart.length > 0 ? deliveryCharge : 0} Tk</span></div>
         <div class="summary-row summary-total"><span>Total Payable:</span><span>${grandTotal} Tk</span></div>
       `;
     }
 
     function placeOrder() {
-      if (cart.length === 0) {
+      if (state.cart.length === 0) {
         alert("Please add at least one item to your cart!");
         return;
       }
@@ -844,64 +1099,197 @@
         alert("Please enter your delivery address!");
         return;
       }
-      savedAddress = address;
-      alert(`Thank you for ordering from FOOD BAZAR!\n\nDelivery Address: ${address}\nPhone: ${phone || "Not provided"}\n\nYour food will be delivered soon.`);
-      cart = [];
+
+      const deliveryCharge = parseInt(document.getElementById("distanceSelect").value) || 20;
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      const minPrice = Math.min(...state.cart.map(i => i.price));
+      const freeCount = Math.floor(totalQty / 6);
+      const discount = freeCount > 0 ? freeCount * minPrice : 0;
+      const total = Math.max(0, subtotal - discount + deliveryCharge);
+
+      state.savedAddress = address;
+      state.savedPhone = phone;
+      state.orders.unshift({
+        id: "FB-" + Date.now().toString().slice(-5),
+        date: new Date().toLocaleString(),
+        address,
+        phone: phone || "N/A",
+        items: state.cart.map(i => `${i.name} x${i.qty}`).join(", "),
+        total
+      });
+      state.cart = [];
+      saveSettings();
       updateCartBadge();
-      closeCart();
+      applyProfileUI();
+      closeModal("cartModal");
+      alert(`Order confirmed! Total: ${total} Tk\nAddress: ${address}`);
     }
 
     function switchTab(tab) {
       document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-
-      if (tab === "home") {
-        document.getElementById("homeView").classList.add("active");
-        document.getElementById("navHome").classList.add("active");
-      } else if (tab === "offers") {
-        document.getElementById("offersView").classList.add("active");
-        document.getElementById("navOffers").classList.add("active");
-      } else if (tab === "menu") {
-        document.getElementById("menuView").classList.add("active");
-        document.getElementById("navMenu").classList.add("active");
-      }
+      document.getElementById(tab + "View").classList.add("active");
+      document.getElementById("nav" + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add("active");
     }
 
-    function toggleLogin() {
-      if (!isLoggedIn) {
-        const name = prompt("Enter your name to login:", "Customer");
-        if (name) {
-          isLoggedIn = true;
-          document.getElementById("userNameDisplay").innerText = name;
-          document.getElementById("userStatusDisplay").innerText = "Logged in";
-          document.getElementById("loginText").innerText = "Logout";
-          document.getElementById("loginIcon").className = "fa-solid fa-right-from-bracket";
-        }
+    function handleAuthMenuClick() {
+      selectedProvider = state.loginProvider || "Email";
+      selectLoginProvider(selectedProvider);
+      document.getElementById("loginNameInput").value = state.isLoggedIn ? state.userName : "";
+      document.getElementById("loginHandleInput").value = state.loginHandle || "";
+      document.getElementById("logoutBtnModal").style.display = state.isLoggedIn ? "block" : "none";
+      openModal("loginModal");
+    }
+
+    function selectLoginProvider(provider) {
+      selectedProvider = provider;
+      ["Email", "Facebook", "Twitter"].forEach(p => {
+        document.getElementById("btnProvider" + p).classList.toggle("active", p === provider);
+      });
+      const handleLabel = document.getElementById("loginHandleLabel");
+      const handleInput = document.getElementById("loginHandleInput");
+      if (provider === "Email") {
+        handleLabel.innerText = "Email Address";
+        handleInput.placeholder = "name@example.com";
+      } else if (provider === "Facebook") {
+        handleLabel.innerText = "Facebook Profile / Email";
+        handleInput.placeholder = "facebook.com/username";
       } else {
-        isLoggedIn = false;
-        document.getElementById("userNameDisplay").innerText = "Guest User";
-        document.getElementById("userStatusDisplay").innerText = "Not logged in";
-        document.getElementById("loginText").innerText = "Login";
-        document.getElementById("loginIcon").className = "fa-solid fa-right-to-bracket";
+        handleLabel.innerText = "Twitter (X) Handle";
+        handleInput.placeholder = "@username";
       }
     }
 
-    function changeAddressPrompt() {
-      const addr = prompt("Enter your default delivery address:", savedAddress);
-      if (addr !== null) {
-        savedAddress = addr;
-        alert("Address saved successfully!");
-      }
+    function submitLogin() {
+      const name = document.getElementById("loginNameInput").value.trim() || "FOOD BAZAR Member";
+      const handle = document.getElementById("loginHandleInput").value.trim();
+      state.isLoggedIn = true;
+      state.userName = name;
+      state.loginProvider = selectedProvider;
+      state.loginHandle = handle;
+      saveSettings();
+      applyProfileUI();
+      closeModal("loginModal");
+    }
+
+    function logoutUser() {
+      state.isLoggedIn = false;
+      state.userName = "Guest User";
+      saveSettings();
+      applyProfileUI();
+      closeModal("loginModal");
+    }
+
+    function openAddressModal() {
+      document.getElementById("profileAddressInput").value = state.savedAddress || "";
+      document.getElementById("profilePhoneInput").value = state.savedPhone || "";
+      openModal("addressModal");
+    }
+
+    function saveAddressFromModal() {
+      state.savedAddress = document.getElementById("profileAddressInput").value.trim();
+      state.savedPhone = document.getElementById("profilePhoneInput").value.trim();
+      saveSettings();
+      applyProfileUI();
+      closeModal("addressModal");
     }
 
     function toggleLanguage() {
-      currentLang = currentLang === "English" ? "বাংলা" : "English";
-      document.getElementById("langDisplay").innerText = currentLang;
+      state.language = state.language === "English" ? "বাংলা" : "English";
+      saveSettings();
+      applyProfileUI();
     }
 
-    // Initial render
+    function openAvatarModal() {
+      const grid = document.getElementById("avatarGrid");
+      grid.innerHTML = avatars.map(av => `
+        <div class="avatar-option ${state.avatarId === av.id ? "selected" : ""}" onclick="selectAvatar('${av.id}')">
+          <div class="avatar-circle" style="background:${av.bg}; color:${av.color};">
+            <i class="fa-solid ${av.icon}"></i>
+          </div>
+          <span>${av.label}</span>
+        </div>
+      `).join("");
+      openModal("avatarModal");
+    }
+
+    function selectAvatar(id) {
+      state.avatarId = id;
+      saveSettings();
+      applyProfileUI();
+      openAvatarModal();
+    }
+
+    function openOrdersModal() {
+      const list = document.getElementById("orderHistoryList");
+      if (state.orders.length === 0) {
+        list.innerHTML = `<p style="text-align:center; color:#6b7280; padding:12px;">No past orders yet.</p>`;
+      } else {
+        list.innerHTML = state.orders.map(o => `
+          <div class="order-history-card">
+            <strong>${o.id}</strong> • <span style="color:#6b7280;">${o.date}</span><br>
+            <div>${o.items}</div>
+            <div style="margin-top:4px; color:#0f764a; font-weight:700;">Total: ${o.total} Tk</div>
+            <div class="sub-meta">Address: ${o.address} (${o.phone})</div>
+          </div>
+        `).join("");
+      }
+      openModal("ordersModal");
+    }
+
+    function applyProfileUI() {
+      const av = avatars.find(a => a.id === state.avatarId) || avatars[0];
+      const headerAv = document.getElementById("headerAvatar");
+      headerAv.style.background = av.bg;
+      headerAv.style.color = av.color;
+      headerAv.innerHTML = `<i class="fa-solid ${av.icon}"></i>`;
+
+      document.getElementById("userNameDisplay").innerText = state.userName;
+      document.getElementById("userStatusDisplay").innerText = state.isLoggedIn
+        ? `Logged in via ${state.loginProvider}${state.loginHandle ? " (" + state.loginHandle + ")" : ""}`
+        : "Not logged in";
+
+      document.getElementById("loginText").innerText = state.isLoggedIn ? "Account / Logout" : "Login / Account";
+      document.getElementById("loginIcon").className = state.isLoggedIn ? "fa-solid fa-right-from-bracket" : "fa-solid fa-right-to-bracket";
+      document.getElementById("loginProviderSub").innerText = state.isLoggedIn
+        ? `Active: ${state.loginProvider}`
+        : "Email, Facebook, Twitter (X)";
+
+      document.getElementById("savedAddressPreview").innerText =
+        `Address: ${state.savedAddress ? state.savedAddress : "Not set"}`;
+      document.getElementById("addressMenuSub").innerText =
+        state.savedAddress ? state.savedAddress : "Saved permanently";
+
+      document.getElementById("langDisplay").innerText = state.language;
+      document.getElementById("avatarNameSub").innerText = av.label;
+      document.getElementById("orderHistoryCount").innerText = state.orders.length;
+
+      const isBn = state.language === "বাংলা";
+      document.getElementById("promoText").innerText = isBn
+        ? "বিশেষ অফার: যেকোনো ৬টি আইটেম অর্ডার করলে ১টি ফ্রি ডিসকাউন্ট অটো যুক্ত হবে!"
+        : "Special Offer: Order any 6 items and get 1 FREE automatically!";
+      document.getElementById("popularHeading").innerText = isBn
+        ? "জনপ্রিয় ও আনকমন নাস্তা (৩০–৮০ টাকা)"
+        : "Popular Fast Food & Uncommon Snacks (30-80 Tk)";
+      document.getElementById("offersHeading").innerText = isBn
+        ? "এক্সক্লুসিভ ডিল ও অফার"
+        : "Exclusive Deals & Offers";
+      document.getElementById("menuHeading").innerText = isBn
+        ? "অ্যাকাউন্ট ও সেটিংস"
+        : "Account & Settings";
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    // Initial boot
+    updateCartBadge();
+    applyProfileUI();
     renderProducts();
   </script>
 </body>
 </html>
-
