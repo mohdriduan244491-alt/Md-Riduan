@@ -3,432 +3,379 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FOOD BAZAR - Fast & Affordable Online Food Delivery</title>
+  <title>FOOD BAZAR - Instant Food Delivery</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#064e3b" />
-  <link rel="icon" type="image/jpeg" href="./1797680534576.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23064e3b'/%3E%3Cpath d='M16 25c0-8 7-13 16-13s16 5 16 13H16zm0 5h32v5H16v-5zm0 9h32v4c0 4-3 7-7 7H23c-4 0-7-3-7-7v-4z' fill='%23d4af37'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     :root {
-      --primary-green: #0f764a;
-      --dark-green: #064e3b;
+      --primary: #0f764a;
+      --primary-dark: #064e3b;
       --gold: #d4af37;
-      --gold-light: #fdf6dc;
+      --gold-soft: #fef7dc;
+      --bg: #f5f7f6;
       --white: #ffffff;
-      --bg-light: #f4f7f5;
-      --text-dark: #1f2937;
-      --text-muted: #6b7280;
+      --text: #111827;
+      --muted: #6b7280;
       --border: #e5e7eb;
+      --danger: #dc2626;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
 
-    body {
-      background-color: var(--bg-light);
-      color: var(--text-dark);
-      padding-bottom: 84px;
-    }
-
-    /* Header & Search */
-    header {
-      background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+    /* Top App Header (Foodi-inspired) */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: var(--white);
-      padding: 14px 16px 18px;
+      padding: 12px 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      z-index: 120;
       border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
     }
 
-    .header-top {
+    .top-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .brand {
+    .brand-pill {
       display: flex;
       align-items: center;
       gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.6);
     }
 
-    .brand i {
-      color: var(--gold);
-      font-size: 1.5rem;
-    }
-
-    .brand h1 {
-      font-size: 1.35rem;
-      letter-spacing: 0.8px;
-      font-weight: 800;
-    }
-
-    .brand span {
-      color: var(--gold);
-    }
-
-    .cart-icon-btn {
-      position: relative;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid var(--gold);
-      color: var(--white);
-      padding: 8px 12px;
-      border-radius: 50px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cart-badge {
-      background: var(--gold);
-      color: var(--dark-green);
-      font-weight: bold;
-      font-size: 0.75rem;
-      padding: 2px 6px;
+    .burger-badge {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-    }
-
-    .search-box {
-      display: flex;
-      align-items: center;
-      background: var(--white);
-      border-radius: 10px;
-      padding: 8px 12px;
-      border: 2px solid var(--gold);
-    }
-
-    .search-box i {
-      color: var(--primary-green);
-      margin-right: 8px;
-    }
-
-    .search-box input {
-      border: none;
-      outline: none;
-      width: 100%;
-      font-size: 0.95rem;
-      color: var(--text-dark);
-    }
-
-    /* Promo Banner */
-    .promo-banner {
-      background: linear-gradient(90deg, var(--gold-light), #fffbeb);
-      border: 1px dashed var(--gold);
-      color: var(--dark-green);
-      margin: 14px 16px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .promo-banner i {
-      color: #b45309;
-      font-size: 1.3rem;
-    }
-
-    /* Container & Views */
-    .container {
-      padding: 0 16px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    .section-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--dark-green);
-      margin: 14px 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Product Grid */
-    .product-grid {
+      background: var(--gold);
+      color: var(--primary-dark);
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 14px;
+      place-items: center;
+      font-size: 1rem;
     }
 
-    .card {
+    .brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.4px; }
+    .brand-name span { color: var(--gold); }
+
+    .deliver-btn {
+      flex: 1;
+      min-width: 0;
+      background: rgba(0, 0, 0, 0.18);
+      border: none;
+      color: var(--white);
+      border-radius: 10px;
+      padding: 6px 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .deliver-label { font-size: 0.68rem; color: var(--gold-soft); display: flex; align-items: center; gap: 4px; }
+    .deliver-addr { font-size: 0.8rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: var(--gold);
+      color: var(--primary-dark);
+      font-size: 0.68rem;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
       background: var(--white);
       border-radius: 12px;
+      padding: 6px 10px;
+      border: 2px solid var(--gold);
+      gap: 8px;
+    }
+
+    .search-row i.fa-magnifying-glass { color: var(--primary); }
+    .search-row input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .voice-btn {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--primary-dark);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Sections */
+    .container { max-width: 1040px; margin: 0 auto; padding: 12px 14px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(120deg, var(--primary-dark), #14532d 55%, #854d0e);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner h2 { font-size: 1.15rem; margin-bottom: 4px; }
+    .hero-banner p { font-size: 0.82rem; opacity: 0.92; }
+    .hero-burger { font-size: 2.6rem; color: var(--gold); }
+
+    /* Category Tiles */
+    .cat-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .cat-tile {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .cat-tile.active {
+      border-color: var(--primary);
+      background: var(--gold-soft);
+      box-shadow: 0 2px 8px rgba(15, 118, 74, 0.12);
+    }
+
+    .cat-tile i { font-size: 1.25rem; color: var(--primary); margin-bottom: 4px; display: block; }
+    .cat-tile span { font-size: 0.72rem; font-weight: 700; }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 10px;
+    }
+
+    .sec-title { font-size: 1.03rem; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 6px; }
+    .pill-note { font-size: 0.72rem; background: var(--gold-soft); color: var(--primary-dark); border: 1px solid var(--gold); padding: 3px 8px; border-radius: 999px; font-weight: 700; }
+
+    /* Product Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(166px, 1fr));
+      gap: 12px;
+    }
+
+    .food-card {
+      background: var(--white);
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
 
-    .img-box {
-      width: 100%;
-      height: 130px;
-      background-color: #edf2ef;
+    .img-slot {
+      height: 124px;
+      background: #eef3f0;
       border-bottom: 2px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       position: relative;
+      display: grid;
+      place-items: center;
       overflow: hidden;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      text-align: center;
     }
 
-    .img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .img-placeholder-text {
-      position: absolute;
-      padding: 6px;
-      pointer-events: none;
+    .img-slot img { width: 100%; height: 100%; object-fit: cover; }
+    .slot-placeholder {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 6px;
+      text-align: center;
     }
 
-    .card-body {
-      padding: 10px;
-      flex-grow: 1;
-    }
+    .food-body { padding: 10px; flex: 1; }
+    .food-title { font-size: 0.94rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 3px; }
+    .food-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.32; }
 
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--dark-green);
-      margin-bottom: 4px;
-    }
-
-    .card-desc {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.3;
-    }
-
-    /* 3 Action Boxes under Card */
-    .card-actions {
+    .three-boxes {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       border-top: 1px solid var(--border);
     }
 
-    .action-box {
-      padding: 9px 4px;
-      text-align: center;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
+    .box-btn {
       border: none;
-      outline: none;
-      transition: 0.2s;
+      padding: 9px 4px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .box-price {
-      background: var(--gold-light);
-      color: var(--dark-green);
-      cursor: default;
-      border-right: 1px solid var(--border);
-    }
+    .box-price { background: var(--gold-soft); color: var(--primary-dark); cursor: default; }
+    .box-order { background: var(--primary); color: var(--white); }
+    .box-cart { background: var(--gold); color: var(--primary-dark); }
 
-    .box-order {
-      background: var(--primary-green);
-      color: var(--white);
-      border-right: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .box-cart {
-      background: var(--gold);
-      color: var(--dark-green);
-    }
-
-    /* Offers View */
-    .offer-card {
+    /* Tracking Card */
+    .track-card {
       background: var(--white);
-      border-left: 5px solid var(--gold);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    }
-
-    .offer-card h3 {
-      color: var(--primary-green);
-      margin-bottom: 5px;
-      font-size: 1rem;
-    }
-
-    /* Menu / Profile View */
-    .profile-header {
-      background: var(--white);
-      border-radius: 12px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
       border: 1px solid var(--border);
-      margin-bottom: 14px;
+      border-left: 5px solid var(--primary);
+      margin-bottom: 12px;
     }
 
-    .avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: var(--primary-green);
-      color: var(--gold);
+    .track-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    .track-step {
+      background: var(--bg);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* Profile & Menu */
+    .profile-box {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
+      gap: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .avatar-main {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
       border: 2px solid var(--gold);
       flex-shrink: 0;
     }
 
-    .menu-list {
-      background: var(--white);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .menu-item {
+    .menu-card { background: var(--white); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    .menu-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      align-items: center;
+      padding: 14px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
     }
+    .menu-row:last-child { border-bottom: none; }
+    .menu-left { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 0.9rem; }
+    .menu-left i { color: var(--primary); width: 22px; text-align: center; }
+    .muted-sm { font-size: 0.76rem; color: var(--muted); }
 
-    .menu-item:last-child {
-      border-bottom: none;
-    }
-
-    .menu-item-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .menu-item-left i {
-      width: 24px;
-      text-align: center;
-      color: var(--primary-green);
-      font-size: 1.1rem;
-    }
-
-    .sub-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Social Login Icons Row */
-    .social-login-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 10px 0 14px;
-    }
-
-    .social-icon-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 8px;
-      border-radius: 12px;
+    /* Social Login Icons Side-by-Side */
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; }
+    .social-btn {
       border: 2px solid var(--border);
       background: var(--white);
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.82rem;
-      color: var(--text-dark);
-      transition: 0.2s;
-    }
-
-    .social-icon-btn i {
-      font-size: 1.5rem;
-    }
-
-    .social-icon-btn.active {
-      border-color: var(--primary-green);
-      background: var(--gold-light);
-    }
-
-    .icon-email { color: #0f764a; }
-    .icon-facebook { color: #1877f2; }
-    .icon-twitter { color: #0f172a; }
-
-    /* Avatar Picker Grid (12 Avatars) */
-    .avatar-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 10px 0 14px;
-    }
-
-    .avatar-option {
-      border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 10px 6px;
+      padding: 12px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      background: var(--white);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .social-btn.active { border-color: var(--primary); background: var(--gold-soft); }
+    .social-btn i { font-size: 1.45rem; }
+
+    /* 12 Avatars */
+    .avatar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 14px; }
+    .avatar-item {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
     }
+    .avatar-item.active { border-color: var(--gold); background: var(--gold-soft); }
+    .avatar-dot { width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 4px; display: grid; place-items: center; border: 2px solid var(--gold); }
 
-    .avatar-option.selected {
-      border-color: var(--gold);
-      background: var(--gold-light);
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
-    }
-
-    .avatar-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      border: 2px solid var(--gold);
-    }
-
-    /* Bottom Navigation */
+    /* Bottom Nav (Foodi-style 4 tabs) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -437,859 +384,605 @@
       background: var(--white);
       border-top: 2px solid var(--gold);
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      padding: 8px 0;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
-      z-index: 100;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 7px 0;
+      z-index: 120;
     }
 
-    .nav-btn {
-      background: none;
+    .nav-item {
       border: none;
+      background: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
       cursor: pointer;
     }
-
-    .nav-btn i {
-      font-size: 1.25rem;
-    }
-
-    .nav-btn.active {
-      color: var(--primary-green);
-    }
+    .nav-item.active { color: var(--primary); }
 
     /* Modals */
-    .modal-overlay {
+    .modal {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.55);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 200;
+      z-index: 220;
     }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-content {
+    .modal.open { display: flex; }
+    .modal-sheet {
       background: var(--white);
       width: 100%;
-      max-width: 520px;
-      border-radius: 18px 18px 0 0;
+      max-width: 540px;
+      border-radius: 20px 20px 0 0;
       padding: 18px;
       max-height: 88vh;
       overflow-y: auto;
       border-top: 4px solid var(--gold);
     }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem;
     }
-
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      cursor: pointer;
-      color: var(--text-muted);
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: var(--dark-green);
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-
-    .summary-box {
-      background: var(--bg-light);
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      margin: 12px 0;
-      border: 1px solid var(--border);
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 5px;
-    }
-
-    .summary-total {
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--primary-green);
-      border-top: 1px dashed var(--text-muted);
-      padding-top: 6px;
-      margin-top: 6px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: var(--primary-green);
-      color: var(--white);
-      border: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-danger-outline {
-      width: 100%;
-      background: #fff5f5;
-      color: #b91c1c;
-      border: 1px solid #fca5a5;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .cart-item-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
-    }
-
-    .qty-controls button {
-      background: var(--gold-light);
-      border: 1px solid var(--gold);
-      width: 24px;
-      height: 24px;
-      border-radius: 4px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .order-history-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary-green);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
-    }
+    .btn-main { width: 100%; background: var(--primary); color: var(--white); border: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+    .btn-logout { width: 100%; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; padding: 10px; border-radius: 12px; font-weight: 700; margin-top: 8px; cursor: pointer; }
+    .summary { background: var(--bg); padding: 12px; border-radius: 12px; margin: 10px 0; font-size: 0.86rem; }
+    .sum-line { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .sum-total { font-weight: 800; color: var(--primary-dark); border-top: 1px dashed #9ca3af; padding-top: 6px; font-size: 1rem; }
+    .chat-box { max-height: 180px; overflow-y: auto; background: var(--bg); padding: 10px; border-radius: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .bubble { padding: 8px 10px; border-radius: 10px; font-size: 0.82rem; max-width: 82%; }
+    .bubble.rider { background: var(--white); border: 1px solid var(--border); align-self: flex-start; }
+    .bubble.me { background: var(--primary); color: var(--white); align-self: flex-end; }
   </style>
 </head>
 <body>
 
-  <!-- Header & Search Box -->
-  <header>
-    <div class="header-top">
-      <div class="brand">
-        <i class="fa-solid fa-burger"></i>
-        <h1>FOOD <span>BAZAR</span></h1>
+  <header class="app-header">
+    <div class="top-bar">
+      <div class="brand-pill">
+        <div class="burger-badge"><i class="fa-solid fa-burger"></i></div>
+        <div class="brand-name">FOOD <span>BAZAR</span></div>
       </div>
-      <button class="cart-icon-btn" onclick="openCart()">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <span class="cart-badge" id="cartCount">0</span>
+
+      <button class="deliver-btn" onclick="openModal('addressModal')">
+        <div class="deliver-label"><i class="fa-solid fa-location-dot"></i> Deliver to <i class="fa-solid fa-chevron-down"></i></div>
+        <div class="deliver-addr" id="headerAddress">Set delivery address</div>
       </button>
+
+      <div class="header-actions">
+        <button class="icon-circle-btn" onclick="openModal('notifModal')" title="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge-dot">2</span>
+        </button>
+        <button class="icon-circle-btn" onclick="openCart()" title="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="badge-dot" id="cartBadge">0</span>
+        </button>
+      </div>
     </div>
-    <div class="search-box">
+
+    <div class="search-row">
       <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="text" id="searchInput" placeholder="Search burger, shawarma, taco, nachos..." onkeyup="renderProducts()" />
+      <input type="text" id="searchInput" placeholder="Search burger, shawarma, taco, sandwich..." oninput="renderFoods()" />
+      <button class="voice-btn" onclick="voiceSearch()" title="Voice search"><i class="fa-solid fa-microphone"></i></button>
     </div>
   </header>
 
-  <!-- HOME VIEW -->
-  <main id="homeView" class="view-section active">
-    <div class="promo-banner">
-      <i class="fa-solid fa-gift"></i>
-      <span id="promoText">Special Offer: Order any 6 items and get 1 FREE automatically!</span>
-    </div>
-
+  <!-- HOME -->
+  <main id="homeView" class="view active">
     <div class="container">
-      <div class="section-title">
-        <i class="fa-solid fa-fire" style="color: #d97706;"></i>
-        <span id="popularHeading">Popular Fast Food & Uncommon Snacks (30-80 Tk)</span>
+      <div class="hero-banner">
+        <div>
+          <span class="hero-tag">BUY 6 GET 1 FREE</span>
+          <h2 id="heroTitle">Crave. Tap. Enjoy.</h2>
+          <p id="heroSub">Affordable snacks (10–80 Tk) & distance-based delivery.</p>
+        </div>
+        <div class="hero-burger"><i class="fa-solid fa-burger"></i></div>
       </div>
-      <div class="product-grid" id="productGrid"></div>
+
+      <div class="cat-strip" id="catStrip">
+        <div class="cat-tile active" data-cat="all" onclick="setCat('all', this)"><i class="fa-solid fa-border-all"></i><span>All</span></div>
+        <div class="cat-tile" data-cat="burger" onclick="setCat('burger', this)"><i class="fa-solid fa-burger"></i><span>Burger</span></div>
+        <div class="cat-tile" data-cat="roll" onclick="setCat('roll', this)"><i class="fa-solid fa-卷"></i><span>Roll</span></div>
+        <div class="cat-tile" data-cat="snack" onclick="setCat('snack', this)"><i class="fa-solid fa-cookie-bite"></i><span>Snacks</span></div>
+        <div class="cat-tile" data-cat="special" onclick="setCat('special', this)"><i class="fa-solid fa-fire"></i><span>Special</span></div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title"><i class="fa-solid fa-bolt" style="color:var(--gold);"></i> <span id="secTitleText">Top Picks & Snacks</span></div>
+        <span class="pill-note">6 = 1 FREE</span>
+      </div>
+
+      <div class="grid" id="foodGrid"></div>
     </div>
   </main>
 
-  <!-- OFFERS VIEW -->
-  <section id="offersView" class="view-section">
+  <!-- OFFERS -->
+  <section id="offersView" class="view">
     <div class="container">
-      <div class="section-title">
-        <i class="fa-solid fa-tags" style="color: var(--gold);"></i>
-        <span id="offersHeading">Exclusive Deals & Offers</span>
+      <div class="sec-head"><div class="sec-title"><i class="fa-solid fa-tags" style="color:var(--gold);"></i> Offers & Deals</div></div>
+      <div class="track-card">
+        <h3>Buy 6 Get 1 Free</h3>
+        <p class="muted-sm" style="margin-top:4px;">Order any 6 items in one cart and the lowest-priced item discount is applied automatically.</p>
       </div>
-      <div class="offer-card">
-        <h3><i class="fa-solid fa-star"></i> Buy 6 Get 1 Free!</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Add 6 or more items to your cart and the lowest priced item is automatically discounted during checkout.
-        </p>
-      </div>
-      <div class="offer-card">
-        <h3><i class="fa-solid fa-motorcycle"></i> Distance-Based Delivery</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Just like Daraz & Foodpanda! Pay only for your distance:
-          <br>• 0–2 km: 20 Tk | 2–5 km: 40 Tk | 5+ km: 60 Tk
-        </p>
+      <div class="track-card">
+        <h3>Daraz-Style Distance Delivery</h3>
+        <p class="muted-sm" style="margin-top:4px;">0–2 km: 20 Tk • 2–5 km: 40 Tk • 5+ km: 60 Tk</p>
       </div>
     </div>
   </section>
 
-  <!-- MENU / ACCOUNT VIEW -->
-  <section id="menuView" class="view-section">
+  <!-- ORDERS & RIDER CHAT -->
+  <section id="ordersView" class="view">
     <div class="container">
-      <div class="section-title">
-        <i class="fa-solid fa-bars"></i>
-        <span id="menuHeading">Account & Settings</span>
-      </div>
+      <div class="sec-head"><div class="sec-title"><i class="fa-solid fa-motorcycle"></i> Orders & Live Tracking</div></div>
+      <div id="ordersContainer"></div>
 
-      <div class="profile-header">
-        <div class="avatar" id="headerAvatar"><i class="fa-solid fa-user"></i></div>
+      <div class="track-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong><i class="fa-solid fa-headset" style="color:var(--primary);"></i> Chat with Food Bazar Rider</strong>
+          <span class="pill-note">Online</span>
+        </div>
+        <div class="chat-box" id="chatBox"></div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="chatInput" placeholder="Message rider..." style="flex:1;padding:9px;border:1px solid #cbd5e1;border-radius:10px;" />
+          <button class="btn-main" style="width:auto;padding:0 16px;" onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT / MENU -->
+  <section id="accountView" class="view">
+    <div class="container">
+      <div class="profile-box">
+        <div class="avatar-main" id="profileAvatar"><i class="fa-solid fa-user"></i></div>
         <div>
-          <h3 id="userNameDisplay">Guest User</h3>
-          <p id="userStatusDisplay" class="sub-meta">Not logged in</p>
-          <p id="savedAddressPreview" class="sub-meta">Address: Not set</p>
+          <h3 id="profileName">Guest User</h3>
+          <div class="muted-sm" id="profileStatus">Not logged in</div>
+          <div class="muted-sm" id="profileAddr">Address: Not set</div>
         </div>
       </div>
 
-      <div class="menu-list">
-        <div class="menu-item" onclick="handleAuthMenuClick()">
-          <div class="menu-item-left">
-            <i class="fa-solid fa-right-to-bracket" id="loginIcon"></i>
-            <div>
-              <span id="loginText">Login / Account</span>
-              <div class="sub-meta" id="loginProviderSub">Email, Facebook, Twitter (X)</div>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
+      <div class="menu-card">
+        <div class="menu-row" onclick="openLoginModal()">
+          <div class="menu-left"><i class="fa-solid fa-right-to-bracket"></i><div><span id="authMenuLabel">Login / Account</span><div class="muted-sm" id="authProviderLabel">Email, Facebook, Twitter (X)</div></div></div>
+          <i class="fa-solid fa-chevron-right muted-sm"></i>
         </div>
-
-        <div class="menu-item" onclick="openAddressModal()">
-          <div class="menu-item-left">
-            <i class="fa-solid fa-location-dot"></i>
-            <div>
-              <span id="addressMenuText">Add / Update Address</span>
-              <div class="sub-meta" id="addressMenuSub">Saved permanently</div>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
+        <div class="menu-row" onclick="openModal('addressModal')">
+          <div class="menu-left"><i class="fa-solid fa-location-dot"></i><span>Add / Update Address</span></div>
+          <i class="fa-solid fa-chevron-right muted-sm"></i>
         </div>
-
-        <div class="menu-item" onclick="toggleLanguage()">
-          <div class="menu-item-left">
-            <i class="fa-solid fa-globe"></i>
-            <span>Language: <strong id="langDisplay">English</strong></span>
-          </div>
-          <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
+        <div class="menu-row" onclick="toggleLang()">
+          <div class="menu-left"><i class="fa-solid fa-globe"></i><span>Language: <strong id="langLabel">English</strong></span></div>
+          <i class="fa-solid fa-chevron-right muted-sm"></i>
         </div>
-
-        <div class="menu-item" onclick="openAvatarModal()">
-          <div class="menu-item-left">
-            <i class="fa-solid fa-circle-user"></i>
-            <div>
-              <span id="avatarMenuText">Avatar Settings (12 Avatars)</span>
-              <div class="sub-meta" id="avatarNameSub">Classic User</div>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
-        </div>
-
-        <div class="menu-item" onclick="openCart()">
-          <div class="menu-item-left">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span>My Cart & Checkout</span>
-          </div>
-          <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
-        </div>
-
-        <div class="menu-item" onclick="openOrdersModal()">
-          <div class="menu-item-left">
-            <i class="fa-solid fa-clock-rotate-left"></i>
-            <span>Order History (<strong id="orderHistoryCount">0</strong>)</span>
-          </div>
-          <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
-        </div>
-
-        <div class="menu-item" onclick="alert('Customer Support: Call or WhatsApp FOOD BAZAR anytime!')">
-          <div class="menu-item-left">
-            <i class="fa-solid fa-headset"></i>
-            <span>Help & Support</span>
-          </div>
-          <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);"></i>
+        <div class="menu-row" onclick="openAvatarModal()">
+          <div class="menu-left"><i class="fa-solid fa-circle-user"></i><div><span>Avatar Settings (12)</span><div class="muted-sm" id="avatarLabel">Classic</div></div></div>
+          <i class="fa-solid fa-chevron-right muted-sm"></i>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Bottom Navigation Bar (English) -->
+  <!-- Bottom Nav (English) -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="navHome" onclick="switchTab('home')">
-      <i class="fa-solid fa-house"></i>
-      <span>Home</span>
-    </button>
-    <button class="nav-btn" id="navOffers" onclick="switchTab('offers')">
-      <i class="fa-solid fa-percent"></i>
-      <span>Offers</span>
-    </button>
-    <button class="nav-btn" id="navMenu" onclick="switchTab('menu')">
-      <i class="fa-solid fa-bars"></i>
-      <span>Menu</span>
-    </button>
+    <button class="nav-item active" id="tabHome" onclick="switchView('home')"><i class="fa-solid fa-house"></i><span>Home</span></button>
+    <button class="nav-item" id="tabOffers" onclick="switchView('offers')"><i class="fa-solid fa-percent"></i><span>Offers</span></button>
+    <button class="nav-item" id="tabOrders" onclick="switchView('orders')"><i class="fa-solid fa-receipt"></i><span>Orders</span></button>
+    <button class="nav-item" id="tabAccount" onclick="switchView('account')"><i class="fa-solid fa-bars"></i><span>Menu</span></button>
   </nav>
 
-  <!-- Cart & Checkout Modal -->
-  <div class="modal-overlay" id="cartModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-cart-shopping" style="color: var(--primary-green);"></i> Your Order Cart</h3>
-        <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
-      </div>
-
-      <div id="cartItemsContainer"></div>
-
-      <div class="form-group" style="margin-top: 12px;">
-        <label><i class="fa-solid fa-route"></i> Select Delivery Distance (Daraz Style):</label>
-        <select id="distanceSelect" onchange="saveSettings(); updateCartSummary();">
+  <!-- Cart Modal -->
+  <div class="modal" id="cartModal">
+    <div class="modal-sheet">
+      <div class="modal-top"><h3>Your Cart</h3><button onclick="closeModal('cartModal')" style="border:none;background:none;font-size:1.4rem;cursor:pointer;">&times;</button></div>
+      <div id="cartList"></div>
+      <div class="field" style="margin-top:10px;">
+        <label>Delivery Distance (Daraz Style)</label>
+        <select id="distSelect" onchange="saveState(); renderSummary();">
           <option value="20">Within 2 km (20 Tk)</option>
           <option value="40">2 km - 5 km (40 Tk)</option>
           <option value="60">Above 5 km (60 Tk)</option>
         </select>
       </div>
-
-      <div class="form-group">
-        <label><i class="fa-solid fa-location-dot"></i> Delivery Address (Required):</label>
-        <textarea id="orderAddress" rows="2" placeholder="Enter your full address (House, Road, Area)..."></textarea>
-      </div>
-
-      <div class="form-group">
-        <label><i class="fa-solid fa-phone"></i> Phone Number:</label>
-        <input type="tel" id="orderPhone" placeholder="01XXXXXXXXX" />
-      </div>
-
-      <div class="summary-box" id="cartSummary"></div>
-
-      <button class="btn-primary" onclick="placeOrder()">Confirm Order (Cash on Delivery)</button>
+      <div class="field"><label>Delivery Address *</label><textarea id="checkoutAddr" rows="2" placeholder="House, Road, Area..."></textarea></div>
+      <div class="field"><label>Phone Number</label><input type="tel" id="checkoutPhone" placeholder="01XXXXXXXXX" /></div>
+      <div class="summary" id="cartSummary"></div>
+      <button class="btn-main" onclick="checkoutOrder()">Confirm Order (COD)</button>
     </div>
   </div>
 
-  <!-- Login Modal (Email, Facebook, Twitter side-by-side icons) -->
-  <div class="modal-overlay" id="loginModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-right-to-bracket" style="color: var(--primary-green);"></i> Login to FOOD BAZAR</h3>
-        <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-sheet">
+      <div class="modal-top"><h3>Login to FOOD BAZAR</h3><button onclick="closeModal('loginModal')" style="border:none;background:none;font-size:1.4rem;cursor:pointer;">&times;</button></div>
+      <div class="social-row">
+        <button class="social-btn active" id="provEmail" onclick="pickProv('Email')"><i class="fa-solid fa-envelope" style="color:#0f764a;"></i><span>Email</span></button>
+        <button class="social-btn" id="provFacebook" onclick="pickProv('Facebook')"><i class="fa-brands fa-facebook" style="color:#1877f2;"></i><span>Facebook</span></button>
+        <button class="social-btn" id="provTwitter" onclick="pickProv('Twitter')"><i class="fa-brands fa-x-twitter" style="color:#111827;"></i><span>Twitter</span></button>
       </div>
-
-      <div class="social-login-row">
-        <button type="button" class="social-icon-btn active" id="btnProviderEmail" onclick="selectLoginProvider('Email')">
-          <i class="fa-solid fa-envelope icon-email"></i>
-          <span>Email</span>
-        </button>
-        <button type="button" class="social-icon-btn" id="btnProviderFacebook" onclick="selectLoginProvider('Facebook')">
-          <i class="fa-brands fa-facebook icon-facebook"></i>
-          <span>Facebook</span>
-        </button>
-        <button type="button" class="social-icon-btn" id="btnProviderTwitter" onclick="selectLoginProvider('Twitter')">
-          <i class="fa-brands fa-x-twitter icon-twitter"></i>
-          <span>Twitter</span>
-        </button>
-      </div>
-
-      <div class="form-group">
-        <label id="loginNameLabel">Full Name</label>
-        <input type="text" id="loginNameInput" placeholder="Enter your name" />
-      </div>
-
-      <div class="form-group">
-        <label id="loginHandleLabel">Email Address</label>
-        <input type="text" id="loginHandleInput" placeholder="name@example.com" />
-      </div>
-
-      <button class="btn-primary" onclick="submitLogin()">Continue & Save Session</button>
-      <button class="btn-danger-outline" id="logoutBtnModal" onclick="logoutUser()" style="display:none;">Logout</button>
+      <div class="field"><label>Full Name</label><input type="text" id="loginName" placeholder="Your name" /></div>
+      <div class="field"><label id="loginHandleLbl">Email Address</label><input type="text" id="loginHandle" placeholder="name@example.com" /></div>
+      <button class="btn-main" onclick="saveLogin()">Save & Login</button>
+      <button class="btn-logout" id="logoutBtn" onclick="doLogout()" style="display:none;">Logout</button>
     </div>
   </div>
 
-  <!-- Avatar Picker Modal (12 Avatars) -->
-  <div class="modal-overlay" id="avatarModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-circle-user" style="color: var(--primary-green);"></i> Choose Your Avatar (12)</h3>
-        <button class="close-btn" onclick="closeModal('avatarModal')">&times;</button>
-      </div>
+  <!-- Avatar Modal -->
+  <div class="modal" id="avatarModal">
+    <div class="modal-sheet">
+      <div class="modal-top"><h3>Choose Avatar (12)</h3><button onclick="closeModal('avatarModal')" style="border:none;background:none;font-size:1.4rem;cursor:pointer;">&times;</button></div>
       <div class="avatar-grid" id="avatarGrid"></div>
-      <button class="btn-primary" onclick="closeModal('avatarModal')">Done</button>
+      <button class="btn-main" onclick="closeModal('avatarModal')">Done</button>
     </div>
   </div>
 
   <!-- Address Modal -->
-  <div class="modal-overlay" id="addressModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-location-dot" style="color: var(--primary-green);"></i> Saved Delivery Address</h3>
-        <button class="close-btn" onclick="closeModal('addressModal')">&times;</button>
-      </div>
-      <div class="form-group">
-        <label>Full Address</label>
-        <textarea id="profileAddressInput" rows="3" placeholder="House, Road, Area, City..."></textarea>
-      </div>
-      <div class="form-group">
-        <label>Phone Number</label>
-        <input type="tel" id="profilePhoneInput" placeholder="01XXXXXXXXX" />
-      </div>
-      <button class="btn-primary" onclick="saveAddressFromModal()">Save Address Permanently</button>
+  <div class="modal" id="addressModal">
+    <div class="modal-sheet">
+      <div class="modal-top"><h3>Delivery Address</h3><button onclick="closeModal('addressModal')" style="border:none;background:none;font-size:1.4rem;cursor:pointer;">&times;</button></div>
+      <div class="field"><label>Full Address</label><textarea id="addrInput" rows="3" placeholder="House, Road, Area..."></textarea></div>
+      <div class="field"><label>Phone</label><input type="tel" id="phoneInput" placeholder="01XXXXXXXXX" /></div>
+      <button class="btn-main" onclick="saveAddress()">Save Permanently</button>
     </div>
   </div>
 
-  <!-- Order History Modal -->
-  <div class="modal-overlay" id="ordersModal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary-green);"></i> Order History</h3>
-        <button class="close-btn" onclick="closeModal('ordersModal')">&times;</button>
-      </div>
-      <div id="orderHistoryList"></div>
+  <!-- Notifications Modal -->
+  <div class="modal" id="notifModal">
+    <div class="modal-sheet">
+      <div class="modal-top"><h3>Notifications</h3><button onclick="closeModal('notifModal')" style="border:none;background:none;font-size:1.4rem;cursor:pointer;">&times;</button></div>
+      <div class="track-card"><strong>Buy 6 Get 1 Free</strong><div class="muted-sm">Automatically applied on 6+ items.</div></div>
+      <div class="track-card"><strong>Fresh Mini Burgers</strong><div class="muted-sm">Starting at 30 Tk only.</div></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "food_bazar_state_v1";
+    const KEY = "food_bazar_foodi_v1";
 
-    // Image box kept empty ("") — put your image filename later (e.g. "shawarma.jpg")
-    const products = [
-      { id: 1, name: "Mini Burger", desc: "Soft bun with fresh patty & special sauce.", price: 30, image: "" },
-      { id: 2, name: "Large Burger", desc: "Big juicy burger with cheese & crispy salad.", price: 70, image: "" },
-      { id: 3, name: "Sandwich", desc: "Creamy fresh sandwich, light & tasty.", price: 25, image: "" },
-      { id: 4, name: "Shawarma Roll", desc: "Garlic mayo, spiced chicken & pita wrap.", price: 65, image: "" },
-      { id: 5, name: "Cheese Nachos", desc: "Crunchy tortilla chips with warm cheese dip.", price: 55, image: "" },
-      { id: 6, name: "Crispy Taco", desc: "Folded shell with savory filling & salsa.", price: 60, image: "" },
-      { id: 7, name: "Peri-Peri Wedges", desc: "Spicy coated potato wedges, super crunchy.", price: 45, image: "" },
-      { id: 8, name: "Korean Corn Dog", desc: "Crispy batter snack with street-style glaze.", price: 75, image: "" },
-      { id: 9, name: "Masala Quesadilla", desc: "Toasted flatbread with melty spiced stuffing.", price: 80, image: "" },
-      { id: 10, name: "Chicken Roll", desc: "Crispy paratha roll with spicy chicken filling.", price: 35, image: "" },
-      { id: 11, name: "Vegetable Singara", desc: "Hot crispy singara stuffed with spiced veggies.", price: 10, image: "" },
-      { id: 12, name: "Samosa", desc: "Crunchy golden triangular snack.", price: 10, image: "" }
+    // Keep image: "" empty and put your image filename later (e.g. "mini-burger.jpg")
+    const foods = [
+      { id: 1, cat: "burger", name: "Mini Burger", desc: "Soft bun, fresh patty & sauce.", price: 30, image: "" },
+      { id: 2, cat: "burger", name: "Large Burger", desc: "Juicy double-feel burger & cheese.", price: 70, image: "" },
+      { id: 3, cat: "snack", name: "Sandwich", desc: "Creamy toasted sandwich.", price: 25, image: "" },
+      { id: 4, cat: "roll", name: "Shawarma Roll", desc: "Garlic sauce & spiced chicken wrap.", price: 65, image: "" },
+      { id: 5, cat: "special", name: "Cheese Nachos", desc: "Crispy chips with warm cheese dip.", price: 55, image: "" },
+      { id: 6, cat: "special", name: "Crispy Taco", desc: "Crunchy shell with savory filling.", price: 60, image: "" },
+      { id: 7, cat: "snack", name: "Peri-Peri Wedges", desc: "Spicy potato wedges.", price: 45, image: "" },
+      { id: 8, cat: "special", name: "Korean Corn Dog", desc: "Golden street-style snack.", price: 75, image: "" },
+      { id: 9, cat: "special", name: "Masala Quesadilla", desc: "Melty spiced flatbread.", price: 80, image: "" },
+      { id: 10, cat: "roll", name: "Chicken Roll", desc: "Flaky paratha roll.", price: 35, image: "" }
     ];
 
     const avatars = [
-      { id: "av1", label: "Classic", icon: "fa-user", bg: "#0f764a", color: "#d4af37" },
-      { id: "av2", label: "Chef", icon: "fa-hat-chef", bg: "#064e3b", color: "#fef3c7" },
-      { id: "av3", label: "Burger", icon: "fa-burger", bg: "#b45309", color: "#ffffff" },
-      { id: "av4", label: "Crown", icon: "fa-crown", bg: "#1f2937", color: "#d4af37" },
-      { id: "av5", label: "Smile", icon: "fa-face-smile", bg: "#047857", color: "#ffffff" },
-      { id: "av6", label: "Star", icon: "fa-star", bg: "#92400e", color: "#fde68a" },
-      { id: "av7", label: "Pizza", icon: "fa-pizza-slice", bg: "#15803d", color: "#fef08a" },
-      { id: "av8", label: "Coffee", icon: "fa-mug-hot", bg: "#3f2e21", color: "#f5d061" },
-      { id: "av9", label: "Rocket", icon: "fa-rocket", bg: "#0f172a", color: "#38bdf8" },
-      { id: "av10", label: "Heart", icon: "fa-heart", bg: "#9f1239", color: "#ffe4e6" },
-      { id: "av11", label: "Shield", icon: "fa-shield-halved", bg: "#1e3a8a", color: "#fde047" },
-      { id: "av12", label: "Sparkles", icon: "fa-wand-magic-sparkles", bg: "#4c1d95", color: "#facc15" }
+      { id: "a1", name: "Classic", icon: "fa-user", bg: "#0f764a", fg: "#d4af37" },
+      { id: "a2", name: "Burger", icon: "fa-burger", bg: "#064e3b", fg: "#fef3c7" },
+      { id: "a3", name: "Chef", icon: "fa-hat-chef", bg: "#92400e", fg: "#ffffff" },
+      { id: "a4", name: "Crown", icon: "fa-crown", bg: "#111827", fg: "#d4af37" },
+      { id: "a5", name: "Smile", icon: "fa-face-smile", bg: "#047857", fg: "#ffffff" },
+      { id: "a6", name: "Star", icon: "fa-star", bg: "#b45309", fg: "#fef08a" },
+      { id: "a7", name: "Pizza", icon: "fa-pizza-slice", bg: "#15803d", fg: "#fef9c3" },
+      { id: "a8", name: "Coffee", icon: "fa-mug-hot", bg: "#3f2e21", fg: "#facc15" },
+      { id: "a9", name: "Rocket", icon: "fa-rocket", bg: "#0f172a", fg: "#38bdf8" },
+      { id: "a10", name: "Heart", icon: "fa-heart", bg: "#9f1239", fg: "#ffe4e6" },
+      { id: "a11", name: "Shield", icon: "fa-shield-halved", bg: "#1e3a8a", fg: "#fde047" },
+      { id: "a12", name: "Spark", icon: "fa-wand-magic-sparkles", bg: "#4c1d95", fg: "#facc15" }
     ];
 
-    const defaultState = {
+    let state = {
       isLoggedIn: false,
       userName: "Guest User",
-      loginProvider: "Email",
-      loginHandle: "",
-      avatarId: "av1",
-      savedAddress: "",
-      savedPhone: "",
-      language: "English",
+      provider: "Email",
+      handle: "",
+      avatarId: "a1",
+      address: "",
+      phone: "",
+      lang: "English",
       distance: "20",
       cart: [],
-      orders: []
+      orders: [],
+      chat: [{ from: "rider", text: "Hi! Rider is ready to pick up your FOOD BAZAR order." }]
     };
 
-    let state = loadState();
-    let selectedProvider = state.loginProvider || "Email";
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch {}
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { ...defaultState };
-        return { ...defaultState, ...JSON.parse(raw) };
-      } catch {
-        return { ...defaultState };
-      }
+    let activeCat = "all";
+    let pickedProvider = state.provider || "Email";
+
+    function saveState() {
+      const d = document.getElementById("distSelect");
+      if (d) state.distance = d.value;
+      localStorage.setItem(KEY, JSON.stringify(state));
     }
 
-    function saveSettings() {
-      const distEl = document.getElementById("distanceSelect");
-      const addrEl = document.getElementById("orderAddress");
-      const phoneEl = document.getElementById("orderPhone");
-      if (distEl) state.distance = distEl.value;
-      if (addrEl && addrEl.value.trim()) state.savedAddress = addrEl.value.trim();
-      if (phoneEl && phoneEl.value.trim()) state.savedPhone = phoneEl.value.trim();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function setCat(cat, el) {
+      activeCat = cat;
+      document.querySelectorAll(".cat-tile").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      renderFoods();
     }
 
-    function renderProducts() {
-      const query = document.getElementById("searchInput").value.toLowerCase();
-      const grid = document.getElementById("productGrid");
-      grid.innerHTML = "";
-
-      const filtered = products.filter(p =>
-        p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query)
+    function renderFoods() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("foodGrid");
+      const list = foods.filter(f =>
+        (activeCat === "all" || f.cat === activeCat) &&
+        (f.name.toLowerCase().includes(q) || f.desc.toLowerCase().includes(q))
       );
 
-      filtered.forEach(item => {
-        const imgContent = item.image
-          ? `<img src="${item.image}" alt="${item.name}">`
-          : `<div class="img-placeholder-text">
-               <i class="fa-regular fa-image" style="font-size: 1.8rem; color: #9ca3af;"></i>
-               <span>Image Box (${item.name})</span>
-             </div>`;
-
-        grid.innerHTML += `
-          <div class="card">
-            <div class="img-box">${imgContent}</div>
-            <div class="card-body">
-              <div class="card-title">${item.name}</div>
-              <div class="card-desc">${item.desc}</div>
-            </div>
-            <div class="card-actions">
-              <div class="action-box box-price">${item.price} Tk</div>
-              <button class="action-box box-order" onclick="quickOrder(${item.id})">Order</button>
-              <button class="action-box box-cart" onclick="addToCart(${item.id})">Add Cart</button>
-            </div>
+      grid.innerHTML = list.map(item => `
+        <div class="food-card">
+          <div class="img-slot">
+            ${item.image
+              ? `<img src="${item.image}" alt="${item.name}">`
+              : `<div class="slot-placeholder"><i class="fa-regular fa-image" style="font-size:1.7rem;"></i><span>${item.name}</span></div>`
+            }
           </div>
-        `;
-      });
-    }
-
-    function addToCart(id) {
-      const existing = state.cart.find(c => c.id === id);
-      if (existing) existing.qty++;
-      else {
-        const product = products.find(p => p.id === id);
-        state.cart.push({ ...product, qty: 1 });
-      }
-      saveSettings();
-      updateCartBadge();
-    }
-
-    function quickOrder(id) {
-      addToCart(id);
-      openCart();
-    }
-
-    function updateCartBadge() {
-      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartCount").innerText = totalItems;
-    }
-
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function openCart() {
-      document.getElementById("distanceSelect").value = state.distance || "20";
-      document.getElementById("orderAddress").value = state.savedAddress || "";
-      document.getElementById("orderPhone").value = state.savedPhone || "";
-      renderCartItems();
-      openModal("cartModal");
-    }
-
-    function changeQty(id, delta) {
-      const item = state.cart.find(c => c.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
-      saveSettings();
-      updateCartBadge();
-      renderCartItems();
-    }
-
-    function renderCartItems() {
-      const container = document.getElementById("cartItemsContainer");
-      if (state.cart.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:#6b7280; padding:12px;">Your cart is empty.</p>`;
-        updateCartSummary();
-        return;
-      }
-
-      container.innerHTML = state.cart.map(item => `
-        <div class="cart-item-row">
-          <div>
-            <strong>${item.name}</strong><br>
-            <span style="color:#6b7280;">${item.price} Tk x ${item.qty}</span>
+          <div class="food-body">
+            <div class="food-title">${item.name}</div>
+            <div class="food-desc">${item.desc}</div>
           </div>
-          <div class="qty-controls">
-            <button onclick="changeQty(${item.id}, -1)">-</button>
-            <span style="margin:0 6px;">${item.qty}</span>
-            <button onclick="changeQty(${item.id}, 1)">+</button>
+          <div class="three-boxes">
+            <div class="box-btn box-price">${item.price} Tk</div>
+            <button class="box-btn box-order" onclick="orderNow(${item.id})">Order</button>
+            <button class="box-btn box-cart" onclick="addCart(${item.id})">Add Cart</button>
           </div>
         </div>
       `).join("");
-
-      updateCartSummary();
     }
 
-    function updateCartSummary() {
-      const summary = document.getElementById("cartSummary");
-      const deliveryCharge = parseInt(document.getElementById("distanceSelect").value) || 20;
+    function addCart(id) {
+      const found = state.cart.find(c => c.id === id);
+      if (found) found.qty++;
+      else {
+        const item = foods.find(f => f.id === id);
+        state.cart.push({ ...item, qty: 1 });
+      }
+      saveState();
+      syncUI();
+    }
 
-      let subtotal = 0;
-      let totalQty = 0;
-      let minPrice = Infinity;
+    function orderNow(id) { addCart(id); openCart(); }
 
-      state.cart.forEach(item => {
-        subtotal += item.price * item.qty;
-        totalQty += item.qty;
-        if (item.price < minPrice) minPrice = item.price;
-      });
+    function openCart() {
+      document.getElementById("distSelect").value = state.distance || "20";
+      document.getElementById("checkoutAddr").value = state.address || "";
+      document.getElementById("checkoutPhone").value = state.phone || "";
+      renderCart();
+      openModal("cartModal");
+    }
 
-      const freeCount = Math.floor(totalQty / 6);
-      const discount = freeCount > 0 ? freeCount * minPrice : 0;
-      const grandTotal = state.cart.length > 0 ? Math.max(0, subtotal - discount + deliveryCharge) : 0;
+    function renderCart() {
+      const el = document.getElementById("cartList");
+      if (!state.cart.length) {
+        el.innerHTML = `<p class="muted-sm" style="text-align:center;padding:12px;">Cart is empty.</p>`;
+      } else {
+        el.innerHTML = state.cart.map(i => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+            <div><strong>${i.name}</strong><div class="muted-sm">${i.price} Tk × ${i.qty}</div></div>
+            <div>
+              <button onclick="qty(${i.id},-1)" style="width:26px;height:26px;">-</button>
+              <span style="margin:0 6px;">${i.qty}</span>
+              <button onclick="qty(${i.id},1)" style="width:26px;height:26px;">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+      renderSummary();
+    }
 
-      summary.innerHTML = `
-        <div class="summary-row"><span>Total Items:</span><span>${totalQty}</span></div>
-        <div class="summary-row"><span>Subtotal:</span><span>${subtotal} Tk</span></div>
-        ${freeCount > 0 ? `<div class="summary-row" style="color:#0f764a; font-weight:700;"><span>Offer (Buy 6 Get 1 Free x${freeCount}):</span><span>- ${discount} Tk</span></div>` : ""}
-        <div class="summary-row"><span>Delivery Charge:</span><span>${state.cart.length > 0 ? deliveryCharge : 0} Tk</span></div>
-        <div class="summary-row summary-total"><span>Total Payable:</span><span>${grandTotal} Tk</span></div>
+    function qty(id, d) {
+      const item = state.cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += d;
+      if (item.qty <= 0) state.cart = state.cart.filter(c => c.id !== id);
+      saveState();
+      renderCart();
+      syncUI();
+    }
+
+    function renderSummary() {
+      const fee = parseInt(document.getElementById("distSelect").value || 20, 10);
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const minP = state.cart.length ? Math.min(...state.cart.map(i => i.price)) : 0;
+      const free = Math.floor(count / 6);
+      const disc = free * minP;
+      const total = count ? Math.max(0, sub - disc + fee) : 0;
+
+      document.getElementById("cartSummary").innerHTML = `
+        <div class="sum-line"><span>Items</span><span>${count}</span></div>
+        <div class="sum-line"><span>Subtotal</span><span>${sub} Tk</span></div>
+        ${free ? `<div class="sum-line" style="color:var(--primary);font-weight:700;"><span>Buy 6 Get 1 Free (×${free})</span><span>-${disc} Tk</span></div>` : ""}
+        <div class="sum-line"><span>Delivery Fee</span><span>${count ? fee : 0} Tk</span></div>
+        <div class="sum-line sum-total"><span>Total</span><span>${total} Tk</span></div>
       `;
     }
 
-    function placeOrder() {
-      if (state.cart.length === 0) {
-        alert("Please add at least one item to your cart!");
-        return;
-      }
-      const address = document.getElementById("orderAddress").value.trim();
-      const phone = document.getElementById("orderPhone").value.trim();
-      if (!address) {
-        alert("Please enter your delivery address!");
-        return;
-      }
+    function checkoutOrder() {
+      if (!state.cart.length) return alert("Add items first!");
+      const addr = document.getElementById("checkoutAddr").value.trim();
+      const phone = document.getElementById("checkoutPhone").value.trim();
+      if (!addr) return alert("Please enter delivery address!");
 
-      const deliveryCharge = parseInt(document.getElementById("distanceSelect").value) || 20;
-      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
-      const minPrice = Math.min(...state.cart.map(i => i.price));
-      const freeCount = Math.floor(totalQty / 6);
-      const discount = freeCount > 0 ? freeCount * minPrice : 0;
-      const total = Math.max(0, subtotal - discount + deliveryCharge);
+      const fee = parseInt(document.getElementById("distSelect").value || 20, 10);
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const minP = Math.min(...state.cart.map(i => i.price));
+      const disc = Math.floor(count / 6) * minP;
+      const total = Math.max(0, sub - disc + fee);
 
-      state.savedAddress = address;
-      state.savedPhone = phone;
+      state.address = addr;
+      state.phone = phone;
       state.orders.unshift({
         id: "FB-" + Date.now().toString().slice(-5),
-        date: new Date().toLocaleString(),
-        address,
-        phone: phone || "N/A",
-        items: state.cart.map(i => `${i.name} x${i.qty}`).join(", "),
-        total
+        summary: state.cart.map(i => `${i.name} ×${i.qty}`).join(", "),
+        addr,
+        total,
+        status: "Rider Assigned"
       });
       state.cart = [];
-      saveSettings();
-      updateCartBadge();
-      applyProfileUI();
+      saveState();
       closeModal("cartModal");
-      alert(`Order confirmed! Total: ${total} Tk\nAddress: ${address}`);
+      syncUI();
+      switchView("orders");
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll(".view-section").forEach(v => v.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(tab + "View").classList.add("active");
-      document.getElementById("nav" + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add("active");
+    function switchView(name) {
+      ["home", "offers", "orders", "account"].forEach(v => {
+        document.getElementById(v + "View").classList.toggle("active", v === name);
+        document.getElementById("tab" + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle("active", v === name);
+      });
     }
 
-    function handleAuthMenuClick() {
-      selectedProvider = state.loginProvider || "Email";
-      selectLoginProvider(selectedProvider);
-      document.getElementById("loginNameInput").value = state.isLoggedIn ? state.userName : "";
-      document.getElementById("loginHandleInput").value = state.loginHandle || "";
-      document.getElementById("logoutBtnModal").style.display = state.isLoggedIn ? "block" : "none";
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openLoginModal() {
+      pickProv(state.provider || "Email");
+      document.getElementById("loginName").value = state.isLoggedIn ? state.userName : "";
+      document.getElementById("loginHandle").value = state.handle || "";
+      document.getElementById("logoutBtn").style.display = state.isLoggedIn ? "block" : "none";
       openModal("loginModal");
     }
 
-    function selectLoginProvider(provider) {
-      selectedProvider = provider;
-      ["Email", "Facebook", "Twitter"].forEach(p => {
-        document.getElementById("btnProvider" + p).classList.toggle("active", p === provider);
-      });
-      const handleLabel = document.getElementById("loginHandleLabel");
-      const handleInput = document.getElementById("loginHandleInput");
-      if (provider === "Email") {
-        handleLabel.innerText = "Email Address";
-        handleInput.placeholder = "name@example.com";
-      } else if (provider === "Facebook") {
-        handleLabel.innerText = "Facebook Profile / Email";
-        handleInput.placeholder = "facebook.com/username";
-      } else {
-        handleLabel.innerText = "Twitter (X) Handle";
-        handleInput.placeholder = "@username";
-      }
+    function pickProv(p) {
+      pickedProvider = p;
+      ["Email", "Facebook", "Twitter"].forEach(x => document.getElementById("prov" + x).classList.toggle("active", x === p));
+      document.getElementById("loginHandleLbl").innerText = p === "Email" ? "Email Address" : p === "Facebook" ? "Facebook Profile" : "Twitter (X) Handle";
     }
 
-    function submitLogin() {
-      const name = document.getElementById("loginNameInput").value.trim() || "FOOD BAZAR Member";
-      const handle = document.getElementById("loginHandleInput").value.trim();
+    function saveLogin() {
       state.isLoggedIn = true;
-      state.userName = name;
-      state.loginProvider = selectedProvider;
-      state.loginHandle = handle;
-      saveSettings();
-      applyProfileUI();
+      state.userName = document.getElementById("loginName").value.trim() || "FOOD BAZAR User";
+      state.provider = pickedProvider;
+      state.handle = document.getElementById("loginHandle").value.trim();
+      saveState();
       closeModal("loginModal");
+      syncUI();
     }
 
-    function logoutUser() {
+    function doLogout() {
       state.isLoggedIn = false;
       state.userName = "Guest User";
-      saveSettings();
-      applyProfileUI();
+      saveState();
       closeModal("loginModal");
+      syncUI();
     }
 
-    function openAddressModal() {
-      document.getElementById("profileAddressInput").value = state.savedAddress || "";
-      document.getElementById("profilePhoneInput").value = state.savedPhone || "";
-      openModal("addressModal");
-    }
-
-    function saveAddressFromModal() {
-      state.savedAddress = document.getElementById("profileAddressInput").value.trim();
-      state.savedPhone = document.getElementById("profilePhoneInput").value.trim();
-      saveSettings();
-      applyProfileUI();
+    function saveAddress() {
+      state.address = document.getElementById("addrInput").value.trim();
+      state.phone = document.getElementById("phoneInput").value.trim();
+      saveState();
       closeModal("addressModal");
+      syncUI();
     }
 
-    function toggleLanguage() {
-      state.language = state.language === "English" ? "বাংলা" : "English";
-      saveSettings();
-      applyProfileUI();
+    function toggleLang() {
+      state.lang = state.lang === "English" ? "বাংলা" : "English";
+      saveState();
+      syncUI();
     }
 
     function openAvatarModal() {
-      const grid = document.getElementById("avatarGrid");
-      grid.innerHTML = avatars.map(av => `
-        <div class="avatar-option ${state.avatarId === av.id ? "selected" : ""}" onclick="selectAvatar('${av.id}')">
-          <div class="avatar-circle" style="background:${av.bg}; color:${av.color};">
-            <i class="fa-solid ${av.icon}"></i>
-          </div>
-          <span>${av.label}</span>
+      document.getElementById("avatarGrid").innerHTML = avatars.map(a => `
+        <div class="avatar-item ${state.avatarId === a.id ? "active" : ""}" onclick="setAvatar('${a.id}')">
+          <div class="avatar-dot" style="background:${a.bg};color:${a.fg};"><i class="fa-solid ${a.icon}"></i></div>
+          <span>${a.name}</span>
         </div>
       `).join("");
       openModal("avatarModal");
     }
 
-    function selectAvatar(id) {
-      state.avatarId = id;
-      saveSettings();
-      applyProfileUI();
-      openAvatarModal();
+    function setAvatar(id) { state.avatarId = id; saveState(); openAvatarModal(); syncUI(); }
+
+    function sendChat() {
+      const inp = document.getElementById("chatInput");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.chat.push({ from: "me", text: txt });
+      state.chat.push({ from: "rider", text: "Got it! Heading to your address now." });
+      inp.value = "";
+      saveState();
+      renderChat();
     }
 
-    function openOrdersModal() {
-      const list = document.getElementById("orderHistoryList");
-      if (state.orders.length === 0) {
-        list.innerHTML = `<p style="text-align:center; color:#6b7280; padding:12px;">No past orders yet.</p>`;
-      } else {
-        list.innerHTML = state.orders.map(o => `
-          <div class="order-history-card">
-            <strong>${o.id}</strong> • <span style="color:#6b7280;">${o.date}</span><br>
-            <div>${o.items}</div>
-            <div style="margin-top:4px; color:#0f764a; font-weight:700;">Total: ${o.total} Tk</div>
-            <div class="sub-meta">Address: ${o.address} (${o.phone})</div>
-          </div>
-        `).join("");
+    function renderChat() {
+      document.getElementById("chatBox").innerHTML = state.chat.map(m => `<div class="bubble ${m.from}">${m.text}</div>`).join("");
+    }
+
+    function renderOrders() {
+      const el = document.getElementById("ordersContainer");
+      if (!state.orders.length) {
+        el.innerHTML = `<div class="track-card"><div class="muted-sm">No active orders yet.</div></div>`;
+        return;
       }
-      openModal("ordersModal");
+      el.innerHTML = state.orders.map(o => `
+        <div class="track-card">
+          <div style="display:flex;justify-content:space-between;"><strong>${o.id}</strong><span class="pill-note">${o.status}</span></div>
+          <div class="muted-sm" style="margin-top:4px;">${o.summary}</div>
+          <div style="margin-top:6px;font-weight:700;color:var(--primary);">Total: ${o.total} Tk • ${o.addr}</div>
+          <div class="track-steps">
+            <div class="track-step">Confirmed</div>
+            <div class="track-step">Preparing</div>
+            <div class="track-step">On the Way</div>
+          </div>
+        </div>
+      `).join("");
     }
 
-    function applyProfileUI() {
+    function voiceSearch() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return alert("Voice search is not supported on this browser.");
+      const rec = new SR();
+      rec.lang = state.lang === "বাংলা" ? "bn-BD" : "en-US";
+      rec.onresult = e => { document.getElementById("searchInput").value = e.results[0][0].transcript; renderFoods(); };
+      rec.start();
+    }
+
+    function syncUI() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartBadge").innerText = count;
+      document.getElementById("headerAddress").innerText = state.address || "Set delivery address";
+      document.getElementById("addrInput").value = state.address || "";
+      document.getElementById("phoneInput").value = state.phone || "";
+
       const av = avatars.find(a => a.id === state.avatarId) || avatars[0];
-      const headerAv = document.getElementById("headerAvatar");
-      headerAv.style.background = av.bg;
-      headerAv.style.color = av.color;
-      headerAv.innerHTML = `<i class="fa-solid ${av.icon}"></i>`;
+      const pAv = document.getElementById("profileAvatar");
+      pAv.style.background = av.bg;
+      pAv.style.color = av.fg;
+      pAv.innerHTML = `<i class="fa-solid ${av.icon}"></i>`;
 
-      document.getElementById("userNameDisplay").innerText = state.userName;
-      document.getElementById("userStatusDisplay").innerText = state.isLoggedIn
-        ? `Logged in via ${state.loginProvider}${state.loginHandle ? " (" + state.loginHandle + ")" : ""}`
-        : "Not logged in";
+      document.getElementById("profileName").innerText = state.userName;
+      document.getElementById("profileStatus").innerText = state.isLoggedIn ? `Logged in via ${state.provider}` : "Not logged in";
+      document.getElementById("profileAddr").innerText = `Address: ${state.address || "Not set"}`;
+      document.getElementById("authMenuLabel").innerText = state.isLoggedIn ? "Account / Logout" : "Login / Account";
+      document.getElementById("authProviderLabel").innerText = state.isLoggedIn ? `Active: ${state.provider}` : "Email, Facebook, Twitter (X)";
+      document.getElementById("langLabel").innerText = state.lang;
+      document.getElementById("avatarLabel").innerText = av.name;
 
-      document.getElementById("loginText").innerText = state.isLoggedIn ? "Account / Logout" : "Login / Account";
-      document.getElementById("loginIcon").className = state.isLoggedIn ? "fa-solid fa-right-from-bracket" : "fa-solid fa-right-to-bracket";
-      document.getElementById("loginProviderSub").innerText = state.isLoggedIn
-        ? `Active: ${state.loginProvider}`
-        : "Email, Facebook, Twitter (X)";
-
-      document.getElementById("savedAddressPreview").innerText =
-        `Address: ${state.savedAddress ? state.savedAddress : "Not set"}`;
-      document.getElementById("addressMenuSub").innerText =
-        state.savedAddress ? state.savedAddress : "Saved permanently";
-
-      document.getElementById("langDisplay").innerText = state.language;
-      document.getElementById("avatarNameSub").innerText = av.label;
-      document.getElementById("orderHistoryCount").innerText = state.orders.length;
-
-      const isBn = state.language === "বাংলা";
-      document.getElementById("promoText").innerText = isBn
-        ? "বিশেষ অফার: যেকোনো ৬টি আইটেম অর্ডার করলে ১টি ফ্রি ডিসকাউন্ট অটো যুক্ত হবে!"
-        : "Special Offer: Order any 6 items and get 1 FREE automatically!";
-      document.getElementById("popularHeading").innerText = isBn
-        ? "জনপ্রিয় ও আনকমন নাস্তা (৩০–৮০ টাকা)"
-        : "Popular Fast Food & Uncommon Snacks (30-80 Tk)";
-      document.getElementById("offersHeading").innerText = isBn
-        ? "এক্সক্লুসিভ ডিল ও অফার"
-        : "Exclusive Deals & Offers";
-      document.getElementById("menuHeading").innerText = isBn
-        ? "অ্যাকাউন্ট ও সেটিংস"
-        : "Account & Settings";
+      const bn = state.lang === "বাংলা";
+      document.getElementById("heroTitle").innerText = bn ? "খুদা পেলে, ট্যাপ করুন।" : "Crave. Tap. Enjoy.";
+      document.getElementById("secTitleText").innerText = bn ? "জনপ্রিয় নাস্তা ও অফার" : "Top Picks & Snacks";
+      renderOrders();
+      renderChat();
     }
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
 
-    // Initial boot
-    updateCartBadge();
-    applyProfileUI();
-    renderProducts();
+    renderFoods();
+    syncUI();
   </script>
 </body>
 </html>
